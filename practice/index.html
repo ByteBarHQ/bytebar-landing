@@ -522,7 +522,7 @@ html.bb-pending main{visibility:hidden}
     <div class="wrap">
       <div class="kicker reveal">Practice</div>
       <h1 class="sec reveal">Pick your exam.</h1>
-      <p class="lead reveal" id="room-lead">All 30 exams are yours. Tap one and you&rsquo;re in — timed, scored, just like test day.</p>
+      <p class="lead reveal" id="room-lead">All 31 exams are yours. Tap one and you&rsquo;re in — timed, scored, just like test day.</p>
       <div id="buydoor-slot"></div>
       <div class="pgrid">
         <div class="ecard reveal" style="--acc:#0EA5E9" data-slug="az900">
@@ -571,6 +571,18 @@ html.bb-pending main{visibility:hidden}
             </div>
             <a class="tlink eqlink" href="https://sim.bytebarhq.com/sim-preview/?exam=sap_c03&practice=1">Quick practice</a>
             <a class="tlink eqlink" href="https://bytebarhq.com/practice/path/?exam=sap_c03">See your path</a>
+          </div>
+        </div>
+        <div class="ecard reveal" style="--acc:#FF9900" data-slug="dva_c03">
+          <div class="ebody">
+            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">AWS Certified Developer – Associate</div><div class="ecd">DVA-C03</div></div>
+            <div class="estand">One moment…</div>
+            <div class="epair">
+              <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=dva_c03">Take the final exam</a>
+              <a class="btn btn-outline ebtn" href="https://bytebarhq.com/library/book-dvac03.html">Watch the book</a>
+            </div>
+            <a class="tlink eqlink" href="https://sim.bytebarhq.com/sim-preview/?exam=dva_c03&practice=1">Quick practice</a>
+            <a class="tlink eqlink" href="https://bytebarhq.com/practice/path/?exam=dva_c03">See your path</a>
           </div>
         </div>
         <div class="ecard reveal" style="--acc:#F472B6" data-slug="cysa_cs0_004">
@@ -937,7 +949,7 @@ document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 <script>
 /* ============================================================
    The Practice room — wired. The room's one job is picking an
-   exam: the grid is the Simulator's real exam registry (all 30,
+   exam: the grid is the Simulator's real exam registry (all 31,
    injected verbatim at build time) and each card's standing is
    the account's real last score from quiz_attempts — the same
    table the Simulator reads. No greeting, no goal, no streak:
@@ -1070,14 +1082,14 @@ function render(state, acct) {
   });
   const lead = $("room-lead");
   if (lead) lead.textContent = state === "owner"
-    ? "All 30 exams are yours. Tap one and you're in — timed, scored, just like test day."
+    ? "All 31 exams are yours. Tap one and you're in — timed, scored, just like test day."
     : "Every exam starts with 10 free questions. Tap one and you're in — timed, scored, just like test day.";
   if (state === "free") {
     $("buydoor-slot").innerHTML =
       '<div class="cont-card reveal in" style="border-color:var(--gold-d);box-shadow:0 8px 0 var(--gold-d), var(--shadow-lg);margin-bottom:26px">' +
       '<div class="cont-head" style="background:linear-gradient(180deg,#ffc53d,var(--gold));color:#3a2a00"><span class="qt">BYTEBAR COMPLETE</span><span class="qs" style="color:#7a5a10">$9.99 · one time</span></div>' +
       '<div class="miss-body"><div class="miss-txt"><h3>Every exam, fully unlocked.</h3>' +
-      '<p>All 30 practice exams and every video book — 1,000 questions per exam, readiness scores, your saved misses and weekly challenges. One payment, no subscription.</p></div>' +
+      '<p>All 31 practice exams and every video book — 1,000 questions per exam, readiness scores, your saved misses and weekly challenges. One payment, no subscription.</p></div>' +
       '<a class="btn btn-gold btn-lg" href="' + GET_URL + '">Get ByteBar Complete</a></div></div>';
   }
   /* The misses deck exists only once the account has practiced;
