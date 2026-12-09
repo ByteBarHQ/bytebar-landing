@@ -2380,7 +2380,7 @@ setTimeout(function(){ var b=document.getElementById('bb-boot'); if(b && !b.clas
           <div class="amount">$9.99</div>
           <div class="per"><b>one-time payment</b> · all 31 exams + the Library · yours forever</div>
           <ul class="plist">
-          <li><span class="ck">✓</span> All 29 certification exams unlocked</li>
+          <li><span class="ck">✓</span> All 31 certification exams unlocked</li>
           <li><span class="ck">✓</span> Every video book in the Library — included</li>
           <li><span class="ck">✓</span> Full question banks, every answer explained</li>
           <li><span class="ck">✓</span> Timed simulations in real exam formats</li>
@@ -2402,7 +2402,7 @@ setTimeout(function(){ var b=document.getElementById('bb-boot'); if(b && !b.clas
       <div class="fgrid2">
         <div class="fcol">
           <div class="fbrand">BYTEBAR</div>
-          <p>Video books that teach it. Practice exams that prove it. 29 certifications, one price. No racket.</p>
+          <p>Video books that teach it. Practice exams that prove it. 31 certifications, one price. No racket.</p>
         </div>
         <div class="fcol">
           <h4>Product</h4>
@@ -2988,7 +2988,7 @@ setTimeout(function(){ var b=document.getElementById('bb-boot'); if(b && !b.clas
     </div>
     <div class="sbody">
       <ul class="feats">
-        <li><span><b>29,000 exam-realistic questions</b> — 1,000 per exam across 29 certifications, matched to the real test's style and difficulty</span></li>
+        <li><span><b>29,000 exam-realistic questions</b> — 1,000 per exam across 31 certifications, matched to the real test's style and difficulty</span></li>
         <li><span><b>True test-day simulations</b> — real timing, real format, real pressure. Hands-on terminal tasks and adaptive NCLEX exams</span></li>
         <li><span><b>The full video library</b> — every ByteBar book as video, chapter by chapter, so you can watch the lesson before you drill it</span></li>
         <li><span><b>Know exactly what to study</b> — domain-level score breakdowns after every attempt pinpoint your weak spots</span></li>
@@ -3545,7 +3545,7 @@ const EXAMS = [{"slug": "az900", "name": "Azure Fundamentals", "code": "AZ-900",
 const BANKS = {};
 /* Lazy bank loading (2026-10-20): question banks ship as per-exam JSON
    under data/ and are fetched on first use, so first paint carries only
-   the app shell instead of all 29 banks (~14 MB). */
+   the app shell instead of all 31 banks (~14 MB). */
 const _bankPromises = {};
 function _bankVeil(on){
   let v = document.getElementById("bb-loading");
@@ -9168,7 +9168,7 @@ function renderProfile(){
       proBlock.innerHTML='<div class="procard">'+
         '<div class="procard-badge">⭐ COMPLETE</div>'+
         '<div class="procard-title">Complete member'+(sinceTxt?' since '+sinceTxt:'')+'</div>'+
-        '<div class="procard-feats">29 exam simulations · 1,000-question banks · Terminal tasks · Custom quiz builder · Analytics · Video library · Lifetime access</div>'+
+        '<div class="procard-feats">31 exam simulations · 1,000-question banks · Terminal tasks · Custom quiz builder · Analytics · Video library · Lifetime access</div>'+
         '</div>';
       proBlock.classList.remove("hidden");
     } else {
