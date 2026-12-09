@@ -482,7 +482,7 @@ html.bb-pending main{visibility:hidden}
     <div class="wrap">
       <div class="kicker reveal">Practice</div>
       <h2 class="sec reveal">Pick your exam.</h2>
-      <p class="lead reveal" id="room-lead">All 29 exams are yours. Tap one and you&rsquo;re in — timed, scored, just like test day.</p>
+      <p class="lead reveal" id="room-lead">All 31 exams are yours. Tap one and you&rsquo;re in — timed, scored, just like test day.</p>
       <div id="buydoor-slot"></div>
       <div class="pgrid">
         <div class="ecard reveal" style="--acc:#0EA5E9" data-slug="az900">
@@ -1069,7 +1069,7 @@ function render(state, acct) {
   });
   const lead = $("room-lead");
   if (lead) lead.textContent = state === "owner"
-    ? "All 29 exams are yours. Tap one and you're in — timed, scored, just like test day."
+    ? "All 31 exams are yours. Tap one and you're in — timed, scored, just like test day."
     : "Every exam starts with 10 free questions. Tap one and you're in — timed, scored, just like test day.";
   if (state === "free") {
     $("buydoor-slot").innerHTML =
