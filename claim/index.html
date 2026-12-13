@@ -17,6 +17,9 @@
 <meta name="twitter:description" content="You paid $9.99 for the Simulator — that's the full ByteBar Complete price. ByteBar is one offer now, so the Library unlocks for you at no charge.">
 <meta name="twitter:image" content="https://bytebarhq.com/og-image.png">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="checkout.css">
 
 <style id="detail-pass">
@@ -42,6 +45,17 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* Card stacks share the site's one gap token (was 14px). */
 .stack{gap:16px}
 .panel + .panel{margin-top:16px}
+
+/* ===== REDESIGN 2026-12-13 — Direction A cohesion pass: display type on
+   the headline. Nav, gold discipline and flow unchanged. ===== */
+h1{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:400;
+  text-transform:uppercase; letter-spacing:.015em; line-height:1.04; left:0}
+/* Mobile fix (pre-existing): checkout.css sets h1 to an 800px box offset
+   -100px, which clips the headline off-screen on phones. Neutralize the
+   box on small screens — checkout.css itself is shared and untouched. */
+@media(max-width:700px){
+  h1{width:auto; left:0; font-size:clamp(36px,11vw,48px); line-height:1.06}
+}
 </style>
 </head>
 <body>
