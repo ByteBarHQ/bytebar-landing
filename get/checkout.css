@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
 /* ---------- header (same as library) ---------- */
 header.top{border-bottom:1px solid var(--line);background:rgba(6,11,24,.92);}
 .top-in{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1180px;margin:0 auto;padding:0 20px;}
-.masthead{font-size:13px;font-weight:700;letter-spacing:.42em;color:var(--cyan);}
+.masthead{font-size:13px;font-weight:700;letter-spacing:.42em;color:var(--cyan);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;}
 .secure{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);}
 .secure svg{flex:none;}
 
@@ -186,4 +186,4 @@ input.finput:focus{border-color:rgba(34,211,238,.55);}
 
 footer.site{padding:26px 0 38px;border-top:1px solid var(--line);margin-top:34px;}
 footer.site .f-in{max-width:640px;margin:0 auto;padding:0 20px;font-size:12.5px;color:var(--faint);line-height:1.7;}
-footer.site .brand{color:var(--muted);letter-spacing:.3em;font-size:11px;font-weight:700;}
+footer.site .brand{color:var(--muted);letter-spacing:.3em;font-size:11px;font-weight:700;text-decoration:none;display:inline-block;padding:8px 0;}
