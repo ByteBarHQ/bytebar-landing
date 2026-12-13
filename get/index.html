@@ -246,6 +246,10 @@ h1, .h1look{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:40
   text-transform:uppercase; letter-spacing:.015em; line-height:1.04}
 .price{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:400; letter-spacing:.01em}
 </style>
+<style>
+/* ===== QA SWEEP FIX 2026-12-13 — the price caption (.price small) inherited the Anton display face from the cohesion pass and rendered muddy at 12.5px; the figure keeps Anton, the caption returns to the page's sans stack. ===== */
+.price small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+</style>
 </head>
 <body>
 
@@ -286,14 +290,14 @@ h1, .h1look{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:40
       <h3 style="font-size:20px;font-weight:700;margin:9px 0 5px;">ByteBar Complete</h3>
       <p style="font-size:14px;line-height:1.5;color:var(--muted);">The Library + the Simulator, together — because the book and its final exam belong together. Watch the book, then sit its final exam, on one account, on any device.</p>
 
-      <div style="font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;margin:18px 0 2px;">The Library — watch</div>
+      <div style="font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--cyan-d);text-transform:uppercase;margin:18px 0 2px;">The Library — watch</div>
       <ul class="spec" style="margin-top:4px;">
         <li><span class="tick">✓</span><span>30 video books — <span class="dim">CompTIA · AWS · Cisco · cloud · nursing</span></span></li>
         <li><span class="tick">✓</span><span>200+ chapters in blueprint order, progress saved</span></li>
         <li><span class="tick">✓</span><span>Future books included — <span class="dim">every book we ever add</span></span></li>
       </ul>
 
-      <div style="font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;margin:16px 0 2px;">The Simulator — practice</div>
+      <div style="font-size:10.5px;font-weight:700;letter-spacing:.22em;color:var(--cyan-d);text-transform:uppercase;margin:16px 0 2px;">The Simulator — practice</div>
       <ul class="spec" style="margin-top:4px;">
         <li><span class="tick">✓</span><span>31 exams — <span class="dim">1,000 exam-style questions each</span></span></li>
         <li><span class="tick">✓</span><span>Timed sims · terminal tasks · readiness scores</span></li>
@@ -302,7 +306,7 @@ h1, .h1look{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:40
 
       <div class="pricerow">
         <div class="price">$9.99<small>one-time · everything included</small></div>
-        <a class="cta" href="checkout.html"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
+        <a class="cta" href="/get/checkout.html"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
       </div>
     </div>
 
@@ -312,7 +316,7 @@ h1, .h1look{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:40
 
   <div class="promise">
     <svg width="17" height="19" viewBox="0 0 24 27" fill="none" stroke="#0873a0" stroke-width="2"><path d="M12 2l8 3v6c0 5.2-3.4 9.4-8 11C7.4 20.4 4 16.2 4 11V5l8-3z"/><path d="M8.5 12l2.4 2.4L15.5 9.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <p><b>The ByteBar promise:</b> if anything you buy here is defective, email us within 14 days and we refund you — no forms, no phone tree, no argument. <b>Already own the Simulator?</b> You paid $9.99 — the full price. The Library is yours free: <a class="tlink" href="/claim/">claim it here</a>.</p>
+    <p><b>The ByteBar promise:</b> if anything you buy here is defective, email us within 14 days and we refund you — no forms, no phone tree, no argument.</p>
   </div>
 </div>
 </div>
