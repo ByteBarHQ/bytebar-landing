@@ -363,6 +363,22 @@ a.irow.free:hover{background:#e2f1fb}
 .burger{min-width:44px;min-height:44px}
 .nav-cta{min-height:44px}
 </style>
+<style id="calm-2026-12-13">
+/* ===== ENGINEERED CALM PASS 2026-12-13 (Cori-approved, audit §6/§7) ===== */
+/* Item 2: header buy CTA -> hairline outline pill. */
+.nav .btn-gold{background:transparent; color:var(--navy); border:1px solid rgba(11,30,66,.35); box-shadow:none; text-shadow:none}
+.nav .btn-gold:hover{filter:none; border-color:rgba(11,30,66,.65)}
+.nav .btn-gold:active{transform:translateY(1px); box-shadow:none}
+/* Item 8: the video-failure state carries the same exit links as the
+   not-available state, under the retry button. */
+.pstate .rowlinks{display:flex; gap:14px 18px; align-items:center; flex-wrap:wrap; justify-content:center}
+.pstate a.txtlink{color:#7ee7f7; font-weight:700; text-decoration:none; font-size:14.5px; letter-spacing:.01em; text-transform:none}
+.pstate a.txtlink:hover{text-decoration:underline}
+/* Rider 7.4: nav + footer link rows to >=44px touch height. */
+.nav-links a.nl{padding-top:10px; padding-bottom:10px}
+.nav-links a.nl.active{box-shadow:none; text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:3px; text-underline-offset:4px}
+.fcol a:not(.btn){padding-top:11px; padding-bottom:11px}
+</style>
 </head>
 
 <body>
@@ -683,7 +699,9 @@ function bbAuthStorage() {
   function fail() {
     mode = "error";
     showState("<div>Couldn’t load this video</div>" +
-      '<button class="btn btn-primary" id="retryBtn" type="button">Try again</button>');
+      '<button class="btn btn-primary" id="retryBtn" type="button">Try again</button>' +
+      '<div class="rowlinks"><a class="txtlink" href="watch-dvac03.html">Watch the first three chapters free</a>' +
+      '<a class="txtlink" href="book-dvac03.html">See the chapter index →</a></div>');
     document.getElementById("retryBtn").addEventListener("click", function () {
       mode = "idle";
       load();
