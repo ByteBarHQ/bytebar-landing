@@ -671,6 +671,11 @@ function bbAuthStorage() {
   var state = document.getElementById("pstate");
   var panel = document.getElementById("ppanel");
   var mode = "idle";
+  /* Polish pass 2026-12-13 (audit S3): the session paintNext saw
+     most recently - load() re-paints the next card with it once
+     the player verdict lands, so the card keys on the verdict,
+     not on the session alone. */
+  var lastSession = null;
 
   function showState(html) {
     panel.style.display = "none";
@@ -748,8 +753,10 @@ function bbAuthStorage() {
       if (r.status === 200 && r.data && r.data.url) {
         mode = "playing";
         showPlayer(r.data.url);
+        paintNext(lastSession);
       } else if (r.status === 403) {
         showComplete();
+        paintNext(lastSession);
       } else if (r.status === 404) {
         showNA();
       } else {
@@ -781,7 +788,11 @@ function bbAuthStorage() {
     chip.className = "chchip";
     chip.textContent = "CH " + m;
     ttl.textContent = "Up next: " + META[m].t;
-    if (session || m <= 2) {
+    /* The verdict outranks the session (audit S3): on a locked
+       chapter the next card is the Complete door, whoever is
+       asking - a play button here would only lead to another
+       locked chapter. Playing chapters keep the session rule. */
+    if (mode !== "locked" && (session || m <= 2)) {
       card.setAttribute("href", "watch-secplus801.html?chapter=" + m);
       sub.textContent = "Chapter " + m + " · " + META[m].r + (session ? "" : " · Free");
       st.innerHTML = PLAYBTN;
@@ -848,6 +859,7 @@ function bbAuthStorage() {
 
   if (window.BB && BB.onSession) {
     BB.onSession(function (session) {
+      lastSession = session;
       paintNext(session);
       paintGuest(session);
       if (valid && (mode === "idle" || mode === "locked")) load();
