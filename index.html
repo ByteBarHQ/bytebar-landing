@@ -550,19 +550,20 @@ h2.sec{font-size:clamp(30px,3.8vw,44px); line-height:1.06}
 
 /* Cover component — the Library shelf's art, shared verbatim */
 .cover{position:relative; aspect-ratio:4/3; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; padding:24px 20px; overflow:hidden; border-radius:10px;
+  text-align:center; padding:28px 20px; overflow:hidden; border-radius:10px;
   background:radial-gradient(340px 170px at 50% -8%, rgba(126,231,247,.14), transparent 70%),
              linear-gradient(158deg,#123064 0%, var(--navy) 52%, #071633 100%)}
 .cover::before{content:""; position:absolute; inset:11px; border:2px solid rgba(255,255,255,.82); border-radius:8px; pointer-events:none}
 .cover::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
   background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
              repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px)}
-.cov-mast{position:relative; font-size:10.5px; font-weight:800; letter-spacing:.34em; color:var(--acc)}
-.cov-code{position:relative; font-size:13px; font-weight:800; letter-spacing:.18em; color:var(--acc); margin-top:14px}
+.cov-mast{position:relative; font-size:10.5px; font-weight:800; letter-spacing:.34em; line-height:1.3; color:var(--acc)}
+.cov-code{position:relative; font-size:13px; font-weight:800; letter-spacing:.18em; line-height:1.3; color:var(--acc); margin-top:11px}
 .cov-title{position:relative; font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.01em;
   font-size:clamp(25px,2.4vw,33px); color:#fff; line-height:1.05; margin-top:7px; max-width:92%}
-.cov-type{position:relative; font-size:10.5px; font-weight:800; letter-spacing:.3em; color:#cfe3f5; margin-top:11px}
-.cov-rule{position:relative; width:44px; height:3px; border-radius:2px; background:var(--acc); margin-top:14px}
+.cov-type{position:relative; font-size:10.5px; font-weight:800; letter-spacing:.3em; line-height:1.3; color:#cfe3f5; margin-top:9px}
+.cov-rule{position:relative; width:44px; height:3px; border-radius:2px; background:var(--acc); margin-top:11px}
+.cov-title.fit{font-size:clamp(20px,1.8vw,23px); letter-spacing:0}
 a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 
 /* Hero cover fan */
@@ -585,14 +586,15 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 }
 @media(max-width:520px){
   .fan{height:214px}
-  .fan .cover{width:164px; padding:14px 10px}
+  .fan .cover{width:164px; padding:23px 10px}
   .fan .fc2{margin-left:-86px}
   .fan .fc1, .fan .fc3{top:76px}
-  .fan .cov-mast{font-size:8px}
-  .fan .cov-code{font-size:10px; margin-top:7px}
-  .fan .cov-title{font-size:19px; margin-top:5px}
-  .fan .cov-type{font-size:8px; margin-top:6px}
-  .fan .cov-rule{margin-top:7px}
+  .fan .cov-mast{font-size:8px; line-height:1.2}
+  .fan .cov-code{font-size:10px; margin-top:6px; line-height:1.2}
+  .fan .cov-title{font-size:18px; margin-top:4px}
+  .fan .cov-type{font-size:8px; margin-top:5px; line-height:1.2}
+  .fan .cov-rule{margin-top:6px}
+  .fan .cov-title.fit{font-size:15px}
 }
 
 /* How it works — cream section again */
@@ -623,10 +625,26 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
   color:var(--acc); border:1.5px solid var(--acc); border-radius:6px; padding:4px 9px}
 .feat-note{text-align:center; color:#9db4dd; font-size:15.5px; margin:0 0 46px}
 .feat-note b{color:#fff}
-@media(max-width:960px){.feat{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.feat{grid-template-columns:repeat(3,1fr)}
+  .feat .cov-mast{font-size:9.5px}
+  .feat .cov-code{font-size:12px; margin-top:10px}
+  .feat .cov-title{font-size:22px; margin-top:6px}
+  .feat .cov-type{font-size:10px; margin-top:8px}
+  .feat .cov-rule{margin-top:9px}
+  .feat .cov-title.fit{font-size:15px}
+  .feat .cov-title.fit-long{font-size:13.5px}}
+@media(min-width:961px) and (max-width:1120px){
+  .feat .cov-title.fit{font-size:15px}
+  .feat .cov-title.fit-long{font-size:13.5px}}
 @media(max-width:640px){.feat{grid-template-columns:repeat(2,1fr); gap:22px 14px}
-  .feat .cov-type{letter-spacing:.18em; font-size:9px}
-  .feat .cov-title.fit{font-size:18px; letter-spacing:0}}
+  .feat .cover{padding:24px 14px}
+  .feat .cov-mast{font-size:8px}
+  .feat .cov-code{font-size:10.5px; margin-top:4px; letter-spacing:.06em}
+  .feat .cov-title{font-size:17px; margin-top:4px}
+  .feat .cov-type{letter-spacing:.18em; font-size:8.5px; margin-top:3px}
+  .feat .cov-rule{margin-top:6px}
+  .feat .cov-title.fit{font-size:14px; letter-spacing:0}
+  .feat .cov-title.fit-long{font-size:12.5px}}
 
 /* Pricing — sim result beside the price */
 .prove-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start; max-width:1060px; margin:0 auto}
@@ -710,7 +728,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
       <div class="cover fc3" style="--acc:#FF9900">
         <div class="cov-mast">B Y T E B A R</div>
         <div class="cov-code">SAA-C03</div>
-        <div class="cov-title">Solutions Architect</div>
+        <div class="cov-title fit">Solutions Architect</div>
         <div class="cov-type">V I D E O &nbsp; B O O K</div>
         <div class="cov-rule"></div>
       </div>
@@ -820,7 +838,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
           <div class="cover">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">SAA-C03</div>
-            <div class="cov-title">Solutions Architect</div>
+            <div class="cov-title fit">Solutions Architect</div>
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
@@ -834,7 +852,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
           <div class="cover">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">AZ-104</div>
-            <div class="cov-title">Azure Administrator</div>
+            <div class="cov-title fit">Azure Administrator</div>
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
@@ -904,7 +922,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
           <div class="cover">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">CNCF</div>
-            <div class="cov-title">Kubernetes Administrator</div>
+            <div class="cov-title fit fit-long">Kubernetes Administrator</div>
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
