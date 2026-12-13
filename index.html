@@ -10,6 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bytebarhq.com/">
 <link rel="canonical" href="https://bytebarhq.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <meta property="og:site_name" content="ByteBar">
 <meta property="og:image" content="https://bytebarhq.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -517,6 +520,128 @@ footer{margin-top:0}
 a,button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){.tlink .arr{transition:none}}
 </style>
+
+<style id="redesign-2026-12-13">
+/* ============ REDESIGN 2026-12-13 — Direction A (Cori-approved mock):
+   Anton display type, the videos' navy field on heroes and the shelf band,
+   the Library's cover art promoted to the homepage. Palette, buttons and
+   components are the live system; this block only restyles. ============ */
+:root{--disp:'Anton',Impact,'Arial Narrow',sans-serif}
+.hero h1, h2.sec, .final h2{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.015em}
+h2.sec{font-size:clamp(30px,3.8vw,44px); line-height:1.06}
+.final h2{font-size:clamp(32px,4.2vw,48px); line-height:1.05}
+.price-card .amount{font-family:var(--disp); font-weight:400; font-size:74px; letter-spacing:.01em}
+
+/* Hero — navy field: gradient + grid + registration marks (the videos' field) */
+.hero{background:linear-gradient(170deg,#0d2450 0%, var(--navy) 46%, #071633 100%); padding:64px 0 74px}
+.hero::before{display:block; opacity:.6;
+  background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.055) 46px 47px),
+             repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.055) 46px 47px)}
+.hero::after{content:"+"; position:absolute; top:20px; left:28px; font-size:15px; line-height:1;
+  color:rgba(126,231,247,.35); pointer-events:none;
+  text-shadow:150px 200px 0 rgba(126,231,247,.20), 540px 46px 0 rgba(126,231,247,.26),
+              880px 260px 0 rgba(126,231,247,.18), 1060px 110px 0 rgba(126,231,247,.22)}
+.hero-inner{max-width:1120px; text-align:left; display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
+.hero-copy{position:relative}
+.hero h1{font-size:clamp(48px,6.2vw,80px); line-height:.99; margin-bottom:18px}
+.hero p.def{margin:0 0 26px; max-width:520px}
+.hero-ctas{justify-content:flex-start; margin-bottom:16px}
+.sticker{transform:none}
+
+/* Cover component — the Library shelf's art, shared verbatim */
+.cover{position:relative; aspect-ratio:4/3; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:24px 20px; overflow:hidden; border-radius:10px;
+  background:radial-gradient(340px 170px at 50% -8%, rgba(126,231,247,.14), transparent 70%),
+             linear-gradient(158deg,#123064 0%, var(--navy) 52%, #071633 100%)}
+.cover::before{content:""; position:absolute; inset:11px; border:2px solid rgba(255,255,255,.82); border-radius:8px; pointer-events:none}
+.cover::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
+             repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px)}
+.cov-mast{position:relative; font-size:10.5px; font-weight:800; letter-spacing:.34em; color:var(--acc)}
+.cov-code{position:relative; font-size:13px; font-weight:800; letter-spacing:.18em; color:var(--acc); margin-top:14px}
+.cov-title{position:relative; font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.01em;
+  font-size:clamp(25px,2.4vw,33px); color:#fff; line-height:1.05; margin-top:7px; max-width:92%}
+.cov-type{position:relative; font-size:10.5px; font-weight:800; letter-spacing:.3em; color:#cfe3f5; margin-top:11px}
+.cov-rule{position:relative; width:44px; height:3px; border-radius:2px; background:var(--acc); margin-top:14px}
+a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
+
+/* Hero cover fan */
+.fan{position:relative; height:352px}
+.fan .cover{position:absolute; width:248px; box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.fan .fc1{left:0; top:146px; transform:rotate(-7deg); z-index:1}
+.fan .fc2{left:50%; margin-left:-124px; top:0; z-index:3}
+.fan .fc3{right:0; top:146px; transform:rotate(7deg); z-index:2}
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr; gap:38px}
+  .fan{height:296px; max-width:520px; width:100%; margin:0 auto}
+  .fan .cover{width:232px}
+  .fan .fc2{margin-left:-122px}
+  .fan .fc1, .fan .fc3{top:104px}
+}
+@media(max-width:640px){
+  .hero{padding:48px 0 54px}
+  .hero h1{font-size:clamp(42px,13vw,58px)}
+  .hero-ctas .btn{flex:1 1 100%}
+}
+@media(max-width:520px){
+  .fan{height:214px}
+  .fan .cover{width:164px; padding:14px 10px}
+  .fan .fc2{margin-left:-86px}
+  .fan .fc1, .fan .fc3{top:76px}
+  .fan .cov-mast{font-size:8px}
+  .fan .cov-code{font-size:10px; margin-top:7px}
+  .fan .cov-title{font-size:19px; margin-top:5px}
+  .fan .cov-type{font-size:8px; margin-top:6px}
+  .fan .cov-rule{margin-top:7px}
+}
+
+/* How it works — cream section again */
+#how .kicker{color:var(--cyan-d)}
+#how h2.sec{color:var(--navy)}
+
+/* Exams — navy shelf band */
+#exams{position:relative; overflow:hidden; color:#eaf2ff;
+  background:linear-gradient(170deg,#0d2450 0%, var(--navy) 46%, #071633 100%)}
+#exams::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.6;
+  background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.055) 46px 47px),
+             repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.055) 46px 47px)}
+#exams .wrap{position:relative}
+#exams .kicker{color:#7ee7f7}
+#exams h2.sec{color:#fff}
+#exams p.lead{color:#9db4dd}
+#exams p.lead b{color:#e8f1fc}
+#exams .examcat h3{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.06em;
+  font-size:19px; color:#fff}
+#exams .examcat h3::after{background:rgba(255,255,255,.18)}
+#exams .tlink{color:#7ee7f7; text-decoration-color:rgba(126,231,247,.42)}
+.feat{display:grid; grid-template-columns:repeat(4,1fr); gap:28px 22px; margin:6px 0 38px}
+.fbk .cover{box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 34px -6px var(--acc); transition:transform .25s var(--ease)}
+.fbk:hover .cover{transform:translateY(-6px)}
+.fbk-name{font-weight:800; font-size:15.5px; color:#fff; line-height:1.3; margin-top:14px}
+.fbk-meta{font-size:13px; color:#8fa5c8; font-weight:600; margin-top:2px}
+.fbk-tag{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em; margin-top:9px;
+  color:var(--acc); border:1.5px solid var(--acc); border-radius:6px; padding:4px 9px}
+.feat-note{text-align:center; color:#9db4dd; font-size:15.5px; margin:0 0 46px}
+.feat-note b{color:#fff}
+@media(max-width:960px){.feat{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.feat{grid-template-columns:repeat(2,1fr); gap:22px 14px}
+  .feat .cov-type{letter-spacing:.18em; font-size:9px}
+  .feat .cov-title.fit{font-size:18px; letter-spacing:0}}
+
+/* Pricing — sim result beside the price */
+.prove-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start; max-width:1060px; margin:0 auto}
+.prove-grid .report-card{margin:0; max-width:none; width:100%}
+.prove-grid .price-wrap{margin:0; max-width:none}
+@media(max-width:860px){.prove-grid{grid-template-columns:1fr}}
+
+/* Quiz head: bolt icon sits on the text baseline */
+.quiz-head .qt{display:inline-flex; align-items:center; gap:8px}
+
+/* Final CTA picks up the field grid */
+.final::before{background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
+             repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
+             radial-gradient(500px 260px at 50% -10%, rgba(126,231,247,.16), transparent 70%)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -556,18 +681,42 @@ a,button{-webkit-tap-highlight-color:transparent}
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
   <div class="wrap hero-inner">
+    <div class="hero-copy">
     <span class="sticker">LEARN IT · PROVE IT · PASS IT</span>
     <h1>Stop paying <span class="strike">$99</span><br>per exam.</h1>
     <p class="def">ByteBar is the whole system: video books that teach you the material chapter by chapter, plus practice exams that mirror test day — timed, scored, with domain breakdowns. All 31 exams included. One price. Yours forever.</p>
-    <div class="hero-pip">
-      <svg class="pip-big" viewBox="0 0 96 96" role="img" aria-label="Pip, your ByteBar study buddy"><title>Pip — your study buddy</title><ellipse cx="48" cy="89" rx="26" ry="5" fill="url(#pipv3-shadG)"/><path d="M78.6,56.0C78.6,58.3 78.2,60.6 77.5,62.8C76.9,65.0 75.9,67.1 74.7,69.1C73.6,71.1 72.2,73.0 70.6,74.7C69.1,76.4 67.3,78.1 65.3,79.4C63.3,80.6 61.0,81.7 58.7,82.4C56.5,83.2 54.0,83.5 51.6,83.6C49.2,83.7 46.8,83.5 44.5,83.2C42.1,82.8 39.8,82.3 37.6,81.6C35.4,80.8 33.2,80.0 31.1,78.8C29.1,77.6 27.2,76.2 25.6,74.6C24.0,72.9 22.6,71.0 21.5,69.0C20.4,67.0 19.6,64.8 19.0,62.7C18.4,60.5 18.1,58.2 17.9,56.0C17.8,53.8 17.9,51.4 18.4,49.2C18.9,47.0 19.6,44.7 20.8,42.7C21.9,40.6 23.4,38.7 25.1,37.1C26.8,35.5 28.9,34.1 30.9,32.9C33.0,31.7 35.2,30.8 37.5,30.1C39.7,29.3 42.1,28.7 44.4,28.4C46.8,28.1 49.2,28.0 51.6,28.3C54.0,28.6 56.4,29.2 58.5,30.0C60.7,30.9 62.8,32.1 64.7,33.4C66.6,34.7 68.4,36.2 70.0,37.8C71.6,39.4 73.1,41.2 74.4,43.1C75.6,45.0 76.8,47.1 77.5,49.2C78.2,51.4 78.6,53.7 78.6,56.0Z" fill="url(#pipv3-bodyG)"/><path d="M78.6,56.0C78.6,58.3 78.2,60.6 77.5,62.8C76.9,65.0 75.9,67.1 74.7,69.1C73.6,71.1 72.2,73.0 70.6,74.7C69.1,76.4 67.3,78.1 65.3,79.4C63.3,80.6 61.0,81.7 58.7,82.4C56.5,83.2 54.0,83.5 51.6,83.6C49.2,83.7 46.8,83.5 44.5,83.2C42.1,82.8 39.8,82.3 37.6,81.6C35.4,80.8 33.2,80.0 31.1,78.8C29.1,77.6 27.2,76.2 25.6,74.6C24.0,72.9 22.6,71.0 21.5,69.0C20.4,67.0 19.6,64.8 19.0,62.7C18.4,60.5 18.1,58.2 17.9,56.0C17.8,53.8 17.9,51.4 18.4,49.2C18.9,47.0 19.6,44.7 20.8,42.7C21.9,40.6 23.4,38.7 25.1,37.1C26.8,35.5 28.9,34.1 30.9,32.9C33.0,31.7 35.2,30.8 37.5,30.1C39.7,29.3 42.1,28.7 44.4,28.4C46.8,28.1 49.2,28.0 51.6,28.3C54.0,28.6 56.4,29.2 58.5,30.0C60.7,30.9 62.8,32.1 64.7,33.4C66.6,34.7 68.4,36.2 70.0,37.8C71.6,39.4 73.1,41.2 74.4,43.1C75.6,45.0 76.8,47.1 77.5,49.2C78.2,51.4 78.6,53.7 78.6,56.0Z" fill="url(#pipv3-fp)" opacity="0.45"/><ellipse cx="17" cy="61" rx="5" ry="9" fill="url(#pipv3-bodyG)"/><ellipse cx="17" cy="61" rx="5" ry="9" fill="url(#pipv3-fp)" opacity="0.45"/><ellipse cx="79" cy="61" rx="5" ry="9" fill="url(#pipv3-bodyG)"/><ellipse cx="79" cy="61" rx="5" ry="9" fill="url(#pipv3-fp)" opacity="0.45"/><path d="M48,30 Q48,22.5 48,15" stroke="#2E8B47" stroke-width="3.2" fill="none" stroke-linecap="round"/><g><ellipse cx="41" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-leafG)" transform="rotate(-28 41 22)"/><ellipse cx="41" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-fp)" opacity="0.4" transform="rotate(-28 41 22)"/><ellipse cx="55" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-leafG)" transform="rotate(28 55 22)"/><ellipse cx="55" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-fp)" opacity="0.4" transform="rotate(28 55 22)"/></g><ellipse cx="37" cy="50" rx="4.5" ry="6.5" fill="#22304A"/><ellipse cx="59" cy="50" rx="4.5" ry="6.5" fill="#22304A"/><path d="M41,65 Q48,69.5 55,65" stroke="#22304A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-      <div class="pip-tag">Hi, I'm <b>Pip</b>! 🌱 Your study buddy.</div>
-    </div>
+
     <div class="hero-ctas">
       <a class="btn btn-gold btn-lg" href="https://bytebarhq.com/get" rel="noopener"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
-      <a class="btn btn-outline btn-lg" href="#quiz">Prove it — quiz me 👇</a>
+      <a class="btn btn-outline btn-lg" href="#quiz">Prove it — quiz me ↓</a>
     </div>
     <p class="hero-note">Or start free: watch the first three chapters of any book and try 10 free questions — no signup.</p>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="cover fc1" style="--acc:#EF4444">
+        <div class="cov-mast">B Y T E B A R</div>
+        <div class="cov-code">PT0-003</div>
+        <div class="cov-title">PenTest+</div>
+        <div class="cov-type">V I D E O &nbsp; B O O K</div>
+        <div class="cov-rule"></div>
+      </div>
+      <div class="cover fc2" style="--acc:#3896FF">
+        <div class="cov-mast">B Y T E B A R</div>
+        <div class="cov-code">SY0-701</div>
+        <div class="cov-title">Security+</div>
+        <div class="cov-type">V I D E O &nbsp; B O O K</div>
+        <div class="cov-rule"></div>
+      </div>
+      <div class="cover fc3" style="--acc:#FF9900">
+        <div class="cov-mast">B Y T E B A R</div>
+        <div class="cov-code">SAA-C03</div>
+        <div class="cov-title">Solutions Architect</div>
+        <div class="cov-type">V I D E O &nbsp; B O O K</div>
+        <div class="cov-rule"></div>
+      </div>
+    </div>
+  </div>
+</header>
 <!-- ============ HOW IT WORKS ============ -->
 <section class="block" id="how">
   <div class="wrap">
@@ -579,34 +728,12 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="step reveal"><div class="num">3</div><h3>Pass — walk in ready</h3><p>Go back to the chapters behind your weak domains, re-test, and book the real exam when your scores say you're ready.</p></div>
     </div>
       <div class="door-links reveal">
-        <a class="tlink on-dark" href="/library/">Watch the first three chapters free <span class="arr" aria-hidden="true">→</span></a>
+        <a class="tlink" href="/library/">Watch the first three chapters free <span class="arr" aria-hidden="true">→</span></a>
         <span class="door-sep" aria-hidden="true"></span>
-        <a class="tlink on-dark" href="https://sim.bytebarhq.com/sim-preview/" rel="noopener">Start practicing free <span class="arr" aria-hidden="true">→</span></a>
+        <a class="tlink" href="https://sim.bytebarhq.com/sim-preview/" rel="noopener">Start practicing free <span class="arr" aria-hidden="true">→</span></a>
       </div>
   </div>
 </section>
-  </div>
-</header>
-
-      <div class="report-card reveal">
-        <div class="rc-head"><span class="rc-t">SIM RESULT — SECURITY+ <span class="rc-code">SY0-701</span></span><span class="rc-sample">SAMPLE</span></div>
-        <div class="rc-body">
-          <div class="rc-top">
-            <div class="rc-ring">
-              <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#edf1f8" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="#0d9d6c" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="32.7"/></svg>
-              <div class="rc-pct"><b>87%</b><span>Score</span></div>
-            </div>
-            <div class="rc-verdict"><b>Readiness: on track to pass</b><p>Above the pass mark, with one domain to fix — <b>Security Operations</b> is the fastest win before test day.</p></div>
-          </div>
-          <div class="rc-domh">Score by domain</div>
-          <div class="rc-dom"><div class="dl"><span class="dn">General Security Concepts</span><span class="dp" style="color:#0d9d6c">92%<span class="rc-tag">Strength</span></span></div><div class="rc-bar"><div style="width:92%;background:#0d9d6c"></div></div></div>
-          <div class="rc-dom"><div class="dl"><span class="dn">Threats, Vulnerabilities &amp; Mitigations</span><span class="dp" style="color:#c77408">84%<span class="rc-tag">Shaky</span></span></div><div class="rc-bar"><div style="width:84%;background:#c77408"></div></div></div>
-          <div class="rc-dom"><div class="dl"><span class="dn">Security Architecture</span><span class="dp" style="color:#0d9d6c">88%<span class="rc-tag">Strength</span></span></div><div class="rc-bar"><div style="width:88%;background:#0d9d6c"></div></div></div>
-          <div class="rc-dom weak"><div class="dl"><span class="dn">Security Operations</span><span class="dp" style="color:#d63a3a">68%<span class="rc-tag">Study this</span></span></div><div class="rc-bar"><div style="width:68%;background:#d63a3a"></div></div></div>
-          <div class="rc-dom"><div class="dl"><span class="dn">Security Program Management &amp; Oversight</span><span class="dp" style="color:#0d9d6c">85%<span class="rc-tag">Strength</span></span></div><div class="rc-bar"><div style="width:85%;background:#0d9d6c"></div></div></div>
-          <p class="rc-cap">A sample report — yours appears after every simulation, with a study plan for your weakest domain.</p>
-        </div>
-      </div>
 
 <!-- ============ MINI QUIZ ============ -->
 <section class="block" id="demo">
@@ -619,7 +746,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="bubble">Pick your exam — <b>try 10 free questions</b> right now. No signup.</div>
     </div>
     <div class="quiz reveal" id="quiz">
-      <div class="quiz-head"><span class="qt">⚡ TRY IT FREE</span><span class="qs" id="qcount">Question 1 of 3</span></div>
+      <div class="quiz-head"><span class="qt"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>TRY IT FREE</span><span class="qs" id="qcount">Question 1 of 3</span></div>
       <div class="quiz-body" id="qbody"></div>
     </div>
   </div>
@@ -631,6 +758,177 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="kicker reveal">Every exam — one home</div>
     <h2 class="sec reveal">31 exams. Watch the book.<br>Take the final exam.</h2>
     <p class="lead reveal">Every exam lives here once. Watch its video book in the Library — the first three chapters of every book are free — then sit its final exam in the Simulator: timed, scored, on the real exam's clock and format, with a domain breakdown after every attempt. <b>31,000 exam-style questions across the full bank, every answer explained.</b> <b>Not per exam. All of them.</b></p>
+    <div class="feat reveal">
+      <div class="fbk" style="--acc:#3896FF">
+        <a class="covlink" href="https://bytebarhq.com/library/book-secplus.html" aria-label="Watch the book: CompTIA Security+">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">SY0-701</div>
+            <div class="cov-title">Security+</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">CompTIA Security+</div>
+        <div class="fbk-meta">CompTIA · 31 chapters</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#EF4444">
+        <a class="covlink" href="https://bytebarhq.com/library/book-pentestplus.html" aria-label="Watch the book: CompTIA PenTest+">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">PT0-003</div>
+            <div class="cov-title">PenTest+</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">CompTIA PenTest+</div>
+        <div class="fbk-meta">CompTIA</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#D946EF">
+        <a class="covlink" href="https://bytebarhq.com/library/book-cysa.html" aria-label="Watch the book: CompTIA CySA+">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">CS0-004</div>
+            <div class="cov-title">CySA+</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">CompTIA CySA+</div>
+        <div class="fbk-meta">CompTIA</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#F5B544">
+        <a class="covlink" href="https://bytebarhq.com/library/book-cissp.html" aria-label="Watch the book: ISC2 CISSP">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">ISC2</div>
+            <div class="cov-title">CISSP</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">ISC2 CISSP</div>
+        <div class="fbk-meta">ISC2</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#FF9900">
+        <a class="covlink" href="https://bytebarhq.com/library/book-saac03.html" aria-label="Watch the book: AWS Solutions Architect – Associate">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">SAA-C03</div>
+            <div class="cov-title">Solutions Architect</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">AWS Solutions Architect – Associate</div>
+        <div class="fbk-meta">Amazon Web Services</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#38BDF8">
+        <a class="covlink" href="https://bytebarhq.com/library/book-az104.html" aria-label="Watch the book: Microsoft Azure Administrator">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">AZ-104</div>
+            <div class="cov-title">Azure Administrator</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">Microsoft Azure Administrator</div>
+        <div class="fbk-meta">Microsoft</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#FBBF24">
+        <a class="covlink" href="https://bytebarhq.com/library/book-linuxplus.html" aria-label="Watch the book: CompTIA Linux+">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">XK0-006</div>
+            <div class="cov-title">Linux+</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">CompTIA Linux+</div>
+        <div class="fbk-meta">CompTIA</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#2DD4BF">
+        <a class="covlink" href="https://bytebarhq.com/library/book-ccna.html" aria-label="Watch the book: Cisco CCNA">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">200-301</div>
+            <div class="cov-title">CCNA</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">Cisco CCNA</div>
+        <div class="fbk-meta">Cisco</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#34D399">
+        <a class="covlink" href="https://bytebarhq.com/library/book-networkplus.html" aria-label="Watch the book: CompTIA Network+">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">N10-009</div>
+            <div class="cov-title">Network+</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">CompTIA Network+</div>
+        <div class="fbk-meta">CompTIA</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#EE0000">
+        <a class="covlink" href="https://bytebarhq.com/library/book-rhcsa.html" aria-label="Watch the book: Red Hat RHCSA">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">EX200</div>
+            <div class="cov-title">RHCSA</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">Red Hat RHCSA</div>
+        <div class="fbk-meta">Red Hat</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#F43F5E">
+        <a class="covlink" href="https://bytebarhq.com/library/book-cka.html" aria-label="Watch the book: Certified Kubernetes Administrator">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">CNCF</div>
+            <div class="cov-title">Kubernetes Administrator</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">Certified Kubernetes Administrator</div>
+        <div class="fbk-meta">CNCF</div>
+        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
+      </div>
+      <div class="fbk" style="--acc:#F472B6">
+        <a class="covlink" href="https://bytebarhq.com/library/book-nclexrn.html" aria-label="Watch the book: NCLEX-RN">
+          <div class="cover">
+            <div class="cov-mast">B Y T E B A R</div>
+            <div class="cov-code">REGISTERED NURSE</div>
+            <div class="cov-title">NCLEX-RN</div>
+            <div class="cov-type">V I D E O &nbsp; B O O K</div>
+            <div class="cov-rule"></div>
+          </div>
+        </a>
+        <div class="fbk-name">NCLEX-RN</div>
+        <div class="fbk-meta">Nursing · 16 chapters</div>
+        <span class="fbk-tag">IN PRODUCTION · CHAPTERS LANDING</span>
+      </div>
+    </div>
+    <p class="feat-note reveal">Plus <b>19 more</b> below — every exam, every book, all included.</p>
     <div class="examcats">
       <div class="examcat reveal">
         <h3>Cloud</h3>
@@ -661,8 +959,8 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="examcat reveal">
         <h3>DevOps &amp; Containers</h3>
         <div class="examgrid">
-          <div class="exam"><span class="eic" style="background:#818cf8">K</span><span><span class="enm">Certified Kubernetes Admin</span><br><span class="ecd">CKA</span></span><span class="etb">⌨ TERMINAL</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-cka.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=cka" rel="noopener">Take the final exam</a></span></div>
-          <div class="exam"><span class="eic" style="background:#facc15">K</span><span><span class="enm">K8s App Developer</span><br><span class="ecd">CKAD</span></span><span class="etb">⌨ TERMINAL</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-ckad.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=ckad" rel="noopener">Take the final exam</a></span></div>
+          <div class="exam"><span class="eic" style="background:#818cf8">K</span><span><span class="enm">Certified Kubernetes Admin</span><br><span class="ecd">CKA</span></span><span class="etb">TERMINAL</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-cka.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=cka" rel="noopener">Take the final exam</a></span></div>
+          <div class="exam"><span class="eic" style="background:#facc15">K</span><span><span class="enm">K8s App Developer</span><br><span class="ecd">CKAD</span></span><span class="etb">TERMINAL</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-ckad.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=ckad" rel="noopener">Take the final exam</a></span></div>
           <div class="exam"><span class="eic" style="background:#2dd4bf">D</span><span><span class="enm">Docker Certified Associate</span><br><span class="ecd">DCA</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-dca.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=dca" rel="noopener">Take the final exam</a></span></div>
           <div class="exam"><span class="eic" style="background:#c084fc">T</span><span><span class="enm">Terraform Associate</span><br><span class="ecd">Terraform</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-terraform.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=terraform_004" rel="noopener">Take the final exam</a></span></div>
         </div>
@@ -682,8 +980,8 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="examcat reveal">
         <h3>Nursing</h3>
         <div class="examgrid">
-          <div class="exam"><span class="eic" style="background:#f472b6">N</span><span><span class="enm">NCLEX-RN</span><br><span class="ecd">NCLEX-RN</span></span><span class="etb">⚡ ADAPTIVE</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-nclexrn.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=nclex_rn" rel="noopener">Take the final exam</a></span></div>
-          <div class="exam"><span class="eic" style="background:#fb7185">N</span><span><span class="enm">NCLEX-PN</span><br><span class="ecd">NCLEX-PN</span></span><span class="etb">⚡ ADAPTIVE</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-nclexpn.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=nclex_pn" rel="noopener">Take the final exam</a></span></div>
+          <div class="exam"><span class="eic" style="background:#f472b6">N</span><span><span class="enm">NCLEX-RN</span><br><span class="ecd">NCLEX-RN</span></span><span class="etb">ADAPTIVE</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-nclexrn.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=nclex_rn" rel="noopener">Take the final exam</a></span></div>
+          <div class="exam"><span class="eic" style="background:#fb7185">N</span><span><span class="enm">NCLEX-PN</span><br><span class="ecd">NCLEX-PN</span></span><span class="etb">ADAPTIVE</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-nclexpn.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=nclex_pn" rel="noopener">Take the final exam</a></span></div>
           <div class="exam"><span class="eic" style="background:#38bdf8">T</span><span><span class="enm">TEAS 7</span><br><span class="ecd">TEAS 7</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-teas7.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=teas7" rel="noopener">Take the final exam</a></span></div>
           <div class="exam"><span class="eic" style="background:#818cf8">H</span><span><span class="enm">HESI A2</span><br><span class="ecd">HESI A2</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-hesia2.html" rel="noopener">Watch the book</a><a class="ex-door ex-sit" href="https://sim.bytebarhq.com/sim-preview/?exam=hesi_a2" rel="noopener">Take the final exam</a></span></div>
         </div>
@@ -696,13 +994,29 @@ a,button{-webkit-tap-highlight-color:transparent}
 <!-- ============ PRICING ============ -->
 <section class="block" id="pricing">
   <div class="wrap">
-    <div class="pip-says reveal">
-      <svg class="pip-face" viewBox="0 0 96 96" role="img" aria-label="Pip, your ByteBar study buddy"><title>Pip — your study buddy</title><ellipse cx="48" cy="89" rx="26" ry="5" fill="url(#pipv3-shadG)"/><path d="M78.6,56.0C78.6,58.3 78.2,60.6 77.5,62.8C76.9,65.0 75.9,67.1 74.7,69.1C73.6,71.1 72.2,73.0 70.6,74.7C69.1,76.4 67.3,78.1 65.3,79.4C63.3,80.6 61.0,81.7 58.7,82.4C56.5,83.2 54.0,83.5 51.6,83.6C49.2,83.7 46.8,83.5 44.5,83.2C42.1,82.8 39.8,82.3 37.6,81.6C35.4,80.8 33.2,80.0 31.1,78.8C29.1,77.6 27.2,76.2 25.6,74.6C24.0,72.9 22.6,71.0 21.5,69.0C20.4,67.0 19.6,64.8 19.0,62.7C18.4,60.5 18.1,58.2 17.9,56.0C17.8,53.8 17.9,51.4 18.4,49.2C18.9,47.0 19.6,44.7 20.8,42.7C21.9,40.6 23.4,38.7 25.1,37.1C26.8,35.5 28.9,34.1 30.9,32.9C33.0,31.7 35.2,30.8 37.5,30.1C39.7,29.3 42.1,28.7 44.4,28.4C46.8,28.1 49.2,28.0 51.6,28.3C54.0,28.6 56.4,29.2 58.5,30.0C60.7,30.9 62.8,32.1 64.7,33.4C66.6,34.7 68.4,36.2 70.0,37.8C71.6,39.4 73.1,41.2 74.4,43.1C75.6,45.0 76.8,47.1 77.5,49.2C78.2,51.4 78.6,53.7 78.6,56.0Z" fill="url(#pipv3-bodyG)"/><path d="M78.6,56.0C78.6,58.3 78.2,60.6 77.5,62.8C76.9,65.0 75.9,67.1 74.7,69.1C73.6,71.1 72.2,73.0 70.6,74.7C69.1,76.4 67.3,78.1 65.3,79.4C63.3,80.6 61.0,81.7 58.7,82.4C56.5,83.2 54.0,83.5 51.6,83.6C49.2,83.7 46.8,83.5 44.5,83.2C42.1,82.8 39.8,82.3 37.6,81.6C35.4,80.8 33.2,80.0 31.1,78.8C29.1,77.6 27.2,76.2 25.6,74.6C24.0,72.9 22.6,71.0 21.5,69.0C20.4,67.0 19.6,64.8 19.0,62.7C18.4,60.5 18.1,58.2 17.9,56.0C17.8,53.8 17.9,51.4 18.4,49.2C18.9,47.0 19.6,44.7 20.8,42.7C21.9,40.6 23.4,38.7 25.1,37.1C26.8,35.5 28.9,34.1 30.9,32.9C33.0,31.7 35.2,30.8 37.5,30.1C39.7,29.3 42.1,28.7 44.4,28.4C46.8,28.1 49.2,28.0 51.6,28.3C54.0,28.6 56.4,29.2 58.5,30.0C60.7,30.9 62.8,32.1 64.7,33.4C66.6,34.7 68.4,36.2 70.0,37.8C71.6,39.4 73.1,41.2 74.4,43.1C75.6,45.0 76.8,47.1 77.5,49.2C78.2,51.4 78.6,53.7 78.6,56.0Z" fill="url(#pipv3-fp)" opacity="0.45"/><ellipse cx="17" cy="61" rx="5" ry="9" fill="url(#pipv3-bodyG)"/><ellipse cx="17" cy="61" rx="5" ry="9" fill="url(#pipv3-fp)" opacity="0.45"/><ellipse cx="79" cy="61" rx="5" ry="9" fill="url(#pipv3-bodyG)"/><ellipse cx="79" cy="61" rx="5" ry="9" fill="url(#pipv3-fp)" opacity="0.45"/><path d="M48,30 Q48,22.5 48,15" stroke="#2E8B47" stroke-width="3.2" fill="none" stroke-linecap="round"/><g><ellipse cx="41" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-leafG)" transform="rotate(-28 41 22)"/><ellipse cx="41" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-fp)" opacity="0.4" transform="rotate(-28 41 22)"/><ellipse cx="55" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-leafG)" transform="rotate(28 55 22)"/><ellipse cx="55" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-fp)" opacity="0.4" transform="rotate(28 55 22)"/></g><ellipse cx="37" cy="50" rx="5.5" ry="7.5" fill="#22304A"/><ellipse cx="59" cy="50" rx="5.5" ry="7.5" fill="#22304A"/><ellipse cx="48" cy="66" rx="7" ry="7.5" fill="#22304A"/></svg>
-      <div class="bubble">Nine ninety-nine. <b>All of it.</b> Even I can't believe it, and I live here.</div>
-    </div>
-    <div class="kicker reveal">Pricing</div>
+        <div class="kicker reveal">Pricing</div>
     <h2 class="sec reveal">One price. Every exam. Forever.</h2>
     <p class="lead reveal">No tiers. No per-exam fees. No subscription. No "Pro+."</p>
+    <div class="prove-grid">
+<div class="report-card reveal">
+        <div class="rc-head"><span class="rc-t">SIM RESULT — SECURITY+ <span class="rc-code">SY0-701</span></span><span class="rc-sample">SAMPLE</span></div>
+        <div class="rc-body">
+          <div class="rc-top">
+            <div class="rc-ring">
+              <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#edf1f8" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="#0d9d6c" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="32.7"/></svg>
+              <div class="rc-pct"><b>87%</b><span>Score</span></div>
+            </div>
+            <div class="rc-verdict"><b>Readiness: on track to pass</b><p>Above the pass mark, with one domain to fix — <b>Security Operations</b> is the fastest win before test day.</p></div>
+          </div>
+          <div class="rc-domh">Score by domain</div>
+          <div class="rc-dom"><div class="dl"><span class="dn">General Security Concepts</span><span class="dp" style="color:#0d9d6c">92%<span class="rc-tag">Strength</span></span></div><div class="rc-bar"><div style="width:92%;background:#0d9d6c"></div></div></div>
+          <div class="rc-dom"><div class="dl"><span class="dn">Threats, Vulnerabilities &amp; Mitigations</span><span class="dp" style="color:#c77408">84%<span class="rc-tag">Shaky</span></span></div><div class="rc-bar"><div style="width:84%;background:#c77408"></div></div></div>
+          <div class="rc-dom"><div class="dl"><span class="dn">Security Architecture</span><span class="dp" style="color:#0d9d6c">88%<span class="rc-tag">Strength</span></span></div><div class="rc-bar"><div style="width:88%;background:#0d9d6c"></div></div></div>
+          <div class="rc-dom weak"><div class="dl"><span class="dn">Security Operations</span><span class="dp" style="color:#d63a3a">68%<span class="rc-tag">Study this</span></span></div><div class="rc-bar"><div style="width:68%;background:#d63a3a"></div></div></div>
+          <div class="rc-dom"><div class="dl"><span class="dn">Security Program Management &amp; Oversight</span><span class="dp" style="color:#0d9d6c">85%<span class="rc-tag">Strength</span></span></div><div class="rc-bar"><div style="width:85%;background:#0d9d6c"></div></div></div>
+          <p class="rc-cap">A sample report — yours appears after every simulation, with a study plan for your weakest domain.</p>
+        </div>
+      </div>
     <div class="price-wrap reveal">
       <div class="price-card">
         <div class="amount">$9.99</div>
@@ -721,6 +1035,7 @@ a,button{-webkit-tap-highlight-color:transparent}
         <p class="price-note">One payment · Yours forever · No subscription, ever.</p>
         <div class="vs">They charge <b>$99 per exam, per year</b>.<br>We charge <b>$9.99 for all of them, forever</b>.</div>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -794,7 +1109,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     </div>
     <div class="copy">
       <span>© 2026 ByteBar. All rights reserved.</span>
-      <span>Built different. 🌱</span>
+      <span>Built different.</span>
     </div>
   </div>
 </footer>
