@@ -344,6 +344,52 @@ h2.sec{font-size:clamp(30px,3.8vw,44px); line-height:1.06}
 .fcol a:not(.btn){padding-top:11px; padding-bottom:11px}
 </style>
 <style id="tm-20261213">.brand .tm{font-size:.52em;font-weight:700;letter-spacing:0;line-height:1;align-self:flex-start;margin-top:3px;margin-left:-8px}</style>
+<script>
+/* Owner-state flash guard (Cori 2026-11-18). If a Supabase auth
+   session appears stored for this browser (the chunked auth cookie,
+   or the same key in the localStorage mirror with no sign-out
+   tombstone), mark the document bb-pending BEFORE first paint: the
+   elements the owner-state script may swap stay hidden - layout
+   intact - until that script resolves, and a hard 2500ms safety
+   timeout clears the mark unconditionally, so a slow or failed
+   check can never leave a page with hidden buy buttons. No stored
+   session, no mark: guests get byte-identical behavior. */
+(function () {
+  var KEY = "sb-duutviqszajmmoskvdfy-auth-token", found = false;
+  try {
+    var parts = (document.cookie || "").split(";");
+    var tomb = false;
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf("=");
+      if (eq < 0) continue;
+      var name = parts[i].slice(0, eq).replace(/^\s+|\s+$/g, "");
+      if (name === KEY || name.indexOf(KEY + ".") === 0) found = true;
+      if (name === "bb-auth-out") tomb = true;
+    }
+    if (!found && !tomb) {
+      try { found = !!window.localStorage.getItem(KEY); } catch (e) {}
+    }
+  } catch (e) {}
+  if (!found) return;
+  document.documentElement.classList.add("bb-pending");
+  setTimeout(function () {
+    document.documentElement.classList.remove("bb-pending");
+  }, 2500);
+})();
+</script>
+<style id="bb-pending-css">
+/* Polish pass 2026-12-13 (audit S2): while the owner check is in
+   flight, hold exactly the elements the owner-state script can swap
+   (hero buy door, gold buy doors, the account link, the pitch) -
+   visibility, not display, so nothing moves when they resolve.
+   The owner-state script releases the hold on every path; the
+   guard's own 2500ms safety timeout covers a check that never
+   answers. Guests carry no mark and are untouched. */
+html.bb-pending .hero-ctas a.btn-gold,
+html.bb-pending a.btn-gold[href="https://bytebarhq.com/get"],
+html.bb-pending #pricing,
+html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{visibility:hidden}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pipv3-bodyG" cx="0.38" cy="0.30" r="0.95">
@@ -1098,7 +1144,7 @@ function bbAuthStorage() {
     if (!s || !s.user) return null;
     return sb.from("profiles").select("pro").eq("id", s.user.id).maybeSingle();
   }).then(function (r) {
-    if (!r || !r.data || !r.data.pro) return;
+    if (!r || !r.data || !r.data.pro) { document.documentElement.classList.remove("bb-pending"); return; }
     document.documentElement.classList.add("bb-owner");
     /* 0) The hero's gold buy door is removed for owners, not converted:
        this page IS the Library home, so a converted "Open the Library"
@@ -1138,7 +1184,8 @@ function bbAuthStorage() {
       a.setAttribute("href", "#shelves");
       a.textContent = "Browse your books \u2192";
     });
-  }).catch(function () {});
+    document.documentElement.classList.remove("bb-pending");
+  }).catch(function () { document.documentElement.classList.remove("bb-pending"); });
 })();
 </script>
 <style>.owndot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#f5b544; margin-right:7px; vertical-align:1px}
