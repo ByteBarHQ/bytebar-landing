@@ -414,6 +414,52 @@ a.irow.free:hover{background:color-mix(in srgb, var(--acc) 16%, #ffffff)}
 .nav-links a.nl.active{box-shadow:none; text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:3px; text-underline-offset:4px}
 .fcol a:not(.btn){padding-top:11px; padding-bottom:11px}
 </style>
+<script>
+/* Owner-state flash guard (Cori 2026-11-18). If a Supabase auth
+   session appears stored for this browser (the chunked auth cookie,
+   or the same key in the localStorage mirror with no sign-out
+   tombstone), mark the document bb-pending BEFORE first paint: the
+   elements the owner-state script may swap stay hidden - layout
+   intact - until that script resolves, and a hard 2500ms safety
+   timeout clears the mark unconditionally, so a slow or failed
+   check can never leave a page with hidden buy buttons. No stored
+   session, no mark: guests get byte-identical behavior. */
+(function () {
+  var KEY = "sb-duutviqszajmmoskvdfy-auth-token", found = false;
+  try {
+    var parts = (document.cookie || "").split(";");
+    var tomb = false;
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf("=");
+      if (eq < 0) continue;
+      var name = parts[i].slice(0, eq).replace(/^\s+|\s+$/g, "");
+      if (name === KEY || name.indexOf(KEY + ".") === 0) found = true;
+      if (name === "bb-auth-out") tomb = true;
+    }
+    if (!found && !tomb) {
+      try { found = !!window.localStorage.getItem(KEY); } catch (e) {}
+    }
+  } catch (e) {}
+  if (!found) return;
+  document.documentElement.classList.add("bb-pending");
+  setTimeout(function () {
+    document.documentElement.classList.remove("bb-pending");
+  }, 2500);
+})();
+</script>
+<style id="bb-pending-css">
+/* Polish pass 2026-12-13 (audit S2): while the stored session
+   resolves, hold the account panel, its collapsed sign-in link,
+   and the chapter rows' status cells - the elements the session
+   paint swaps - so a signed-in reader never sees the guest form
+   and locks flash first. Visibility, not display: layout never
+   moves. The session emit releases the hold; the guard's 2500ms
+   safety timeout covers a check that never answers. Guests
+   carry no mark and are untouched. */
+html.bb-pending #acctCard,
+html.bb-pending #acctSigninLink,
+html.bb-pending .chrow .chst{visibility:hidden}
+</style>
 </head>
 
 <body>
@@ -605,6 +651,7 @@ document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
   };
   function emit() {
     BB._subs.forEach(function (f) { try { f(BB.session); } catch (e) {} });
+    document.documentElement.classList.remove("bb-pending");
   }
 /* One login (Cori 2026-11-15): supabase-js persists its session
    through this adapter into cookies scoped Domain=.bytebarhq.com, so
@@ -681,6 +728,7 @@ function bbAuthStorage() {
     });
   } else {
     BB._known = true;
+    document.documentElement.classList.remove("bb-pending");
   }
 
 
