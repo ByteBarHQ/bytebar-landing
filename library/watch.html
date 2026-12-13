@@ -405,6 +405,11 @@ footer{margin-top:0}
 .pframe{box-shadow:0 14px 44px rgba(11,30,66,.14), 0 0 34px -10px var(--acc)}
 @media(max-width:560px){ .wtitle{font-size:29px} }
 </style>
+<style>
+/* ===== QA SWEEP FIX 2026-12-13 — tap targets >=44px + small-text contrast, measured in audit/measure-results.json. Appended after the redesign block; no redesign rules edited. ===== */
+.burger{min-width:44px;min-height:44px}
+.nav-cta{min-height:44px}
+</style>
 </head>
 
 <body>

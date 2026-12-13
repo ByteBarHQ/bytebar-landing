@@ -387,6 +387,13 @@ a.irow.free:hover{background:color-mix(in srgb, var(--acc) 16%, #ffffff)}
              radial-gradient(500px 260px at 50% -10%, rgba(126,231,247,.16), transparent 70%)}
 @media(max-width:640px){ .bookhead h1{font-size:clamp(40px,12vw,52px)} }
 </style>
+<style>
+/* ===== QA SWEEP FIX 2026-12-13 — tap targets >=44px + small-text contrast, measured in audit/measure-results.json. Appended after the redesign block; no redesign rules edited. ===== */
+.burger{min-width:44px;min-height:44px}
+.nav-cta{min-height:44px}
+.kicker.left{color:var(--cyan-d)}
+.irow.chrow .st{color:var(--mut)}
+</style>
 </head>
 
 <body>
