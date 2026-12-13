@@ -667,6 +667,27 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 .nav-cta{min-height:44px}
 #demo .kicker, #pricing .kicker, #faq .kicker{color:var(--cyan-d)}
 </style>
+<style id="calm-2026-12-13">
+/* ===== ENGINEERED CALM PASS 2026-12-13 (Cori-approved, audit §6/§7) ===== */
+/* Item 2: header buy CTA -> hairline outline pill; gold stays on the
+   in-flow buy moments (hero, pricing, final, footer, sticky bar). */
+.nav .btn-gold{background:transparent; color:var(--navy); border:1px solid rgba(11,30,66,.35); box-shadow:none; text-shadow:none}
+.nav .btn-gold:hover{filter:none; border-color:rgba(11,30,66,.65)}
+.nav .btn-gold:active{transform:translateY(1px); box-shadow:none}
+/* Item 4: quieter fan, field glow down to the reference's near-invisible
+   grid, hairline cover frames, feat-cover accent glow off. */
+.hero::before{opacity:.28}
+#exams::before{opacity:.28}
+.fan .cover{box-shadow:0 1px 2px rgba(0,0,0,.30), 0 18px 42px rgba(0,0,0,.26)}
+.fan .fc1{transform:rotate(-4deg)}
+.fan .fc3{transform:rotate(4deg)}
+.cover::before{border-width:1px; border-color:rgba(255,255,255,.48)}
+.cover::after{opacity:.22}
+.fbk .cover{box-shadow:0 1px 2px rgba(7,18,40,.35), 0 12px 32px rgba(7,18,40,.20)}
+/* Rider 7.4: nav + footer link rows to >=44px touch height. */
+.nav-links a.nl{padding-top:10px; padding-bottom:10px}
+.fcol a:not(.btn){padding-top:11px; padding-bottom:11px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
