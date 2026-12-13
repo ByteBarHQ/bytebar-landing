@@ -689,6 +689,13 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 .fcol a:not(.btn){padding-top:11px; padding-bottom:11px}
 </style>
 <style id="tm-20261213">.brand .tm{font-size:.52em;font-weight:700;letter-spacing:0;line-height:1;align-self:flex-start;margin-top:3px;margin-left:-8px}</style>
+<style id="footerfix-20261213">
+/* Footer clearance for the sticky mobile buy bar (fix 2026-12-13): the bar measures 69px tall
+   at 390px with a zero safe-area inset and grows by env(safe-area-inset-bottom) on notched
+   devices. This lifts the footer bottom padding (34px desktop value kept) so at maximum scroll
+   the copyright line rests fully above the bar with ~19px of clear space. */
+@media(max-width:760px){footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
