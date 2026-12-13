@@ -1503,5 +1503,12 @@ function renderFallback() {
 })();
 
 </script>
+
+<style>
+/* ===== OUT-OF-TREE SWEEP FIX 2026-12-13 — header tap targets >=44px (burger measured 34x40, chip 40px tall, brand 34px tall at 390px). Appended last; no existing rules edited. ===== */
+.burger{min-width:44px;min-height:44px}
+.chip{min-height:44px}
+.brand{min-height:44px}
+</style>
 </body>
 </html>
