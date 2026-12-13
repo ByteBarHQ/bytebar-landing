@@ -1,5 +1,7 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
 :root{
+  --disp:'Anton',Impact,'Arial Narrow',sans-serif;
   --navy:#0b1e42; --navy2:#132c5e; --navy3:#1b3a7a;
   --bg:#f6f1e6; --card:#fffdf8; --ink:#2c2620; --mut:#6f695c; --line:#e6dcc4;
   --gold:#f5a623; --gold-d:#d98a0b;
@@ -16,7 +18,7 @@ header.site .wrap{display:flex; justify-content:space-between; align-items:cente
 header.site nav a{font-weight:600; font-size:15px; text-decoration:none; margin-left:18px}
 main{padding:36px 0 8px}
 .card{background:var(--card); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:34px 34px 28px}
-h1{color:var(--navy); font-size:clamp(30px,5vw,42px); line-height:1.12; letter-spacing:-.02em; margin-bottom:14px}
+h1{font-family:var(--disp); font-weight:400; text-transform:uppercase; color:var(--navy); font-size:clamp(32px,5vw,46px); line-height:1.05; letter-spacing:.015em; margin-bottom:14px}
 h2{color:var(--navy); font-size:23px; margin:30px 0 12px}
 p{margin-bottom:14px}
 .mut{color:var(--mut)}
@@ -37,7 +39,7 @@ ul.chapters li:last-child{border-bottom:none}
 ul.chapters a{font-weight:600; text-decoration:none}
 ul.chapters a:hover{text-decoration:underline}
 .cta{background:var(--navy); border-radius:20px; padding:30px 34px; margin:34px 0 8px; color:#fff}
-.cta h2{color:#fff; margin-top:0}
+.cta h2{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.015em; color:#fff; margin-top:0}
 .cta p{color:#dbe6f5}
 .btn{display:inline-block; font-weight:800; font-size:16px; text-decoration:none; border-radius:16px;
   padding:14px 28px; margin:6px 10px 4px 0}
