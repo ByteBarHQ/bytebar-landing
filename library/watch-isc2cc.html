@@ -12,6 +12,9 @@
 <meta property="og:site_name" content="ByteBar">
 <meta property="og:image" content="https://bytebarhq.com/og/book-og-image.png">
 <link rel="canonical" href="https://bytebarhq.com/library/watch-isc2cc.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <meta property="og:url" content="https://bytebarhq.com/library/watch-isc2cc.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How This Book Works: The Complete Book, Mapped — Certified in Cybersecurity (CC) · ByteBar Library">
@@ -341,6 +344,20 @@ a.irow.free:hover{background:#e2f1fb}
 .acct-signin-link a{color:var(--cyan-d); font-weight:700; text-decoration:none; display:inline-block; padding:5px 2px}
 .acct-signin-link a:hover{text-decoration:underline}
 </style>
+
+<style id="redesign-2026-12-13">
+/* ============ REDESIGN 2026-12-13 — Direction A: watch pages. Anton for
+   the chapter title, the book's accent (set as --acc on the page wrap)
+   on the up-next chapter rail. Player markup and scripts untouched.
+   Part of the shared book/watch style template — propagate with --acc. ============ */
+:root{--disp:'Anton',Impact,'Arial Narrow',sans-serif}
+.wtitle{font-family:var(--disp); font-weight:400; letter-spacing:.01em; font-size:36px; line-height:1.12}
+.ppanel h2{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.015em; line-height:1.1}
+.nextcard{border-left:6px solid var(--acc)}
+.nextcard .chchip{background:color-mix(in srgb, var(--acc) 82%, #0b1e42)}
+.pframe{box-shadow:0 14px 44px rgba(11,30,66,.14), 0 0 34px -10px var(--acc)}
+@media(max-width:560px){ .wtitle{font-size:29px} }
+</style>
 </head>
 
 <body>
@@ -361,7 +378,7 @@ a.irow.free:hover{background:#e2f1fb}
   </div>
 </nav>
 
-<div class="wrap"><section class="watchsec">
+<div class="wrap" style="--acc:#22C55E"><section class="watchsec">
   <div class="crumb"><span><a href="index.html">Library</a> · ISC2 · <a href="book-isc2cc.html"><b style="color:var(--navy)">Certified in Cybersecurity (CC)</b></a></span><span class="crumb-r" id="crumbR">First of three free chapters</span></div>
   <h1 class="wtitle" id="wtitle">How This Book Works: The Complete Book, Mapped</h1>
   <p class="wsub" id="wsub">The opening chapter of the Certified in Cybersecurity book — the whole map before Chapter 1: five domains, fifteen chapters, and the final exam at the end. <span style="color:var(--navy); font-weight:700">4:53 · No card, no account.</span></p>
@@ -423,7 +440,7 @@ a.irow.free:hover{background:#e2f1fb}
     </div>
     <div class="copy">
       <span>© 2026 ByteBar. All rights reserved.</span>
-      <span>Built different. 🌱</span>
+      <span>Built different.</span>
     </div>
   </div>
 </footer>

@@ -12,6 +12,9 @@
 <meta property="og:site_name" content="ByteBar">
 <meta property="og:image" content="https://bytebarhq.com/og/book-og-image.png">
 <link rel="canonical" href="https://bytebarhq.com/library/book-dvac03.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <meta property="og:url" content="https://bytebarhq.com/library/book-dvac03.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AWS Developer – Associate (DVA-C03) — ByteBar Library">
@@ -356,6 +359,34 @@ a.irow.free:hover{background:#e2f1fb}
    visual size unchanged. */
 .crumb a{display:inline-block; padding:6px 2px; margin:-6px -2px}
 </style>
+
+<style id="redesign-2026-12-13">
+/* ============ REDESIGN 2026-12-13 — Direction A: book pages join the
+   system. Anton display type for the book title and cover, the book's own
+   accent (set as --acc on the page wrap) marking its free chapters.
+   This block is part of the shared book/watch style template — propagate
+   it to every book-*.html / watch-*.html with the page's --acc. ============ */
+:root{--disp:'Anton',Impact,'Arial Narrow',sans-serif}
+.bookhead h1{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.015em;
+  font-size:clamp(46px,5.4vw,62px); line-height:1.0}
+.cov-title{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.01em; line-height:1.05}
+.bookhead .cov-title{font-size:42px}
+.bookhead .cov-title.fit{font-size:35px; line-height:1.08}
+.specs .n{font-family:var(--disp); font-weight:400; letter-spacing:.01em}
+.idx-head .t{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.05em; font-size:17px}
+/* Free chapters carry the book's accent: tinted row, accent spine, accent chip */
+.irow.free{background:color-mix(in srgb, var(--acc) 9%, #ffffff); box-shadow:inset 4px 0 0 var(--acc)}
+a.irow.free:hover{background:color-mix(in srgb, var(--acc) 16%, #ffffff)}
+.irow.free .chchip{background:color-mix(in srgb, var(--acc) 82%, #0b1e42); box-shadow:0 2px 0 rgba(11,30,66,.25)}
+.irow.free .chchip.start{background:#e8f7ee; color:var(--green-d); border:1.5px solid #bfe6cd; box-shadow:none}
+.bookhead .cover{box-shadow:0 18px 44px rgba(11,30,66,.16), 0 0 34px -8px var(--acc)}
+.final h2{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.015em;
+  font-size:clamp(32px,4.2vw,48px); line-height:1.05}
+.final::before{background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
+             repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
+             radial-gradient(500px 260px at 50% -10%, rgba(126,231,247,.16), transparent 70%)}
+@media(max-width:640px){ .bookhead h1{font-size:clamp(40px,12vw,52px)} }
+</style>
 </head>
 
 <body>
@@ -376,7 +407,7 @@ a.irow.free:hover{background:#e2f1fb}
   </div>
 </nav>
 
-<div class="wrap">
+<div class="wrap" style="--acc:#2563EB">
   <div class="crumb"><span><a href="index.html">Library</a> · Amazon Web Services · <b style="color:var(--navy)">Developer – Associate (DVA-C03)</b></span><span class="crumb-r">First three chapters free · 14 of 14 chapters live</span></div>
   <div class="bookhead">
     <div class="cover" style="--acc:#2563EB">
@@ -488,7 +519,7 @@ a.irow.free:hover{background:#e2f1fb}
     </div>
     <div class="copy">
       <span>© 2026 ByteBar. All rights reserved.</span>
-      <span>Built different. 🌱</span>
+      <span>Built different.</span>
     </div>
   </div>
 </footer>
