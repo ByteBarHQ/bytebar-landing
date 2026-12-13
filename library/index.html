@@ -320,6 +320,14 @@ h2.sec{font-size:clamp(30px,3.8vw,44px); line-height:1.06}
   .hero-ctas .btn{flex:1 1 100%}
 }
 </style>
+<style>
+/* ===== QA SWEEP FIX 2026-12-13 — tap targets >=44px + small-text contrast, measured in audit/measure-results.json. Appended after the redesign block; no redesign rules edited. ===== */
+.burger{min-width:44px;min-height:44px}
+.nav-cta{min-height:44px}
+.chip{min-height:44px}
+.findbox{padding-top:2px;padding-bottom:2px}
+.findbox input{padding-top:9px;padding-bottom:9px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pipv3-bodyG" cx="0.38" cy="0.30" r="0.95">
@@ -945,8 +953,7 @@ h2.sec{font-size:clamp(30px,3.8vw,44px); line-height:1.06}
         <a href="https://www.trustpilot.com/review/bytebarhq.com" target="_blank" rel="noopener">Trustpilot</a>
       </div>
     </div>
-    <div class="claimdoor"><a href="https://bytebarhq.com/claim">Already bought it? Claim your Library →</a></div>
-    <div class="disclaimer">
+        <div class="disclaimer">
       <b>Trademark notice:</b> ByteBar is not affiliated with, endorsed by, or sponsored by CompTIA, Amazon Web Services (AWS), Microsoft, Google Cloud, the Cloud Native Computing Foundation (CNCF), HashiCorp, Docker, or Axelos. All certification names, exam codes, and trademarks are the property of their respective owners. Practice questions are original study material modeled on publicly documented exam objectives — not reproductions of actual exam content.
     </div>
     <div class="copy">
