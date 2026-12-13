@@ -11,7 +11,7 @@
    already_owned owner-state branch are untouched. */
 :root{
   --bg:#f6f1e6; --card:#fffdf8;
-  --ink:#2c2620; --muted:#6f695c; --faint:#8a8375;
+  --ink:#2c2620; --muted:#6f695c; --faint:#6e6759;
   --navy:#0b1e42; --navy2:#132c5e;
   --line:#e6dcc4; --line2:#d9cdb0;
   --cyan:#0b8fc4; --cyan-d:#0873a0;
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
 /* ---------- header (cream blur bar, /get dialect) ---------- */
 header.top{border-bottom:1px solid var(--line);background:rgba(246,241,230,.92);backdrop-filter:blur(12px);}
 .top-in{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1180px;margin:0 auto;padding:0 20px;}
-.masthead{font-size:13px;font-weight:700;letter-spacing:.42em;color:var(--cyan-d);}
+.masthead{font-size:13px;font-weight:700;letter-spacing:.42em;color:var(--cyan-d);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;}
 .secure{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);}
 .secure svg{flex:none;}
 
@@ -208,4 +208,5 @@ input.finput:focus{border-color:var(--cyan);}
 
 footer.site{padding:26px 0 38px;border-top:1px solid var(--line);margin-top:34px;}
 footer.site .f-in{max-width:640px;margin:0 auto;padding:0 20px;font-size:12.5px;color:var(--muted);line-height:1.7;}
-footer.site .brand{color:var(--navy);letter-spacing:.3em;font-size:11px;font-weight:900;}
+footer.site .brand{color:var(--navy);letter-spacing:.3em;font-size:11px;font-weight:900;text-decoration:none;display:inline-block;padding:8px 0;}
+footer.site .exitlink{color:var(--cyan-d);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
