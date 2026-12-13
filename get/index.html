@@ -327,7 +327,6 @@ h1, .h1look{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:40
   <div class="wrap hero-in">
     <div class="eyebrow">You already own this</div>
     <h2 class="h1look">The Library is yours too.</h2>
-    <p class="sub">ByteBar Complete is one offer now: $9.99 for everything. You bought the Simulator when it stood alone — so the Library unlocks for you free, to complete the set you started. That's not a promotion; it's just fair.</p>
   </div>
 </section>
 
@@ -336,7 +335,7 @@ h1, .h1look{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:40
 
     <div class="bundle">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="eyebrow">The Library</span><span class="lvl hot">Yours — $0</span>
+        <span class="eyebrow">The Library</span><span class="lvl owned">✓ Owned</span>
       </div>
       <h3 style="font-size:20px;font-weight:700;margin:9px 0 5px;">Every book. Every chapter.</h3>
       <p style="font-size:14px;line-height:1.5;color:var(--muted);">Complete video books taught in blueprint order — each one ends in the simulator final exam you already own.</p>
@@ -346,12 +345,8 @@ h1, .h1look{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:40
         <li><span class="tick">✓</span><span>Future books included — <span class="dim">free, like your simulator updates</span></span></li>
       </ul>
       <div class="pricerow">
-        <div class="price"><span class="strike">$9.99</span>$0<small>yours free · no card, no checkout</small></div>
-        <button class="cta" id="activate-btn" type="button">Activate the Library</button>
-        <a class="cta hidden" id="open-library-btn" href="https://bytebarhq.com/library">Open the Library</a>
+        <a class="cta" id="open-library-btn" href="https://bytebarhq.com/library">Open the Library</a>
       </div>
-      <div class="okbar" id="activate-ok">Done — the Library is unlocked on this account.</div>
-      <div class="errbar" id="activate-err">That didn't finish — try again, or email bytebarco@proton.me and we'll sort it.</div>
     </div>
 
     <div class="pcard" style="opacity:.82;">
@@ -366,10 +361,6 @@ h1, .h1look{font-family:'Anton',Impact,'Arial Narrow',sans-serif; font-weight:40
 
   </div>
 
-  <div class="promise">
-    <svg width="17" height="19" viewBox="0 0 24 27" fill="none" stroke="#0873a0" stroke-width="2"><path d="M12 2l8 3v6c0 5.2-3.4 9.4-8 11C7.4 20.4 4 16.2 4 11V5l8-3z"/><path d="M8.5 12l2.4 2.4L15.5 9.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <p><b>How this works:</b> your license key (or the email you bought with) is your proof of ownership. Enter it once and both products attach to your account — after that, a sign-in link is all you ever need.</p>
-  </div>
 </div>
 </div>
 
@@ -468,44 +459,13 @@ async function init() {
     });
     st = await res.json();
   } catch { return; }
-  if (st && (st.owns_sim || st.owns_library)) {
+  if (st && st.owns_library) {
     document.getElementById("state-anon").classList.add("hidden");
     document.getElementById("state-owner").classList.remove("hidden");
     document.getElementById("hdr-state").innerHTML =
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> Signed in';
   }
 }
-
-document.getElementById("activate-btn")?.addEventListener("click", async (ev) => {
-  const btn = ev.currentTarget;
-  btn.disabled = true;
-  document.getElementById("activate-err").classList.remove("on");
-  try {
-    const { data } = await supa.auth.getSession();
-    const token = data?.session?.access_token;
-    const res = await fetch(FN + "/claim-ownership", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + token,
-        "apikey": SUPABASE_ANON_KEY,
-      },
-      body: JSON.stringify({ action: "finalize" }),
-    });
-    const out = await res.json();
-    if (out?.granted) {
-      btn.classList.add("hidden");
-      document.getElementById("open-library-btn").classList.remove("hidden");
-      document.getElementById("activate-ok").classList.add("on");
-    } else {
-      document.getElementById("activate-err").classList.add("on");
-      btn.disabled = false;
-    }
-  } catch {
-    document.getElementById("activate-err").classList.add("on");
-    btn.disabled = false;
-  }
-});
 
 init();
 </script>
