@@ -353,29 +353,9 @@ a.irow.free:hover{background:#e2f1fb}
      15px/22px it measures 330px and fits. */
   .bookhead .btn{font-size:15px; padding:14px 22px}
 }
-/* ==== Read block (study guide) — injected ==== */
-.bb-guide{margin-top:38px; background:var(--card); border:1.5px solid var(--line);
-  border-radius:var(--r); box-shadow:var(--shadow); overflow:hidden}
-.bb-guide-in{display:grid; grid-template-columns:300px 1fr; gap:34px; padding:30px}
-@media(max-width:860px){.bb-guide-in{grid-template-columns:1fr}
-  .bb-guide .cover{max-width:300px; margin:0 auto; width:100%}}
-.bb-guide .cover{aspect-ratio:auto; min-height:220px; padding:28px 20px; box-shadow:var(--shadow-lg)}
-.bb-guide .kicker{margin-bottom:8px}
-.bb-guide h2{font-size:30px; line-height:1.08; letter-spacing:-.02em; color:var(--navy); margin-bottom:10px}
-.bb-guide .facts{font-size:15.5px; font-weight:700; color:var(--navy); margin-bottom:16px}
-.bb-guide .contents{list-style:none; display:grid; gap:7px; margin:0 0 18px}
-.bb-guide .contents li{font-size:15px; font-weight:600; color:var(--ink);
-  padding-left:20px; position:relative}
-.bb-guide .contents li::before{content:""; position:absolute; left:2px; top:.62em;
-  width:8px; height:8px; border-radius:2px; background:var(--acc)}
-.bb-guide details{border-top:1.5px solid var(--line); padding-top:14px; margin-bottom:16px}
-.bb-guide summary{cursor:pointer; font-weight:800; font-size:15px; color:var(--cyan-d)}
-.bb-guide .sample{font-size:15px; color:var(--ink); margin-top:10px; line-height:1.65}
-.bb-guide .partof{font-size:15px; font-weight:600; color:var(--mut)}
-.bb-guide .ownerrow{display:none; gap:12px; flex-wrap:wrap}
-.bb-guide .gstatus{font-size:14px; font-weight:600; color:var(--mut); margin-top:12px}
-.bb-guide .gstatus.err{color:#b3261e}
-html.bb-pending .bb-guide .ownerrow{display:none}
+/* ==== Study guide owner control ==== */
+.gstatus{font-size:14px; font-weight:600; color:var(--mut); margin-top:12px}
+.gstatus.err{color:#b3261e}
 </style>
 <style id="fixlist-20261128">
 /* Fix list 2026-11-28 (F10): breadcrumb links get >=24px hit height,
@@ -529,48 +509,17 @@ html.bb-pending .chrow .chst{visibility:hidden}
         <a class="btn btn-gold" href="https://bytebarhq.com/get"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
       </div>
       <p class="hero-note" style="margin-top:16px"><b>$9.99 — everything</b>, one time · 14-day refund policy</p>
-    </div>
-  </div>
-  <!-- ==== Read block (study guide) — injected ==== -->
-  <section class="bb-guide" id="read-guide" data-guide="networkplus">
-    <div class="bb-guide-in">
-      <div class="cover" aria-hidden="true">
-        <div class="cov-mast">B Y T E B A R</div>
-        <div class="cov-code">N10-009</div>
-        <div class="cov-title">Network+</div>
-        <div class="cov-type">S T U D Y &nbsp; G U I D E</div>
-        <div class="cov-rule"></div>
-        <div class="cov-spec">EVERY ANSWER EXPLAINED</div>
-      </div>
-      <div>
-        <div class="kicker left">Read — the study guide</div>
-        <h2>The Network+ study guide</h2>
-        <p class="facts">66 pages · 200 practice questions · every answer explained</p>
-        <ul class="contents">
-          <li>How to use this guide — a 6–8 week study plan</li>
-          <li>Domain 5: Network Troubleshooting — 24%</li>
-          <li>Domain 1: Networking Concepts — 23%</li>
-          <li>Domain 2: Network Implementation — 20%</li>
-          <li>Domain 3: Network Operations — 19%</li>
-          <li>Domain 4: Network Security — 14%</li>
-          <li>Key tables — common ports, subnetting cheat sheet, 802.11 standards, cable and fiber specs</li>
-          <li>Practice questions — every answer explained</li>
-          <li>Acronym glossary and the exam-day playbook</li>
-        </ul>
-        <details>
-          <summary>Read a sample section — Domain 5: Network Troubleshooting — the 7-step methodology</summary>
-          <p class="sample">The biggest domain on the exam. CompTIA tests a repeatable methodology plus the tools that prove each theory. The 7-step troubleshooting methodology (memorize in order): 1. Identify the problem — gather information, question users, identify symptoms, determine if anything changed. 2. Establish a theory of probable cause — question the obvious first. 3. Test the theory — confirm before you touch production. 4. Establish a plan of action — identify potential effects of the fix. 5. Implement the solution or escalate. 6. Verify full system functionality — and implement preventative measures. 7. Document findings, actions, outcomes, and lessons learned. Exam tip: CompTIA loves asking for the NEXT step. If you just formed a theory, the next step is test it — not implement a fix.</p>
-        </details>
-        <p class="partof bb-guide-visitor">The full guide is part of ByteBar Complete — owners read it right here, or download the PDF and keep it.</p>
-        <div class="ownerrow bb-guide-owner">
-          <button class="btn btn-primary" type="button" data-guide-mode="read">Open the guide</button>
+      <!-- ==== Study guide owner control ==== -->
+      <div id="guide-ctl" data-guide="networkplus" style="display:none">
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px">
+          <button class="btn btn-primary" type="button" data-guide-mode="read">Read the study guide</button>
           <button class="btn btn-ghost" type="button" data-guide-mode="download">Download PDF</button>
         </div>
         <p class="gstatus" data-guide-status style="display:none"></p>
       </div>
     </div>
-  </section>
-
+  </div>
+  
   <div class="bookgrid">
     <div class="idxcard">
       <div class="idx-head"><span class="t">Chapter index — every chapter, in order</span><span class="micro">N10-009 · 29 of 29 chapters live</span></div>
@@ -890,15 +839,13 @@ function bbAuthStorage() {
 </script>
 
 <script>
-/* ==== Read block (study guide) — injected ==== */
+/* ==== Study guide owner control ==== */
 (function () {
   var GUIDE_URL = "https://duutviqszajmmoskvdfy.supabase.co/functions/v1/guide-sign-url";
   var GUIDE_KEY = "networkplus";
   var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dXR2aXFzemFqbW1vc2t2ZGZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0MDc2NTUsImV4cCI6MjEwNzk4MzY1NX0.1QN33pm_ncOHxTtY3_NUI1j2BcihogfBVsvf_C2OMO4";
-  var block = document.getElementById("read-guide");
+  var block = document.getElementById("guide-ctl");
   if (!block) return;
-  var visitor = block.querySelector(".bb-guide-visitor");
-  var ownerRow = block.querySelector(".bb-guide-owner");
   var status = block.querySelector("[data-guide-status]");
   function note(msg, err) {
     if (!status) return;
@@ -908,11 +855,11 @@ function bbAuthStorage() {
   }
   function paintGuide(session) {
     var owned = !!(session && session.user);
-    if (ownerRow) ownerRow.style.display = owned ? "flex" : "none";
-    if (visitor) visitor.style.display = owned ? "none" : "block";
+    block.style.display = owned ? "block" : "none";
     /* Owners are never sold to: hide the page's Complete price panel.
-       The book pages' own paint() never touched it, so the Read block
-       extends the same session mechanism to cover it. */
+       The book pages' own paint() never touched it, so this control
+       extends the same session mechanism to cover it (carried over
+       from the Read block it replaces). */
     document.querySelectorAll(".price-card").forEach(function (pc) {
       pc.style.display = owned ? "none" : "";
     });
@@ -924,7 +871,7 @@ function bbAuthStorage() {
       note("Sign in with the email you checked out with, and the guide opens right here.", true);
       return;
     }
-    note(mode === "download" ? "Preparing your PDF…" : "Opening the guide…", false);
+    note(mode === "download" ? "Preparing your PDF\u2026" : "Opening the guide\u2026", false);
     fetch(GUIDE_URL, {
       method: "POST",
       headers: {
@@ -943,10 +890,10 @@ function bbAuthStorage() {
         status.style.display = "none";
         window.open(r.data.url, "_blank", "noopener");
       } else {
-        note("The guide isn’t reachable right now — please try again in a moment.", true);
+        note("The guide isn\u2019t reachable right now \u2014 please try again in a moment.", true);
       }
     }).catch(function () {
-      note("The guide isn’t reachable right now — please try again in a moment.", true);
+      note("The guide isn\u2019t reachable right now \u2014 please try again in a moment.", true);
     });
   }
   block.querySelectorAll("[data-guide-mode]").forEach(function (btn) {
