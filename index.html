@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ByteBar — Video Books &amp; Practice Exams: Stop Paying $99 Per Exam</title>
-<meta name="description" content="Video books that teach the material, practice exams that mirror test day. 31 IT and nursing certifications — learn it, prove it, pass it. $9.99 one-time for everything, yours forever.">
-<meta property="og:title" content="ByteBar — Video Books &amp; Practice Exams: Stop Paying $99 Per Exam">
-<meta property="og:description" content="Video books that teach the material, practice exams that mirror test day. 31 IT and nursing certifications — learn it, prove it, pass it. $9.99 one-time for everything, yours forever.">
+<title>ByteBar — Video Books, Study Guides &amp; Practice Exams: Stop Paying $99 Per Exam</title>
+<meta name="description" content="Video books that teach the material, a written study guide for every IT exam, and practice exams that mirror test day. 31 IT and nursing certifications — learn it, prove it, pass it. $9.99 one-time for everything, yours forever.">
+<meta property="og:title" content="ByteBar — Video Books, Study Guides &amp; Practice Exams: Stop Paying $99 Per Exam">
+<meta property="og:description" content="Video books that teach the material, a written study guide for every IT exam, and practice exams that mirror test day. 31 IT and nursing certifications — learn it, prove it, pass it. $9.99 one-time for everything, yours forever.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bytebarhq.com/">
 <link rel="canonical" href="https://bytebarhq.com/">
@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ByteBar — IT Exam Prep: Video Books &amp; Practice Exams">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ByteBar — Video Books &amp; Practice Exams: Stop Paying $99 Per Exam">
-<meta name="twitter:description" content="Video books that teach the material, practice exams that mirror test day. 31 IT and nursing certifications — learn it, prove it, pass it. $9.99 one-time for everything, yours forever.">
+<meta name="twitter:title" content="ByteBar — Video Books, Study Guides &amp; Practice Exams: Stop Paying $99 Per Exam">
+<meta name="twitter:description" content="Video books that teach the material, a written study guide for every IT exam, and practice exams that mirror test day. 31 IT and nursing certifications — learn it, prove it, pass it. $9.99 one-time for everything, yours forever.">
 <meta name="twitter:image" content="https://bytebarhq.com/og-image.png">
 <script>
 /* Owner-state flash guard (Cori 2026-11-18). If a Supabase auth
@@ -570,14 +570,28 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 .fan{position:relative; height:352px}
 .fan .cover{position:absolute; width:248px; box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .fan .fc1{left:0; top:146px; transform:rotate(-7deg); z-index:1}
-.fan .fc2{left:50%; margin-left:-124px; top:0; z-index:3}
+.fan .fc2{left:50%; margin-left:-116px; top:0; z-index:3; width:230px}
 .fan .fc3{right:0; top:146px; transform:rotate(7deg); z-index:2}
 @media(max-width:960px){
   .hero-inner{grid-template-columns:1fr; gap:38px}
   .fan{height:296px; max-width:520px; width:100%; margin:0 auto}
   .fan .cover{width:232px}
-  .fan .fc2{margin-left:-122px}
+  .fan .fc2{margin-left:-122px; width:227px}
   .fan .fc1, .fan .fc3{top:104px}
+}
+@media(max-width:551px) and (min-width:522px){
+  /* Fan sliver 522-551px: the front cover tracks the masthead letter
+     gaps of the covers behind it (fluid width), and its type steps
+     down to match the narrower card. */
+  .fan .fc2{margin-left:calc(137.75px - 50%); width:calc(100% - 293px)}
+  .fan .fc2 .cov-mast{font-size:10px}
+  .fan .fc2 .cov-code{font-size:13px; margin-top:8px}
+  .fan .fc2 .cov-title{font-size:26px; margin-top:5px}
+  .fan .fc2 .cov-type{font-size:9.5px; margin-top:7px}
+  .fan .fc2 .cov-rule{margin-top:8px}
+}
+@media(max-width:521px){
+  .fan .fc2{margin-left:-116px; width:218px}
 }
 @media(max-width:640px){
   .hero{padding:48px 0 54px}
@@ -587,7 +601,8 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 @media(max-width:520px){
   .fan{height:214px}
   .fan .cover{width:164px; padding:23px 10px}
-  .fan .fc2{margin-left:-86px}
+  .fan .fc2{margin-left:-88px}
+  .fan .fc3{right:-3px}
   .fan .fc1, .fan .fc3{top:76px}
   .fan .cov-mast{font-size:8px; line-height:1.2}
   .fan .cov-code{font-size:10px; margin-top:6px; line-height:1.2}
@@ -736,9 +751,8 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 <header class="hero" id="top">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-    <span class="sticker">LEARN IT · PROVE IT · PASS IT</span>
     <h1>Stop paying <span class="strike">$99</span><br>per exam.</h1>
-    <p class="def">ByteBar is the whole system: video books that teach you the material chapter by chapter, plus practice exams that mirror test day — timed, scored, with domain breakdowns. All 31 exams included. One price. Yours forever.</p>
+    <p class="def">ByteBar is the whole system: video books that teach you the material chapter by chapter, a written study guide for every IT exam, and practice exams that mirror test day — timed, scored, with domain breakdowns. All 31 exams included. One price. Yours forever.</p>
 
     <div class="hero-ctas">
       <a class="btn btn-gold btn-lg" href="https://bytebarhq.com/get" rel="noopener"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
@@ -778,8 +792,9 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
     <h2 class="sec reveal">Learn it. Prove it. Pass it.</h2>
     <div class="steps">
       <div class="step reveal"><div class="num">1</div><h3>Learn — watch the book</h3><p>Every exam has a complete video book in the Library, taught chapter by chapter in exam order. The first three chapters of every book are free.</p></div>
-      <div class="step reveal"><div class="num">2</div><h3>Prove — take the practice exam</h3><p>Take the same exam in the Simulator — timed, scored, in the real format. Your domain breakdown shows exactly what still needs work.</p></div>
-      <div class="step reveal"><div class="num">3</div><h3>Pass — walk in ready</h3><p>Go back to the chapters behind your weak domains, re-test, and book the real exam when your scores say you're ready.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Read — study the guide</h3><p>Every IT exam also has a written study guide: the same material in print, with its own practice questions and every answer explained. Read it in your browser, or download the PDF and keep it.</p></div>
+<div class="step reveal"><div class="num">3</div><h3>Prove — take the practice exam</h3><p>Take the same exam in the Simulator — timed, scored, in the real format. Your domain breakdown shows exactly what still needs work.</p></div>
+      <div class="step reveal"><div class="num">4</div><h3>Pass — walk in ready</h3><p>Go back to the chapters behind your weak domains, re-test, and book the real exam when your scores say you're ready.</p></div>
     </div>
       <div class="door-links reveal">
         <a class="tlink" href="/library/">Watch the first three chapters free <span class="arr" aria-hidden="true">→</span></a>
@@ -810,179 +825,8 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 <section class="block" id="exams">
   <div class="wrap">
     <div class="kicker reveal">Every exam — one home</div>
-    <h2 class="sec reveal">31 exams. Watch the book.<br>Take the final exam.</h2>
-    <p class="lead reveal">Every exam lives here once. Watch its video book in the Library — the first three chapters of every book are free — then sit its final exam in the Simulator: timed, scored, on the real exam's clock and format, with a domain breakdown after every attempt. <b>31,000 exam-style questions across the full bank, every answer explained.</b> <b>Not per exam. All of them.</b></p>
-    <div class="feat reveal">
-      <div class="fbk" style="--acc:#3896FF">
-        <a class="covlink" href="https://bytebarhq.com/library/book-secplus.html" aria-label="Watch the book: CompTIA Security+">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">SY0-701</div>
-            <div class="cov-title">Security+</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">CompTIA Security+</div>
-        <div class="fbk-meta">CompTIA · 31 chapters</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#EF4444">
-        <a class="covlink" href="https://bytebarhq.com/library/book-pentestplus.html" aria-label="Watch the book: CompTIA PenTest+">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">PT0-003</div>
-            <div class="cov-title">PenTest+</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">CompTIA PenTest+</div>
-        <div class="fbk-meta">CompTIA</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#D946EF">
-        <a class="covlink" href="https://bytebarhq.com/library/book-cysa.html" aria-label="Watch the book: CompTIA CySA+">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">CS0-004</div>
-            <div class="cov-title">CySA+</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">CompTIA CySA+</div>
-        <div class="fbk-meta">CompTIA</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#F5B544">
-        <a class="covlink" href="https://bytebarhq.com/library/book-cissp.html" aria-label="Watch the book: ISC2 CISSP">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">ISC2</div>
-            <div class="cov-title">CISSP</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">ISC2 CISSP</div>
-        <div class="fbk-meta">ISC2</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#FF9900">
-        <a class="covlink" href="https://bytebarhq.com/library/book-saac03.html" aria-label="Watch the book: AWS Solutions Architect – Associate">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">SAA-C03</div>
-            <div class="cov-title fit">Solutions Architect</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">AWS Solutions Architect – Associate</div>
-        <div class="fbk-meta">Amazon Web Services</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#38BDF8">
-        <a class="covlink" href="https://bytebarhq.com/library/book-az104.html" aria-label="Watch the book: Microsoft Azure Administrator">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">AZ-104</div>
-            <div class="cov-title fit">Azure Administrator</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">Microsoft Azure Administrator</div>
-        <div class="fbk-meta">Microsoft</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#FBBF24">
-        <a class="covlink" href="https://bytebarhq.com/library/book-linuxplus.html" aria-label="Watch the book: CompTIA Linux+">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">XK0-006</div>
-            <div class="cov-title">Linux+</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">CompTIA Linux+</div>
-        <div class="fbk-meta">CompTIA</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#2DD4BF">
-        <a class="covlink" href="https://bytebarhq.com/library/book-ccna.html" aria-label="Watch the book: Cisco CCNA">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">200-301</div>
-            <div class="cov-title">CCNA</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">Cisco CCNA</div>
-        <div class="fbk-meta">Cisco</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#34D399">
-        <a class="covlink" href="https://bytebarhq.com/library/book-networkplus.html" aria-label="Watch the book: CompTIA Network+">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">N10-009</div>
-            <div class="cov-title">Network+</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">CompTIA Network+</div>
-        <div class="fbk-meta">CompTIA</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#EE0000">
-        <a class="covlink" href="https://bytebarhq.com/library/book-rhcsa.html" aria-label="Watch the book: Red Hat RHCSA">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">EX200</div>
-            <div class="cov-title">RHCSA</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">Red Hat RHCSA</div>
-        <div class="fbk-meta">Red Hat</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#F43F5E">
-        <a class="covlink" href="https://bytebarhq.com/library/book-cka.html" aria-label="Watch the book: Certified Kubernetes Administrator">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">CNCF</div>
-            <div class="cov-title fit fit-long">Kubernetes Administrator</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">Certified Kubernetes Administrator</div>
-        <div class="fbk-meta">CNCF</div>
-        <span class="fbk-tag">FIRST 3 CHAPTERS FREE</span>
-      </div>
-      <div class="fbk" style="--acc:#F472B6">
-        <a class="covlink" href="https://bytebarhq.com/library/book-nclexrn.html" aria-label="Watch the book: NCLEX-RN">
-          <div class="cover">
-            <div class="cov-mast">B Y T E B A R</div>
-            <div class="cov-code">REGISTERED NURSE</div>
-            <div class="cov-title">NCLEX-RN</div>
-            <div class="cov-type">V I D E O &nbsp; B O O K</div>
-            <div class="cov-rule"></div>
-          </div>
-        </a>
-        <div class="fbk-name">NCLEX-RN</div>
-        <div class="fbk-meta">Nursing · 16 chapters</div>
-        <span class="fbk-tag">IN PRODUCTION · CHAPTERS LANDING</span>
-      </div>
-    </div>
-    <p class="feat-note reveal">Plus <b>19 more</b> below — every exam, every book, all included.</p>
+    <h2 class="sec reveal">31 exams. Watch the book.<br>Read the guide. Take the final exam.</h2>
+    <p class="lead reveal">Every exam lives here once. Watch its video book in the Library — the first three chapters of every book are free — read its study guide, then sit its final exam in the Simulator: timed, scored, on the real exam's clock and format, with a domain breakdown after every attempt. <b>31,000 exam-style questions across the full bank, every answer explained.</b> <b>Not per exam. All of them.</b></p>
     <div class="examcats">
       <div class="examcat reveal">
         <h3>Cloud</h3>
@@ -1074,10 +918,11 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
     <div class="price-wrap reveal">
       <div class="price-card">
         <div class="amount">$9.99</div>
-        <div class="per"><b>one-time payment</b> · all 31 exams + the Library · yours forever</div>
+        <div class="per"><b>one-time payment</b> · all 31 exams + the Library + the study guides · yours forever</div>
         <ul class="plist">
           <li><span class="ck">✓</span> All 31 certification exams unlocked</li>
           <li><span class="ck">✓</span> Every video book in the Library — included</li>
+<li><span class="ck">✓</span> A written study guide for every IT exam — read in the browser or download the PDF</li>
           <li><span class="ck">✓</span> Full question banks, every answer explained</li>
           <li><span class="ck">✓</span> Timed simulations in real exam formats</li>
           <li><span class="ck">✓</span> Hands-on terminal tasks (CKA &amp; CKAD)</li>
@@ -1086,8 +931,6 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
           <li><span class="ck">✓</span> Free future question additions</li>
         </ul>
         <a class="btn btn-gold btn-lg" href="https://bytebarhq.com/get" rel="noopener" style="width:100%"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
-        <p class="price-note">One payment · Yours forever · No subscription, ever.</p>
-        <div class="vs">They charge <b>$99 per exam, per year</b>.<br>We charge <b>$9.99 for all of them, forever</b>.</div>
       </div>
     </div>
     </div>
@@ -1100,13 +943,15 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
     <div class="kicker reveal">FAQ</div>
     <h2 class="sec reveal">Questions, answered straight.</h2>
     <div class="faq">
-      <div class="faq-item reveal"><button class="faq-q">Is $9.99 per exam, or for all exams?<span class="pm">+</span></button><div class="faq-a"><p><b>All exams.</b> One $9.99 payment unlocks all 31 exams and every video book in the Library — full question banks, timed simulations, terminal tasks, everything. Others charge $99 per exam, per year. We charge $9.99 for all of them, forever.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Is $9.99 per exam, or for all exams?<span class="pm">+</span></button><div class="faq-a"><p><b>All exams.</b> One $9.99 payment unlocks all 31 exams, every video book in the Library, and the study guide for every IT exam — full question banks, timed simulations, terminal tasks, everything. Others charge $99 per exam, per year. We charge $9.99 for all of them, forever.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q">Is this a subscription?<span class="pm">+</span></button><div class="faq-a"><p><b>No.</b> One-time payment, lifetime access — including all future question additions. No renewals, ever.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q">How do refunds work?<span class="pm">+</span></button><div class="faq-a"><p><b>The ByteBar promise:</b> if anything you buy here is defective, email us at bytebarco@proton.me within 14 days and we refund you — no forms, no phone tree, no argument.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q">Why is it so cheap? What&apos;s the catch?<span class="pm">+</span></button><div class="faq-a"><p><b>There&apos;s no catch.</b> No enterprise sales team, no investors demanding 10x returns, no Super Bowl ads. We&apos;re a small crew that got tired of the $99-per-exam racket, so we built the prep we wished existed and priced it at what it honestly costs to run. The low price is the whole point — not a warning sign.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q">How does the free trial work?<span class="pm">+</span></button><div class="faq-a"><p>Two ways to start free. Every exam includes a <b>free 10-question taste</b> with full explanations — no credit card, no signup. And in the Library, the <b>first three chapters of every video book are free</b> to watch. When you're ready for the full books, full banks, timed sims, and score reports, unlock ByteBar Complete for $9.99.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q">Why pay when free videos and resources exist?<span class="pm">+</span></button><div class="faq-a"><p>Free videos are great for learning concepts — the first three chapters of every book in our Library are free for exactly that. But watching isn&apos;t practicing. A video can&apos;t time you, can&apos;t show which domains you&apos;re leaking points in, can&apos;t run a kubectl terminal, and can&apos;t tell you whether you&apos;d actually pass before you spend hundreds on the real exam. ByteBar is where you find out if you&apos;re ready.</p></div></div>
-      <div class="faq-item reveal"><button class="faq-q">Which exams are included?<span class="pm">+</span></button><div class="faq-a"><p><b>All 31</b> — every exam in the list above: cloud, security, DevOps &amp; containers, systems &amp; service, and nursing. Every exam carries a full bank of exam-style questions, and its video book in the Library teaches it chapter by chapter.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Are the study guides included, or sold separately?<span class="pm">+</span></button><div class="faq-a"><p><b>Included.</b> Every IT exam's study guide comes with ByteBar Complete — the full guide, its practice questions, and every answer explained. Read it right in your browser, or download the PDF to keep. Nothing extra to buy, no per-exam fees — the same one price covers the books, the guides, and the simulator.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q">Can I download the guides?<span class="pm">+</span></button><div class="faq-a"><p>Yes. Sign in, open your exam, and download the PDF — yours to keep, on any device, like everything else here.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q">Which exams are included?<span class="pm">+</span></button><div class="faq-a"><p><b>All 31</b> — every exam in the list above: cloud, security, DevOps &amp; containers, systems &amp; service, and nursing. Every exam carries a full bank of exam-style questions, and its video book in the Library teaches it chapter by chapter. Every IT exam also carries a written study guide, included the same way.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q">What are the terminal tasks?<span class="pm">+</span></button><div class="faq-a"><p>CKA and CKAD include <b>hands-on terminal exams</b>: type real kubectl commands into a simulated terminal against realistic cluster tasks — the same performance-based format as the real exams. Your first 10 questions on each are free in the Simulator.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q">Can I use it on my phone?<span class="pm">+</span></button><div class="faq-a"><p><b>Yes.</b> Mobile-first — practice on your phone, tablet, or desktop. Progress, XP, and streaks sync with your account.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q">Do I need to install anything?<span class="pm">+</span></button><div class="faq-a"><p><b>No.</b> Runs entirely in your browser. Nothing to download.</p></div></div>
@@ -1134,8 +979,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
     <div class="fgrid2">
       <div class="fcol">
         <div class="fbrand">BYTEBAR</div>
-        <p>Video books that teach it. Practice exams that prove it. 31 certifications, one price. No racket.</p>
-        <p style="margin-top:16px"><a class="btn btn-gold" href="https://bytebarhq.com/get" rel="noopener"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a></p>
+        <p>Video books that teach it. Study guides that ground it. Practice exams that prove it. 31 certifications, one price. No racket.</p>
               </div>
       <div class="fcol">
         <h4>Product</h4>
@@ -1148,7 +992,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
       </div>
       <div class="fcol">
         <h4>Study Guides</h4>
-        <a href="https://www.etsy.com/shop/ByteBarExamPrep" target="_blank" rel="noopener">Etsy Shop</a>
+        <a href="/library/">Read a study guide</a>
       </div>
       <div class="fcol">
         <h4>Connect</h4>
