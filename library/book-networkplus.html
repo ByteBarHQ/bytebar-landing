@@ -250,13 +250,13 @@ a.irow.free:hover{background:#e2f1fb}
 .chchip{display:inline-flex; align-items:center; height:30px; padding:0 12px; border-radius:9px;
   background:linear-gradient(135deg,var(--navy),var(--navy3)); color:#fff; font-weight:800; font-size:13px; flex:none;
   box-shadow:0 2px 0 rgba(11,30,66,.3)}
-.chchip.start{background:#e8f7ee; color:var(--green-d); box-shadow:none; border:1.5px solid #bfe6cd;
+.chchip.start{background:color-mix(in srgb, var(--acc) 16%, #fff); color:color-mix(in srgb, var(--acc) 74%, #0b1e42); box-shadow:none; border:1.5px solid color-mix(in srgb, var(--acc) 45%, #fff);
   font-size:11px; letter-spacing:.12em}
 .chchip.exam{background:var(--card); color:var(--cyan-d); box-shadow:none; border:2px solid var(--cyan);
   font-size:11px; letter-spacing:.12em}
 .playbtn{width:44px; height:44px; border-radius:50%; flex:none; display:inline-flex; align-items:center; justify-content:center;
   background:linear-gradient(180deg,#22b8e8,var(--cyan)); box-shadow:0 4px 0 var(--cyan-d)}
-.freetag2{font-size:11px; font-weight:800; letter-spacing:.05em; background:#e8f7ee; color:var(--green-d);
+.freetag2{font-size:11px; font-weight:800; letter-spacing:.05em; background:color-mix(in srgb, var(--acc) 16%, #fff); color:color-mix(in srgb, var(--acc) 74%, #0b1e42);
   border-radius:6px; padding:5px 10px; white-space:nowrap}
 .idxnote{padding:14px 22px; font-size:13.5px; color:var(--mut); border-bottom:1px solid var(--line); line-height:1.55}
 .idxnote b{color:var(--navy)}
@@ -353,9 +353,6 @@ a.irow.free:hover{background:#e2f1fb}
      15px/22px it measures 330px and fits. */
   .bookhead .btn{font-size:15px; padding:14px 22px}
 }
-/* ==== Study guide owner control ==== */
-.gstatus{font-size:14px; font-weight:600; color:var(--mut); margin-top:12px}
-.gstatus.err{color:#b3261e}
 </style>
 <style id="fixlist-20261128">
 /* Fix list 2026-11-28 (F10): breadcrumb links get >=24px hit height,
@@ -381,7 +378,7 @@ a.irow.free:hover{background:#e2f1fb}
 .irow.free{background:color-mix(in srgb, var(--acc) 9%, #ffffff); box-shadow:inset 4px 0 0 var(--acc)}
 a.irow.free:hover{background:color-mix(in srgb, var(--acc) 16%, #ffffff)}
 .irow.free .chchip{background:color-mix(in srgb, var(--acc) 82%, #0b1e42); box-shadow:0 2px 0 rgba(11,30,66,.25)}
-.irow.free .chchip.start{background:#e8f7ee; color:var(--green-d); border:1.5px solid #bfe6cd; box-shadow:none}
+.irow.free .chchip.start{background:color-mix(in srgb, var(--acc) 16%, #fff); color:color-mix(in srgb, var(--acc) 74%, #0b1e42); border:1.5px solid color-mix(in srgb, var(--acc) 45%, #fff); box-shadow:none}
 .bookhead .cover{box-shadow:0 18px 44px rgba(11,30,66,.16), 0 0 34px -8px var(--acc)}
 .final h2{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.015em;
   font-size:clamp(32px,4.2vw,48px); line-height:1.05}
@@ -474,9 +471,6 @@ html.bb-pending .chrow .chst{visibility:hidden}
     <div class="nav-links" id="navlinks">
       <a class="nl active" href="index.html">Library</a>
       <a class="nl" href="https://sim.bytebarhq.com/">Simulator</a>
-      <a class="nl" href="https://bytebarhq.com/#pricing">Pricing</a>
-      <a class="nl" href="https://bytebarhq.com/#faq">FAQ</a>
-      <a class="nl dim" href="https://www.etsy.com/shop/ByteBarExamPrep">Study Guides</a>
       <a class="nl" href="https://sim.bytebarhq.com/sim-preview/?profile=1">Sign In</a>
       <a class="btn btn-gold" href="https://bytebarhq.com/get">Get ByteBar Complete</a>
     </div>
@@ -484,7 +478,7 @@ html.bb-pending .chrow .chst{visibility:hidden}
 </nav>
 
 <div class="wrap" style="--acc:#34D399">
-  <div class="crumb"><span><a href="index.html">Library</a> · CompTIA · <b style="color:var(--navy)">Network+ (N10-009)</b></span><span class="crumb-r">First three chapters free · 29 of 29 chapters live</span></div>
+  <div class="crumb"><span><a href="index.html">Library</a> · CompTIA · <b style="color:var(--navy)">Network+ (N10-009)</b></span></div>
   <div class="bookhead">
     <div class="cover" style="--acc:#34D399">
       <div class="cov-mast">B Y T E B A R</div>
@@ -507,15 +501,6 @@ html.bb-pending .chrow .chst{visibility:hidden}
       <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:26px">
         <a class="btn btn-primary" href="watch-networkplus.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg> Watch three chapters — free</a>
         <a class="btn btn-gold" href="https://bytebarhq.com/get"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
-      </div>
-      <p class="hero-note" style="margin-top:16px"><b>$9.99 — everything</b>, one time · 14-day refund policy</p>
-      <!-- ==== Study guide owner control ==== -->
-      <div id="guide-ctl" data-guide="networkplus" style="display:none">
-        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px">
-          <button class="btn btn-primary" type="button" data-guide-mode="read">Read the study guide</button>
-          <button class="btn btn-ghost" type="button" data-guide-mode="download">Download PDF</button>
-        </div>
-        <p class="gstatus" data-guide-status style="display:none"></p>
       </div>
     </div>
   </div>
@@ -562,11 +547,11 @@ html.bb-pending .chrow .chst{visibility:hidden}
       <ul class="plist">
         <li><span class="ck">✓</span><span><b>This book, unlocked</b> — all 29 chapters + the final exam</span></li>
         <li><span class="ck">✓</span><span><b>Every other book too</b> — 30 books in all, 200+ chapters</span></li>
-        <li><span class="ck">✓</span><span><b>The Simulator</b> — 31 exams, 1,000 questions each</span></li>
+        <li><span class="ck">✓</span><span><b>The study guide</b> — this exam's guide: read it here, or download the PDF</span></li>
+<li><span class="ck">✓</span><span><b>The Simulator</b> — 31 exams, 1,000 questions each</span></li>
       </ul>
       <a class="btn btn-gold btn-lg" style="width:100%" href="https://bytebarhq.com/get">Get ByteBar Complete</a>
       <p class="price-note">Unlocks the moment you check out. If it doesn't work as described, refunds are available for 14 days.</p>
-      <p class="price-note">Already own it? <a href="#acctCard" style="color:var(--cyan-d); font-weight:700; text-decoration:none">Sign in</a> and pick up where you left off.</p>
     </div>
     
 <div class="acctcard" id="acctCard">
@@ -595,7 +580,7 @@ html.bb-pending .chrow .chst{visibility:hidden}
     <div class="fgrid2">
       <div class="fcol">
         <div class="fbrand">BYTEBAR</div>
-        <p>Video books and practice exams that prepare you like it's test day. Every book taught in order, every exam in the simulator, one price.</p>
+        <p>Video books, study guides, and practice exams that prepare you like it's test day. Every book taught in order, every exam in the simulator, one price.</p>
       </div>
       <div class="fcol">
         <h4>Product</h4>
@@ -606,7 +591,7 @@ html.bb-pending .chrow .chst{visibility:hidden}
       </div>
       <div class="fcol">
         <h4>Study Guides</h4>
-        <a href="https://www.etsy.com/shop/ByteBarExamPrep" target="_blank" rel="noopener">Etsy Shop</a>
+        <a href="/library/">Read a study guide</a>
       </div>
       <div class="fcol">
         <h4>Connect</h4>
@@ -835,75 +820,6 @@ function bbAuthStorage() {
       });
     }
   });
-})();
-</script>
-
-<script>
-/* ==== Study guide owner control ==== */
-(function () {
-  var GUIDE_URL = "https://duutviqszajmmoskvdfy.supabase.co/functions/v1/guide-sign-url";
-  var GUIDE_KEY = "networkplus";
-  var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dXR2aXFzemFqbW1vc2t2ZGZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0MDc2NTUsImV4cCI6MjEwNzk4MzY1NX0.1QN33pm_ncOHxTtY3_NUI1j2BcihogfBVsvf_C2OMO4";
-  var block = document.getElementById("guide-ctl");
-  if (!block) return;
-  var status = block.querySelector("[data-guide-status]");
-  function note(msg, err) {
-    if (!status) return;
-    status.style.display = "block";
-    status.className = "gstatus" + (err ? " err" : "");
-    status.textContent = msg;
-  }
-  function paintGuide(session) {
-    var owned = !!(session && session.user);
-    block.style.display = owned ? "block" : "none";
-    /* Owners are never sold to: hide the page's Complete price panel.
-       The book pages' own paint() never touched it, so this control
-       extends the same session mechanism to cover it (carried over
-       from the Read block it replaces). */
-    document.querySelectorAll(".price-card").forEach(function (pc) {
-      pc.style.display = owned ? "none" : "";
-    });
-  }
-  function ask(mode) {
-    var s = window.BB && window.BB.session;
-    var token = (s && s.access_token) || null;
-    if (!token) {
-      note("Sign in with the email you checked out with, and the guide opens right here.", true);
-      return;
-    }
-    note(mode === "download" ? "Preparing your PDF\u2026" : "Opening the guide\u2026", false);
-    fetch(GUIDE_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + token,
-        "apikey": ANON_KEY
-      },
-      body: JSON.stringify({ guide: GUIDE_KEY, mode: mode })
-    }).then(function (res) {
-      return res.json().then(function (data) {
-        return { status: res.status, data: data };
-      });
-    }).then(function (r) {
-      if (r.status === 200 && r.data && r.data.url) {
-        note("", false);
-        status.style.display = "none";
-        window.open(r.data.url, "_blank", "noopener");
-      } else {
-        note("The guide isn\u2019t reachable right now \u2014 please try again in a moment.", true);
-      }
-    }).catch(function () {
-      note("The guide isn\u2019t reachable right now \u2014 please try again in a moment.", true);
-    });
-  }
-  block.querySelectorAll("[data-guide-mode]").forEach(function (btn) {
-    btn.addEventListener("click", function () { ask(btn.getAttribute("data-guide-mode")); });
-  });
-  if (window.BB && window.BB.onSession) {
-    window.BB.onSession(paintGuide);
-  } else {
-    paintGuide(null);
-  }
 })();
 </script>
 
