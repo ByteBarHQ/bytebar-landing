@@ -485,6 +485,9 @@ html.bb-pending .chrow .chst{visibility:hidden}
 .guide-state h2{font-size:28px;color:var(--navy);margin-bottom:10px;line-height:1.15}
 .guide-state p{color:var(--mut);font-weight:600;font-size:16px;line-height:1.55;max-width:560px}
 .guide-state .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.guide-etsy{margin-top:20px;font-size:14.5px;font-weight:600;color:var(--mut)}
+.guide-etsy a{color:var(--cyan-d);text-decoration:none}
+.guide-etsy a:hover{text-decoration:underline}
 .guide-view{margin-top:22px;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
 .guide-view iframe{display:block;width:100%;height:calc(100vh - 250px);min-height:540px;border:0}
 @media (max-width:640px){.guide-view iframe{height:calc(100vh - 230px);min-height:430px}}
@@ -838,6 +841,53 @@ function bbAuthStorage() {
   "questions": null
  }
 };
+  /* The Etsy door (Cori 2026-12-21): a visitor who can't read the guide
+     here — signed out, or signed in without Complete — is offered this
+     exam's guide on Etsy instead of a dead end. One quiet line under the
+     locked states' actions. Keys with no live Etsy listing (dvac03) are
+     simply absent, and the line is omitted for them. Map of record:
+     hidden_files/site-guides-refresh-2026-12-20/etsy-map.json */
+  var ETSY = {
+    "aplus": "https://www.etsy.com/listing/4575974432",
+    "networkplus": "https://www.etsy.com/listing/4644746726",
+    "secplus": "https://www.etsy.com/listing/4575952660",
+    "secplus801": "https://www.etsy.com/listing/4616397165",
+    "linuxplus": "https://www.etsy.com/listing/4637223977",
+    "cysa": "https://www.etsy.com/listing/4575973271",
+    "pentestplus": "https://www.etsy.com/listing/4637231190",
+    "cloudplus": "https://www.etsy.com/listing/4637240429",
+    "secai": "https://www.etsy.com/listing/4586097643",
+    "clfc02": "https://www.etsy.com/listing/4637250999",
+    "saac03": "https://www.etsy.com/listing/4582134610",
+    "sapc03": "https://www.etsy.com/listing/4615590235",
+    "aifc01": "https://www.etsy.com/listing/4637248120",
+    "az104": "https://www.etsy.com/listing/4576446474",
+    "az900": "https://www.etsy.com/listing/4575964849",
+    "az802": "https://www.etsy.com/listing/4583431370",
+    "md102": "https://www.etsy.com/listing/4638303022",
+    "sc500": "https://www.etsy.com/listing/4583417573",
+    "gcpace": "https://www.etsy.com/listing/4637235050",
+    "ccna": "https://www.etsy.com/listing/4575978954",
+    "cka": "https://www.etsy.com/listing/4576004228",
+    "ckad": "https://www.etsy.com/listing/4579788172",
+    "dca": "https://www.etsy.com/listing/4644747910",
+    "terraform": "https://www.etsy.com/listing/4644748952",
+    "rhcsa": "https://www.etsy.com/listing/4600874506",
+    "itil4": "https://www.etsy.com/listing/4575988072",
+    "cissp": "https://www.etsy.com/listing/4576002708",
+    "isc2cc": "https://www.etsy.com/listing/4637238017",
+    "ccsp": "https://www.etsy.com/listing/4637252538",
+    "zerotrust": "https://www.etsy.com/listing/4591936409",
+    "nclexrn": "https://www.etsy.com/listing/4576490466",
+    "nclexpn": "https://www.etsy.com/listing/4589365127",
+    "teas": "https://www.etsy.com/listing/4583916377",
+    "hesi": "https://www.etsy.com/listing/4589363121"
+  };
+  function etsyLine() {
+    var url = ETSY[key];
+    if (!url) return "";
+    return '<p class="guide-etsy"><a href="' + url + '" target="_blank" rel="noopener">Or get just this guide on Etsy &rarr;</a></p>';
+  }
   var key = null;
   try { key = new URLSearchParams(window.location.search).get("exam"); } catch (e) {}
   var entry = key ? CATALOG[key] : null;
@@ -906,14 +956,14 @@ function bbAuthStorage() {
         + "<p>Sign in with the account you checked out with, and the guide "
         + "opens right here on screen \u2014 yours to read or download.</p>"
         + '<div class="row"><a class="btn btn-primary" href="https://sim.bytebarhq.com/sim-preview/?profile=1">Sign In</a>'
-        + BACK + "</div>");
+        + BACK + "</div>" + etsyLine());
   }
   function notOwnerState() {
     state("<h2>This study guide is part of ByteBar Complete.</h2>"
         + "<p>Complete pairs every video book with its study guide and the "
         + "full practice simulator \u2014 this guide included.</p>"
         + '<div class="row"><a class="btn btn-gold" href="https://bytebarhq.com/get">Get ByteBar Complete</a>'
-        + BACK + "</div>");
+        + BACK + "</div>" + etsyLine());
   }
   function errorState() {
     state("<h2>The guide isn&rsquo;t reachable right now.</h2>"
