@@ -174,7 +174,7 @@ a{color:inherit}
 .hero-inner{position:relative; text-align:center; max-width:860px; margin:0 auto}
 .sticker{display:inline-block; background:var(--navy); color:#7ee7f7; font-weight:800; font-size:13px; letter-spacing:.14em;
   padding:8px 18px; border-radius:999px; transform:rotate(-2deg); margin-bottom:22px; box-shadow:0 3px 0 rgba(11,30,66,.3)}
-.hero h1{font-size:clamp(44px,7vw,76px); line-height:1.0; letter-spacing:-.03em; color:var(--navy); margin-bottom:20px}
+.hero h1{font-size:clamp(44px,7vw,76px); line-height:1.06; letter-spacing:-.03em; color:var(--navy); margin-bottom:20px}
 .hero h1 .strike{position:relative; color:var(--mut); font-weight:700}
 .hero h1 .strike::after{content:""; position:absolute; left:-2%; right:-2%; top:52%; height:6px; background:#ef4444;
   border-radius:4px; transform:rotate(-3deg)}
@@ -737,8 +737,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
       <div class="nav-links" id="navlinks">
         <a class="nl" href="https://bytebarhq.com/library/">Library</a>
         <a class="nl" href="https://sim.bytebarhq.com/sim-preview/">Simulator</a>
-        <a class="nl" href="https://bytebarhq.com/#pricing">Pricing</a>
-        <a class="nl" href="https://bytebarhq.com/#faq">FAQ</a>
+        <a class="nl dim" href="https://bytebarhq.com/library/">Study Guides</a>
         <a class="nl" href="https://sim.bytebarhq.com/sim-preview/?profile=1">Sign In</a>
       </div>
       <a class="btn btn-gold nav-cta" href="https://bytebarhq.com/get" rel="noopener"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
@@ -1257,7 +1256,7 @@ function bbAuthStorage() {
       pc.innerHTML = '<div style="text-align:center; padding:30px 10px 10px">' +
         '<div style="font-size:30px; font-weight:900; color:var(--navy)">You own ByteBar Complete</div>' +
         '<p style="color:var(--mut); font-weight:600; margin:8px auto 18px; max-width:520px">Every book on this shelf is already yours \u2014 pick one and keep going.</p>' +
-        '<a class="btn btn-primary btn-lg" href="#shelves">Browse your books</a></div>';
+        '<a class="btn btn-primary btn-lg" href="https://bytebarhq.com/library/#shelves">Browse your books</a></div>';
     }
     document.documentElement.classList.remove("bb-pending");
   }).catch(function () { document.documentElement.classList.remove("bb-pending"); });
