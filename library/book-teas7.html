@@ -62,6 +62,7 @@ a{color:inherit}
 .nav{position:sticky; top:0; z-index:50; background:rgba(246,241,230,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
 .nav-inner{display:flex; align-items:center; justify-content:space-between; height:68px}
 .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:900; font-size:19px; letter-spacing:.28em; color:var(--navy)}
+.brand .tm{font-size:.52em;font-weight:700;letter-spacing:0;line-height:1;align-self:flex-start;margin-top:3px;margin-left:-8px}
 .brand .mark{width:34px; height:34px; border-radius:10px; flex:none; background:linear-gradient(135deg,var(--navy),var(--navy3));
   display:flex; align-items:center; justify-content:center; color:#7ee7f7; font-size:17px; font-weight:900; letter-spacing:0;
   box-shadow:0 3px 0 rgba(11,30,66,.35)}
@@ -409,15 +410,15 @@ footer{margin-top:0}
 
 <nav class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="https://bytebarhq.com/"><span class="mark">B</span>BYTEBAR</a>
+    <a class="brand" href="https://bytebarhq.com/"><span class="mark">B</span>BYTEBAR<sup class="tm">™</sup></a>
     <div class="nav-right">
     <div class="nav-links" id="navlinks">
-      <a class="nl active" href="index.html">Library</a>
-      <a class="nl" href="https://sim.bytebarhq.com/">Simulator</a>
+      <a class="nl active" href="https://bytebarhq.com/library/">Library</a>
+      <a class="nl" href="https://sim.bytebarhq.com/sim-preview/">Simulator</a>
       <a class="nl dim" href="https://bytebarhq.com/library/">Study Guides</a>
       <a class="nl" href="https://sim.bytebarhq.com/sim-preview/?profile=1">Sign In</a>
       </div>
-      <a class="btn btn-gold nav-cta" href="https://bytebarhq.com/get"><span class="lbl-full">Get ByteBar Complete</span><span class="lbl-short">Get Complete</span></a>
+      <a class="btn btn-gold nav-cta" href="https://bytebarhq.com/get"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
     </div>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
@@ -500,14 +501,16 @@ footer{margin-top:0}
     <div class="fgrid2">
       <div class="fcol">
         <div class="fbrand">BYTEBAR</div>
-        <p>Video books, study guides, and practice exams that prepare you like it's test day. Every book taught in order, every exam in the simulator, one price.</p>
-      </div>
+        <p>Video books that teach it. Study guides that ground it. Practice exams that prove it. 31 certifications, one price. No racket.</p>
+              </div>
       <div class="fcol">
         <h4>Product</h4>
-        <a href="index.html">Library</a>
-        <a href="https://sim.bytebarhq.com/">Simulator</a>
-        <a href="https://bytebarhq.com/#pricing">Pricing</a>
-        <a href="https://bytebarhq.com/#faq">FAQ</a>
+        <a href="https://bytebarhq.com/#demo">Try It Free</a>
+        <a href="/library/">Library</a>
+        <a href="#exams">Exams</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="/blog/">Blog</a>
       </div>
       <div class="fcol">
         <h4>Study Guides</h4>
@@ -524,8 +527,8 @@ footer{margin-top:0}
       <b>Trademark notice:</b> ByteBar is not affiliated with, endorsed by, or sponsored by CompTIA, Amazon Web Services (AWS), Microsoft, Google Cloud, the Cloud Native Computing Foundation (CNCF), HashiCorp, Docker, or Axelos. All certification names, exam codes, and trademarks are the property of their respective owners. Practice questions are original study material modeled on publicly documented exam objectives — not reproductions of actual exam content.
     </div>
     <div class="copy">
-      <span>© 2026 ByteBar. All rights reserved.</span>
-      <span>Built different. 🌱</span>
+      <span>© 2026 ByteBar™. All rights reserved.</span>
+      <span>Built different.</span>
     </div>
   </div>
 </footer>
