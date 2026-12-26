@@ -27,7 +27,16 @@ const SQUARE_CONFIG = {
 };
 </script>
 <script src="https://web.squarecdn.com/v1/square.js"></script>
-<style>.masthead .tm,footer.site .brand .tm{font-size:.52em;letter-spacing:0}</style>
+<style>.masthead .tm,footer.site .brand .tm{font-size:.52em;letter-spacing:0}
+.coupon-row{display:flex;gap:10px;align-items:stretch}
+.coupon-row .finput{flex:1;text-transform:uppercase}
+.coupon-btn{flex:0 0 auto;padding:0 20px;border-radius:10px;border:1px solid #0A2242;background:#0A2242;color:#F5F0DF;font-weight:700;font-size:15px;cursor:pointer}
+.coupon-btn:disabled{opacity:.55;cursor:default}
+.coupon-msg{display:none;margin-top:8px;font-size:14px}
+.coupon-msg.on{display:block}
+.coupon-msg.good{color:#1d7a3a}
+.coupon-msg.bad{color:#b3261e}
+.orow.discount .oamt{color:#1d7a3a}</style>
 </head>
 <body>
 
@@ -69,7 +78,8 @@ const SQUARE_CONFIG = {
     <h2>Your order</h2>
     <div style="margin-top:6px;">
       <div class="orow"><span class="oname">ByteBar Complete<small>The Library — 30 video books · 200+ chapters<br>The Guides — a study guide for every exam · read or download<br>The Simulator — 31 exams · 1,000 questions each</small></span><span class="oamt">$9.99</span></div>
-      <div class="orow total"><span class="oname">Total<small>one-time · no subscription · yours forever</small></span><span class="oamt">$9.99</span></div>
+      <div class="orow discount" id="discount-row" style="display:none"><span class="oname">Coupon <span id="discount-code"></span><small>discount applied at payment</small></span><span class="oamt" id="discount-amt"></span></div>
+      <div class="orow total"><span class="oname">Total<small>one-time · no subscription · yours forever</small></span><span class="oamt" id="total-amt">$9.99</span></div>
     </div>
     <ul class="spec" style="margin-top:12px;">
       <li><span class="tick">✓</span><span>Library, guides, and Simulator unlock on this account, instantly</span></li>
@@ -81,6 +91,13 @@ const SQUARE_CONFIG = {
   <div class="flabel">Email — your account &amp; receipt</div>
   <input class="finput" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
   <p class="fnote">We ask before you pay so the purchase lands on the right account, instantly. No password — this email gets your receipt and a tap-to-sign-in link, and that's your account on every device.</p>
+
+  <div class="flabel">Coupon code <span style="font-weight:400;text-transform:none;letter-spacing:0;">(if you have one)</span></div>
+  <div class="coupon-row">
+    <input class="finput" id="coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE">
+    <button class="coupon-btn" id="coupon-apply" type="button">Apply</button>
+  </div>
+  <p class="coupon-msg" id="coupon-msg"></p>
 
   <div class="flabel">Pay</div>
   <div class="express" id="express-row">
@@ -119,9 +136,11 @@ const SQUARE_CONFIG = {
 
 <script>
 /* Checkout logic — Square Web Payments SDK.
-   The page sends ONLY { email, sourceToken, verificationToken? } to
-   create-square-payment. It never names a price: the $9.99 amount is
-   set server-side, always (spec §1/§3). The total below is used only
+   The page sends { email, sourceToken, verificationToken?, coupon? }
+   to create-square-payment. It never names a price: the amount is
+   set server-side, always — $9.99, or the coupon amount when a valid
+   coupon is applied (the server validates the code; the page only
+   displays what the server confirms). The total below is used only
    for the wallet payment-request display + buyer verification. */
 const SUPABASE_URL = "https://duutviqszajmmoskvdfy.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dXR2aXFzemFqbW1vc2t2ZGZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0MDc2NTUsImV4cCI6MjEwNzk4MzY1NX0.1QN33pm_ncOHxTtY3_NUI1j2BcihogfBVsvf_C2OMO4";
@@ -132,8 +151,13 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const emailEl = document.getElementById("email");
 const payBtn = document.getElementById("pay-btn");
 const errEl = document.getElementById("pay-error");
+const couponEl = document.getElementById("coupon");
+const couponApplyBtn = document.getElementById("coupon-apply");
+   const couponMsg = document.getElementById("coupon-msg");
 let card = null;
 let busy = false;
+let displayTotal = DISPLAY_TOTAL; // changes only when the server confirms a coupon
+let appliedCoupon = null;
 
 function showError(msg) {
   errEl.textContent = msg;
@@ -150,7 +174,7 @@ function clearError() { errEl.classList.remove("on"); }
 function setBusy(on) {
   busy = on;
   payBtn.disabled = on;
-  payBtn.textContent = on ? "Processing…" : "Pay $9.99";
+  payBtn.textContent = on ? "Processing…" : "Pay $" + displayTotal;
 }
 function readEmail() {
   const email = (emailEl.value || "").trim().toLowerCase();
@@ -166,6 +190,8 @@ function mapServerError(out) {
       return "Checkout isn't available just yet. Email bytebarco@proton.me and we'll get you sorted.";
     case "invalid_email":
       return "That email doesn't look right — check it and try again.";
+    case "invalid_coupon":
+      return "That coupon code isn't active — nothing was charged. Check the code, or remove it and pay the regular price.";
     default:
       return "That payment didn't go through — nothing was charged. You can try again.";
   }
@@ -182,12 +208,13 @@ async function submitPayment(sourceToken, method) {
   setBusy(true);
   try {
     const body = { email, sourceToken };
+    if (appliedCoupon) body.coupon = appliedCoupon;
     if (method === "card") {
       // Buyer verification (SCA) — built in from the start; US cards
       // simply won't challenge (spec §1).
       try {
         const verification = await window.__payments.verifyBuyer(sourceToken, {
-          amount: DISPLAY_TOTAL,
+          amount: displayTotal,
           billingContact: { email },
           currencyCode: "USD",
           intent: "CHARGE",
@@ -281,7 +308,7 @@ async function initSquare() {
   // --- Cash App Pay (behind SQUARE_CONFIG.cashAppPay, default OFF) ---
   if (SQUARE_CONFIG.cashAppPay) {
     try {
-      const referenceId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+             const referenceId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
       const cashAppPay = await payments.cashAppPay(paymentRequest, {
         redirectURL: window.location.href,
         referenceId,
@@ -325,6 +352,59 @@ payBtn.addEventListener("click", async () => {
     }
   } catch (e) {
     showError("The card field hit a snag — nothing was charged. Refresh and try again.");
+  }
+});
+
+/* Coupon apply — the server is the only judge. On a confirmed code:
+   totals + pay button update, the discount row appears, and the
+   express wallets hide (their payment request was built at the full
+   price, so a discounted order is card-only). Remove reloads the
+   page, which restores the plain full-price checkout. */
+function showCouponMsg(msg, good) {
+  couponMsg.textContent = msg;
+  couponMsg.className = "coupon-msg on " + (good ? "good" : "bad");
+}
+couponApplyBtn.addEventListener("click", async () => {
+  if (appliedCoupon) { window.location.reload(); return; }
+  const code = (couponEl.value || "").trim().toUpperCase();
+  if (!code) { showCouponMsg("Enter a code first — or leave it blank and pay the regular price.", false); return; }
+  couponApplyBtn.disabled = true;
+  couponApplyBtn.textContent = "Checking…";
+  try {
+    const res = await fetch(CREATE_PAYMENT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "apikey": SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ action: "validate_coupon", coupon: code }),
+    });
+    const out = await res.json().catch(() => null);
+    if (out && out.ok && out.valid) {
+      appliedCoupon = code;
+      displayTotal = out.display;
+      const off = (parseFloat(DISPLAY_TOTAL) - parseFloat(out.display)).toFixed(2);
+      document.getElementById("discount-code").textContent = code;
+      document.getElementById("discount-amt").textContent = "−$" + off;
+      document.getElementById("discount-row").style.display = "";
+      document.getElementById("total-amt").textContent = "$" + out.display;
+      payBtn.textContent = "Pay $" + out.display;
+      document.getElementById("express-row").style.display = "none";
+      document.getElementById("card-divider").textContent = "pay with card";
+      couponEl.disabled = true;
+      couponApplyBtn.disabled = false;
+      couponApplyBtn.textContent = "Remove";
+      showCouponMsg("Coupon applied — " + code + " takes $" + off + " off. Your total is $" + out.display + ".", true);
+    } else {
+      couponApplyBtn.disabled = false;
+      couponApplyBtn.textContent = "Apply";
+      showCouponMsg("That code isn't active. Check the spelling, or leave it blank and pay the regular price.", false);
+    }
+  } catch (e) {
+    couponApplyBtn.disabled = false;
+    couponApplyBtn.textContent = "Apply";
+    showCouponMsg("Couldn't check that code just now — nothing was charged. Try again in a moment.", false);
   }
 });
 
