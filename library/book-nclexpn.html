@@ -578,6 +578,14 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
 
 /* G4 (2026-12-27): the money card's price takes gold on its cream ground */
 .price-card .amount{color:#FFC21C}
+
+/* AI-tells fixes (2026-12-27): #1 pricing rows (ruled contents rows,
+   mono tags — the green check column is gone) + #8 guide card frame */
+.plist{display:block}
+.plist li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:11px 0;border-top:1px solid rgba(10,34,66,.16)}
+.plist .ptag{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A7A52;padding-top:3px;text-align:right;white-space:nowrap}
+.acctcard{border:2.5px solid var(--navy-deep);border-radius:0;box-shadow:8px 8px 0 rgba(10,34,66,.13)}
+.guide-view{border:2.5px solid var(--navy-deep);border-radius:0;box-shadow:8px 8px 0 rgba(10,34,66,.13)}
 </style>
 </head>
 
@@ -646,10 +654,10 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
       <div class="amount">$9.99</div>
       <p class="per">one time · <b>yours forever</b> · ByteBar Complete</p>
       <ul class="plist">
-        <li><span class="ck">✓</span><span><b>This book as it lands</b> — the free intro today, every chapter the moment it completes</span></li>
-        <li><span class="ck">✓</span><span><b>Every other book too</b> — 30 books in all, 200+ chapters</span></li>
-        <li><span class="ck">✓</span><span><b>The study guide</b> — this exam's guide: read it here, or download the PDF</span></li>
-<li><span class="ck">✓</span><span><b>The Simulator</b> — 31 exams, 1,000 questions each</span></li>
+        <li><span class="pt"><b>This book as it lands</b> — the free intro today, every chapter the moment it completes</span><span class="ptag">AS IT LANDS</span></li>
+        <li><span class="pt"><b>Every other book too</b> — 30 books in all, 200+ chapters</span><span class="ptag">ALL 30 BOOKS</span></li>
+        <li><span class="pt"><b>The study guide</b> — this exam's guide: read it here, or download the PDF</span><span class="ptag">INCLUDED</span></li>
+<li><span class="pt"><b>The Simulator</b> — 31 exams, 1,000 questions each</span><span class="ptag">EVERY EXAM</span></li>
       </ul>
       <a class="btn btn-gold btn-lg" style="width:100%" href="https://bytebarhq.com/get">Get ByteBar Complete</a>
       <p class="price-note">Yours the moment you check out. If it doesn't work as described, refunds are available for 14 days.</p>

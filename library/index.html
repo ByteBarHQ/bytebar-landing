@@ -831,7 +831,7 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
           <div class="bk-body">
             <div class="bk-name">HashiCorp Terraform Associate</div>
             <div class="bk-meta">HashiCorp</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
+            <div class="bk-row"><span class="freetag inprod">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
         <a class="bk-cardlink" href="book-terraform.html" aria-label="HashiCorp Terraform Associate"></a></article>
       </div>
@@ -850,7 +850,7 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
           <div class="bk-body">
             <div class="bk-name">NCLEX-RN</div>
             <div class="bk-meta">Nursing · 16 chapters</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
+            <div class="bk-row"><span class="freetag inprod">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
         <a class="bk-cardlink" href="book-nclexrn.html" aria-label="NCLEX-RN"></a></article>
         <article class="bookcard" style="--acc:#FA4963;--acct:#FB7185" data-search="nclex-pn nclex pn nursing practical nurse">
@@ -864,7 +864,7 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
           <div class="bk-body">
             <div class="bk-name">NCLEX-PN</div>
             <div class="bk-meta">Nursing · 9 chapters</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
+            <div class="bk-row"><span class="freetag inprod">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
         <a class="bk-cardlink" href="book-nclexpn.html" aria-label="NCLEX-PN"></a></article>
         <article class="bookcard" style="--acc:#2F89F8;--acct:#60A5FA" data-search="teas 7 nursing school entry">
@@ -878,7 +878,7 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
           <div class="bk-body">
             <div class="bk-name">TEAS 7</div>
             <div class="bk-meta">Nursing</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
+            <div class="bk-row"><span class="freetag inprod">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
         <a class="bk-cardlink" href="book-teas7.html" aria-label="TEAS 7"></a></article>
         <article class="bookcard" style="--acc:#6E7AF7;--acct:#949EF9" data-search="hesi a2 nursing school entry">
@@ -892,7 +892,7 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
           <div class="bk-body">
             <div class="bk-name">HESI A2</div>
             <div class="bk-meta">Nursing · 9 chapters</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
+            <div class="bk-row"><span class="freetag inprod">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
         <a class="bk-cardlink" href="book-hesia2.html" aria-label="HESI A2"></a></article>
       </div>
@@ -904,7 +904,7 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
 
 <section class="block" id="sample" style="padding-top:8px">
   <div class="wrap">
-    <div class="kicker">Try it free</div>
+    <div class="sechead"><span class="secnum">01</span><span class="secword">Try it free</span><span class="secrule"></span></div>
     <h2 class="sec">Sample the real thing.</h2>
     <div class="samplestrip">
       <div class="sstep reveal">
@@ -1308,6 +1308,14 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
 .final p{color:rgba(245,240,223,.78)}
 .final .simline .free{color:rgba(245,240,223,.65)}
 
+
+/* AI-tells fixes (2026-12-27): #10 production caption + #9 sample header */
+.freetag.inprod{background:none;border:none;color:#8A7A52;font-family:var(--fm);font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:0;border-radius:0}
+#sample .sechead{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+#sample .sechead .secnum{font-family:var(--fd);font-weight:800;font-size:40px;line-height:1;color:var(--sky-deep)}
+#sample .sechead .secword{font-family:var(--fm);font-weight:700;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-deep)}
+#sample .sechead .secrule{flex:1;height:1px;background:rgba(10,34,66,.2)}
+#sample h2.sec{text-align:left}
 </style>
 
 

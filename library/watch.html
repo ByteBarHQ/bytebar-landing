@@ -525,6 +525,13 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
 
 /* G4 (2026-12-27): the money card's price takes gold on its cream ground */
 .price-card .amount{color:#FFC21C}
+
+/* AI-tells fix #11 (2026-12-27): the mint pill becomes the gold-rule ruled
+   label; the player frame goes flat navy with a hard offset (no glow) */
+.freetag{display:inline-block;background:none;border:none;color:var(--navy);font-family:var(--fm);font-weight:700;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;padding:0}
+#wtag{margin-top:18px}
+#wtag::before{content:"";display:block;width:28px;height:3px;background:#FFC21C;margin-bottom:10px}
+.pframe{box-shadow:10px 10px 0 rgba(10,34,66,.16)}
 </style>
 </head>
 
