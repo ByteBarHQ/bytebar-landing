@@ -87,7 +87,7 @@ a,button{-webkit-tap-highlight-color:transparent}
       <div class="pcard" id="signin-card">
         <div class="p-eyebrow"><span class="eyebrow">This device</span><span class="lvl owned">One tap</span></div>
         <h3>Sign in here and start now.</h3>
-        <p class="p-sub">We&rsquo;ll email a fresh sign-in link to your checkout email. Tap it and this browser opens your Library already signed in — the same link signs you in on your phone and tablet too.</p>
+        <p class="p-sub">We&rsquo;re signing this browser in automatically — give it a moment. If it doesn&rsquo;t take, use the button and we&rsquo;ll email a fresh sign-in link to your checkout email instead.</p>
         <div class="pricerow">
           <input class="finput" id="signin-email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" style="flex:1 1 200px;">
           <button class="cta" id="signin-btn" type="button">Email my sign-in link</button>
@@ -186,6 +186,7 @@ window.__bbWatchdog = setTimeout(function () {
 const SUPABASE_URL = "https://duutviqszajmmoskvdfy.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dXR2aXFzemFqbW1vc2t2ZGZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0MDc2NTUsImV4cCI6MjEwNzk4MzY1NX0.1QN33pm_ncOHxTtY3_NUI1j2BcihogfBVsvf_C2OMO4";
 const STATUS_URL = SUPABASE_URL + "/functions/v1/entitlement-status";
+   const SESSION_URL = SUPABASE_URL + "/functions/v1/checkout-session";
 const POLL_MS = 2500;
 const SOFTEN_AT = 8;    // ~20s: swap in the "taking longer" copy
 const MAX_TRIES = 120;  // ~5 min, then the fallback state
@@ -317,6 +318,7 @@ async function run() {
       const st = await pollOnce();
       if (st && st.status === "completed" && (st.owns_sim || st.owns_library)) {
         show("state-done");
+         signInOnThisDevice();
         return;
       }
       if (st && st.status === "refunded") {
@@ -451,6 +453,44 @@ if (signinBtn) {
   });
 }
 
+/* Tap-and-go sign-in (Cori 2026-12-27): the moment the payment reads
+   completed, sign THIS browser in directly — the buyer just paid here,
+   so no email tap stands between them and their Library. The
+   checkout-session function issues a one-time token hash only for a
+   completed purchase; verifyOtp turns it into a session persisted
+   through the same adapter used everywhere else. If anything in the
+   chain fails, nothing breaks: the email panel above stays as the
+   working backup, exactly as before. */
+let signinAttempted = false;
+async function signInOnThisDevice() {
+  if (signinAttempted || !ref) return;
+  signinAttempted = true;
+  try {
+    const res = await fetch(SESSION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "apikey": SUPABASE_ANON_KEY,
+      },
+      body: JSON.stringify({ reference_id: ref }),
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.token_hash) return;
+    const sbjs = await loadSupaUmd();
+    const supa = sbjs.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storage: bbAuthStorage() } });
+    const { error } = await supa.auth.verifyOtp({ token_hash: data.token_hash, type: "magiclink" });
+    if (error) return;
+    if (data.email && signinEmailEl && !signinEmailEl.value) signinEmailEl.value = data.email;
+    const cardH = document.querySelector("#signin-card h3");
+    if (cardH) cardH.textContent = "You're signed in on this device.";
+    if (signinStatus) {
+      signinStatus.textContent =
+        "Done — the doors below open everything on your account, right here. The emailed link still works for your other devices.";
+    }
+  } catch (e) { /* the email panel above is the backup — leave it untouched */ }
+}
 run();
 </script>
 
