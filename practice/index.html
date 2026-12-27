@@ -608,6 +608,10 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
 .cov-type{color:rgba(245,240,223,.78)}
 .cov-rule{background:var(--acct,var(--acc))}
 
+
+/* AI-tells fix #6 (2026-12-27): the blank chip carries the exam code —
+   squared tile on the exam accent, hard offset */
+.ecard .echip{width:auto;min-width:64px;height:44px;padding:0 12px;border-radius:0;background:var(--acct,var(--acc));box-shadow:5px 5px 0 rgba(10,34,66,.18);display:inline-flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:700;font-size:14px;letter-spacing:.04em;color:#fff;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -633,7 +637,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
       <div class="pgrid">
         <div class="ecard reveal" style="--acc:#0C91CC;--acct:#11ABF1" data-slug="az900">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">Azure Fundamentals</div><div class="ecd">AZ-900</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">AZ-900</span><div class="enm">Azure Fundamentals</div><div class="ecd">AZ-900</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=az900">Take the final exam</a>
@@ -645,7 +649,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#0790CD;--acct:#38BDF8" data-slug="az104">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">Azure Administrator</div><div class="ecd">AZ-104</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">AZ-104</span><div class="enm">Azure Administrator</div><div class="ecd">AZ-104</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=az104">Take the final exam</a>
@@ -657,7 +661,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#C27400;--acct:#FF9900" data-slug="saa_c03">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">AWS Solutions Architect</div><div class="ecd">SAA-C03</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">SAA-C03</span><div class="enm">AWS Solutions Architect</div><div class="ecd">SAA-C03</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=saa_c03">Take the final exam</a>
@@ -669,7 +673,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#EA580C;--acct:#F57D3E" data-slug="sap_c03">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">AWS Certified Solutions Architect – Professional</div><div class="ecd">SAP-C03</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">SAP-C03</span><div class="enm">AWS Certified Solutions Architect – Professional</div><div class="ecd">SAP-C03</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=sap_c03">Take the final exam</a>
@@ -681,7 +685,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#C27400;--acct:#FF9900" data-slug="dva_c03">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">AWS Certified Developer – Associate</div><div class="ecd">DVA-C03</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">DVA-C03</span><div class="enm">AWS Certified Developer – Associate</div><div class="ecd">DVA-C03</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=dva_c03">Take the final exam</a>
@@ -693,7 +697,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#F0439E;--acct:#F472B6" data-slug="cysa_cs0_004">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">CompTIA CySA+</div><div class="ecd">CS0-004</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">CS0-004</span><div class="enm">CompTIA CySA+</div><div class="ecd">CS0-004</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=cysa_cs0_004">Take the final exam</a>
@@ -705,7 +709,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#AC7D03;--acct:#FBBF24" data-slug="linuxplus_xk0_006">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">CompTIA Linux+</div><div class="ecd">XK0-006</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">XK0-006</span><div class="enm">CompTIA Linux+</div><div class="ecd">XK0-006</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=linuxplus_xk0_006">Take the final exam</a>
@@ -717,7 +721,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#F43F5E;--acct:#F7798F" data-slug="cka">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">Certified Kubernetes Admin</div><div class="ecd">CNCF</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">CNCF</span><div class="enm">Certified Kubernetes Admin</div><div class="ecd">CNCF</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=cka">Take the final exam</a>
@@ -729,7 +733,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#A58504;--acct:#FACC15" data-slug="ckad">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">K8s App Developer</div><div class="ecd">CNCF</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">CNCF</span><div class="enm">K8s App Developer</div><div class="ecd">CNCF</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=ckad">Take the final exam</a>
@@ -741,7 +745,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#209A8B;--acct:#2DD4BF" data-slug="dca">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">Docker Certified Associate</div><div class="ecd">DCA</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">DCA</span><div class="enm">Docker Certified Associate</div><div class="ecd">DCA</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=dca">Take the final exam</a>
@@ -753,7 +757,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#7B42BC;--acct:#B595DA" data-slug="terraform_004">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">HashiCorp Terraform Associate</div><div class="ecd">004</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">004</span><div class="enm">HashiCorp Terraform Associate</div><div class="ecd">004</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=terraform_004">Take the final exam</a>
@@ -765,7 +769,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#916EF9;--acct:#AE95FA" data-slug="cloudplus_cv0_004">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">CompTIA Cloud+</div><div class="ecd">CV0-004</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">CV0-004</span><div class="enm">CompTIA Cloud+</div><div class="ecd">CV0-004</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=cloudplus_cv0_004">Take the final exam</a>
@@ -777,7 +781,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#229D70;--acct:#34D399" data-slug="gcp_ace">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">GCP Associate Engineer</div><div class="ecd">GCP-ACE</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">GCP-ACE</span><div class="enm">GCP Associate Engineer</div><div class="ecd">GCP-ACE</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=gcp_ace">Take the final exam</a>
@@ -789,7 +793,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#2F89F8;--acct:#60A5FA" data-slug="itil4">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">ITIL 4 Foundation</div><div class="ecd">ITIL-4</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">ITIL-4</span><div class="enm">ITIL 4 Foundation</div><div class="ecd">ITIL-4</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=itil4">Take the final exam</a>
@@ -801,7 +805,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#F0439E;--acct:#F472B6" data-slug="nclex_rn">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">NCLEX-RN</div><div class="ecd">NCLEX-RN</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">NCLEX-RN</span><div class="enm">NCLEX-RN</div><div class="ecd">NCLEX-RN</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=nclex_rn">Take the final exam</a>
@@ -813,7 +817,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#FA4963;--acct:#FB7185" data-slug="nclex_pn">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">NCLEX-PN</div><div class="ecd">NCLEX-PN</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">NCLEX-PN</span><div class="enm">NCLEX-PN</div><div class="ecd">NCLEX-PN</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=nclex_pn">Take the final exam</a>
@@ -825,7 +829,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#0790CD;--acct:#38BDF8" data-slug="teas7">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">TEAS 7</div><div class="ecd">TEAS 7</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">TEAS 7</span><div class="enm">TEAS 7</div><div class="ecd">TEAS 7</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=teas7">Take the final exam</a>
@@ -837,7 +841,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#6E7AF7;--acct:#949EF9" data-slug="hesi_a2">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">HESI A2</div><div class="ecd">HESI A2</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">HESI A2</span><div class="enm">HESI A2</div><div class="ecd">HESI A2</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=hesi_a2">Take the final exam</a>
@@ -849,7 +853,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#248BFF;--acct:#4CA1FF" data-slug="secplus_sy0_701">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">CompTIA Security+</div><div class="ecd">SY0-701</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">SY0-701</span><div class="enm">CompTIA Security+</div><div class="ecd">SY0-701</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=secplus_sy0_701">Take the final exam</a>
@@ -861,7 +865,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#209A8B;--acct:#2DD4BF" data-slug="secplus_sy0_801">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">CompTIA Security+</div><div class="ecd">SY0-801</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">SY0-801</span><div class="enm">CompTIA Security+</div><div class="ecd">SY0-801</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=secplus_sy0_801">Take the final exam</a>
@@ -873,7 +877,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#209A8B;--acct:#2DD4BF" data-slug="netplus_n10_009">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">CompTIA Network+</div><div class="ecd">N10-009</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">N10-009</span><div class="enm">CompTIA Network+</div><div class="ecd">N10-009</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=netplus_n10_009">Take the final exam</a>
@@ -885,7 +889,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#BB7808;--acct:#F59E0B" data-slug="aplus_220_1101">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">CompTIA A+ Core 1</div><div class="ecd">220-1201</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">220-1201</span><div class="enm">CompTIA A+ Core 1</div><div class="ecd">220-1201</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=aplus_220_1101">Take the final exam</a>
@@ -897,7 +901,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#BB7808;--acct:#F59E0B" data-slug="aplus_220_1102">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">CompTIA A+ Core 2</div><div class="ecd">220-1202</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">220-1202</span><div class="enm">CompTIA A+ Core 2</div><div class="ecd">220-1202</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=aplus_220_1102">Take the final exam</a>
@@ -909,7 +913,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#1993C5;--acct:#23ABE3" data-slug="ccna_200_301">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">Cisco CCNA</div><div class="ecd">200-301</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">200-301</span><div class="enm">Cisco CCNA</div><div class="ecd">200-301</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=ccna_200_301">Take the final exam</a>
@@ -921,7 +925,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#EF4444;--acct:#F47C7C" data-slug="pentest_pt0_003">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">CompTIA PenTest+</div><div class="ecd">PT0-003</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">PT0-003</span><div class="enm">CompTIA PenTest+</div><div class="ecd">PT0-003</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=pentest_pt0_003">Take the final exam</a>
@@ -933,7 +937,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#BF7D0A;--acct:#F5B544" data-slug="cissp">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">ISC2 CISSP</div><div class="ecd">ISC2</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">ISC2</span><div class="enm">ISC2 CISSP</div><div class="ecd">ISC2</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=cissp">Take the final exam</a>
@@ -945,7 +949,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#D946EF;--acct:#E375F3" data-slug="ccsp">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">ISC2 CCSP</div><div class="ecd">ISC2</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">ISC2</span><div class="enm">ISC2 CCSP</div><div class="ecd">ISC2</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=ccsp">Take the final exam</a>
@@ -957,7 +961,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#1A9A49;--acct:#22C55E" data-slug="isc2_cc">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">ISC2 Certified in Cybersecurity</div><div class="ecd">ISC2</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">ISC2</span><div class="enm">ISC2 Certified in Cybersecurity</div><div class="ecd">ISC2</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=isc2_cc">Take the final exam</a>
@@ -969,7 +973,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#C27400;--acct:#FF9900" data-slug="aif_c01">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">AWS AI Practitioner</div><div class="ecd">AIF-C01</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">AIF-C01</span><div class="enm">AWS AI Practitioner</div><div class="ecd">AIF-C01</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=aif_c01">Take the final exam</a>
@@ -981,7 +985,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#0891B2;--acct:#0AB1D9" data-slug="clf_c02">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">AWS Cloud Practitioner</div><div class="ecd">CLF-C02</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">CLF-C02</span><div class="enm">AWS Cloud Practitioner</div><div class="ecd">CLF-C02</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=clf_c02">Take the final exam</a>
@@ -993,7 +997,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
         </div>
         <div class="ecard reveal" style="--acc:#EE0000;--acct:#FF7474" data-slug="rhcsa_ex200">
           <div class="ebody">
-            <div class="erowhead"><span class="echip" aria-hidden="true"></span><div class="enm">Red Hat RHCSA</div><div class="ecd">EX200</div></div>
+            <div class="erowhead"><span class="echip" aria-hidden="true">EX200</span><div class="enm">Red Hat RHCSA</div><div class="ecd">EX200</div></div>
             <div class="estand">One moment…</div>
             <div class="epair">
               <a class="btn btn-navy ebtn" href="https://sim.bytebarhq.com/sim-preview/?exam=rhcsa_ex200">Take the final exam</a>
