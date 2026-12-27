@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signing you in — ByteBar</title>
+<meta name="description" content="Your ByteBar sign-in link lands here. One tap and your Library, guides, and Simulator are open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230A2242%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2734%27%20font-weight%3D%27900%27%20fill%3D%27%23FFC21C%27%20text-anchor%3D%27middle%27%3EB%3C%2Ftext%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0A2242; --navy2:#12305e; --cream:#F5F0DF; --card:#fffdf8;
+    --ink:#22304a; --mut:#6f695c; --line:#e6dcc4; --yellow:#FFC21C;
+    --disp:'Anton',Impact,'Arial Narrow',sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--cream); color:var(--ink);
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  header{
+    background:var(--navy); color:var(--cream);
+    padding:16px 22px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--disp); font-weight:400; letter-spacing:.14em;
+    color:var(--cream); text-decoration:none; font-size:20px; text-transform:uppercase;
+  }
+  .brand sup{font-size:9px; letter-spacing:0; color:var(--yellow)}
+  .tag{font-size:12.5px; color:#b9c6de}
+  main{flex:1; display:flex; align-items:flex-start; justify-content:center; padding:56px 18px 40px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    box-shadow:0 14px 44px rgba(10,34,66,.13);
+    max-width:460px; width:100%; padding:38px 34px 34px; text-align:center;
+  }
+  .ring{
+    width:58px; height:58px; border-radius:50%; margin:0 auto 18px;
+    background:var(--navy); color:var(--yellow);
+    display:flex; align-items:center; justify-content:center;
+    font-size:27px; font-weight:700;
+  }
+  .spin{
+    width:46px; height:46px; border-radius:50%; margin:6px auto 22px;
+    border:4px solid var(--line); border-top-color:var(--navy);
+    animation:sp 0.9s linear infinite;
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .eyebrow{
+    font-size:11.5px; font-weight:700; letter-spacing:.16em;
+    text-transform:uppercase; color:#a07d10; margin-bottom:10px;
+  }
+  h1{
+    font-family:var(--disp); font-weight:400; text-transform:uppercase;
+    letter-spacing:.02em; font-size:30px; color:var(--navy); line-height:1.12;
+    margin-bottom:12px;
+  }
+  p.sub{font-size:15.5px; line-height:1.55; color:var(--ink)}
+  p.note{font-size:13.5px; line-height:1.5; color:var(--mut); margin-top:14px}
+  .hidden{display:none !important}
+  .frow{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap}
+  input[type="email"]{
+    flex:1 1 210px; font:inherit; font-size:15.5px;
+    padding:13px 15px; border:1.5px solid var(--line); border-radius:12px;
+    background:#fff; color:var(--ink); min-width:0;
+  }
+  input[type="email"]:focus{outline:3px solid rgba(255,194,28,.55); outline-offset:1px; border-color:var(--yellow)}
+  button.cta, a.cta{
+    font:inherit; font-weight:700; font-size:15.5px; cursor:pointer;
+    background:var(--navy); color:var(--cream); border:none; border-radius:12px;
+    padding:13px 20px; text-decoration:none; display:inline-block;
+  }
+  button.cta:hover, a.cta:hover{background:var(--navy2)}
+  button.cta:disabled{opacity:.55; cursor:default}
+  .status{font-size:14px; line-height:1.5; color:var(--ink); margin-top:14px; min-height:21px}
+  footer{padding:20px; text-align:center; font-size:12.5px; color:var(--mut); line-height:1.6}
+  footer a{color:var(--navy); font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="https://bytebarhq.com/">ByteBar<sup>™</sup></a>
+  <div class="tag">Your library, guides &amp; simulator</div>
+</header>
+
+<main>
+  <div class="card">
+
+    <!-- Working: verifying the token from the link -->
+    <div id="state-working">
+      <div class="spin" aria-hidden="true"></div>
+      <div class="eyebrow">One moment</div>
+      <h1>Signing you in…</h1>
+      <p class="sub">Your link brought you to the right place. We're opening your Library now.</p>
+    </div>
+    <!-- Success: session is set, heading to the Library -->
+    <div id="state-done" class="hidden">
+      <div class="ring" aria-hidden="true">✓</div>
+      <div class="eyebrow">All set</div>
+      <h1>You're signed in.</h1>
+      <p class="sub">Taking you to your Library…</p>
+      <p style="margin-top:20px"><a class="cta" href="https://bytebarhq.com/library/">Open the Library</a></p>
+    </div>
+
+    <!-- Failure: expired / already-used link — never a silent landing -->
+    <div id="state-failed" class="hidden">
+      <div class="ring" aria-hidden="true">!</div>
+      <div class="eyebrow">That link didn't work</div>
+      <h1>Let's get you a fresh one.</h1>
+      <p class="sub">Sign-in links can only be used once, and they don't last forever — no harm done. Enter the email you checked out with and we'll send a new one.</p>
+      <div class="frow">
+        <input type="email" id="fresh-email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email">
+        <button class="cta" id="fresh-btn" type="button">Email me a fresh link</button>
+      </div>
+      <p class="status" id="fresh-status"></p>
+      <p class="note">Tap the new link when it arrives and you'll land right back here — signed in, one tap, nothing to copy or paste.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  ByteBar™ — need a hand? <a href="mailto:bytebarco@proton.me">bytebarco@proton.me</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  var SUPABASE_URL = "https://duutviqszajmmoskvdfy.supabase.co";
+  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR1dXR2aXFzemFqbW1vc2t2ZGZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0MDc2NTUsImV4cCI6MjEwNzk4MzY1NX0.1QN33pm_ncOHxTtY3_NUI1j2BcihogfBVsvf_C2OMO4";
+  var LIBRARY_URL = "https://bytebarhq.com/library/";
+  var CONFIRM_URL = "https://bytebarhq.com/auth/confirm";
+
+  /* One login (Cori 2026-11-15): supabase-js persists its session
+     through this adapter into cookies scoped Domain=.bytebarhq.com, so
+     a sign-in on bytebarhq.com is visible on sim.bytebarhq.com and vice
+     versa — and a sign-out anywhere clears the shared cookies, signing
+     out everywhere. localStorage stays as a same-origin mirror: a
+     pre-cookie session found there (with no sign-out tombstone) is
+     migrated into the cookie on first read. Long values are chunked
+     across cookies (key.0, key.1, ...). */
+  function bbAuthStorage() {
+    var CHUNK = 3000, MAXAGE = 34560000, TOMB = "bb-auth-out";
+    function jar() {
+      var o = {};
+      (document.cookie || "").split(";").forEach(function (p) {
+        var i = p.indexOf("="); if (i > 0) o[p.slice(0, i).trim()] = p.slice(i + 1).trim();
+      });
+      return o;
+    }
+    function put(name, value, age) {
+      var s = name + "=" + value + "; Domain=.bytebarhq.com; Path=/; SameSite=Lax; Max-Age=" + age;
+      if (window.location.protocol === "https:") s += "; Secure";
+      document.cookie = s;
+    }
+    function chunked(j, key) {
+      if (j[key + ".0"] === undefined) return null;
+      var v = "", i = 0;
+      while (j[key + "." + i] !== undefined) { v += j[key + "." + i]; i++; }
+      return v;
+    }
+    function clearChunks(key) {
+      put(key, "", 0);
+      for (var i = 0; i < 12; i++) put(key + "." + i, "", 0);
+    }
+
+    var store = {
+      getItem: function (key) {
+        var j = jar(), v = chunked(j, key);
+        if (v !== null) { try { return decodeURIComponent(v); } catch (e) { return null; } }
+        if (j[key] !== undefined) { try { return decodeURIComponent(j[key]); } catch (e) { return null; } }
+        var ls = null;
+        try { ls = window.localStorage.getItem(key); } catch (e) {}
+        if (ls && j[TOMB] === undefined) { store.setItem(key, ls); return ls; }
+        return null;
+      },
+      setItem: function (key, value) {
+        try { window.localStorage.setItem(key, value); } catch (e) {}
+        put(TOMB, "", 0);
+        clearChunks(key);
+        var enc = encodeURIComponent(value);
+        if (enc.length <= CHUNK) { put(key, enc, MAXAGE); return; }
+        for (var i = 0; i < enc.length; i += CHUNK) put(key + "." + (i / CHUNK), enc.slice(i, i + CHUNK), MAXAGE);
+      },
+      removeItem: function (key) {
+        try { window.localStorage.removeItem(key); } catch (e) {}
+        clearChunks(key);
+        put(TOMB, "1", MAXAGE);
+      }
+    };
+    return store;
+  }
+
+  function show(id) {
+    ["state-working", "state-done", "state-failed"].forEach(function (s) {
+      document.getElementById(s).classList.toggle("hidden", s !== id);
+    });
+  }
+
+  function signedIn() {
+    show("state-done");
+    setTimeout(function () { window.location.replace(LIBRARY_URL); }, 1200);
+  }
+
+  function failed() {
+    show("state-failed");
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var tokenHash = params.get("token_hash") || "";
+  var type = (params.get("type") || "magiclink").toLowerCase();
+  var TYPES = ["magiclink", "invite", "signup", "recovery", "email_change", "email"];
+  if (TYPES.indexOf(type) === -1) type = "magiclink";
+  var emailParam = params.get("email") || "";
+  if (emailParam) {
+    document.getElementById("fresh-email").value = emailParam;
+  }
+
+  var supa = null;
+  try {
+    supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { storage: bbAuthStorage(), detectSessionInUrl: true }
+    });
+  } catch (e) { /* handled below as a failed link */ }
+
+  async function run() {
+    if (!supa) { failed(); return; }
+    // Belt and braces: if this page was reached with a session already
+    // in the URL (the older redirect shape), supabase-js consumes it on
+    // load — a live session here means we're done.
+    try {
+      var existing = await supa.auth.getSession();
+      if (existing && existing.data && existing.data.session) { signedIn(); return; }
+    } catch (e) {}
+    if (!tokenHash) { failed(); return; }
+    try {
+      var res = await supa.auth.verifyOtp({ token_hash: tokenHash, type: type });
+      if (res.error) { failed(); return; }
+      signedIn();
+    } catch (e) {
+      failed();
+    }
+  }
+
+  var btn = document.getElementById("fresh-btn");
+  var emailEl = document.getElementById("fresh-email");
+  var statusEl = document.getElementById("fresh-status");
+  btn.addEventListener("click", async function () {
+    var em = (emailEl.value || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+      statusEl.textContent = "Enter the email you checked out with — the fresh link has to land in an inbox you can open.";
+      emailEl.focus();
+      return;
+    }
+    btn.disabled = true;
+    statusEl.textContent = "Sending…";
+    try {
+      if (!supa) throw new Error("no client");
+      var r = await supa.auth.signInWithOtp({
+        email: em,
+        options: { emailRedirectTo: CONFIRM_URL }
+      });
+      if (r.error) throw r.error;
+      statusEl.textContent = "Sent — check " + em + " and tap the new link. It brings you right back here, signed in.";
+      btn.textContent = "Send another link";
+    } catch (e) {
+      statusEl.textContent = "That didn't send just now — give it a moment and try again, or email bytebarco@proton.me and we'll sort it.";
+    }
+    btn.disabled = false;
+  });
+
+  run();
+})();
+</script>
+</body>
+</html>
