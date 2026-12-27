@@ -488,7 +488,7 @@ html.bb-pending #hero-def{visibility:hidden}
 <!-- ===== Greeting — the landing's hero, for a signed-in studier ===== -->
 <header class="hero" id="top">
   <div class="wrap hero-inner">
-    <span class="sticker">LEARN IT · PROVE IT · PASS IT</span>
+    <span class="hero-kicker">Learn It <span class="hk-dot">·</span> Prove It <span class="hk-dot">·</span> Pass It</span>
     <h1 id="greet-h1">Your <span class="markline">home.</span></h1>
     <p class="def" id="hero-def">Your books, your study guides, your practice exams, your progress — all in one place.</p>
     <div class="hero-pip">
@@ -510,7 +510,7 @@ html.bb-pending #hero-def{visibility:hidden}
   <!-- ===== Today — on a navy band: the landing's rhythm ===== -->
   <section class="block band-navy">
     <div class="wrap">
-      <div class="kicker reveal">Today</div>
+      <div class="sechead reveal"><span class="secnum">01</span><span class="secword">Today</span><span class="secrule"></span></div>
       <h2 class="sec reveal">Small wins, every day.</h2>
       <p class="lead reveal">A little momentum goes a long way. Here&rsquo;s where today stands.</p>
       <div class="tgrid" id="today-slot"></div>
@@ -520,7 +520,7 @@ html.bb-pending #hero-def{visibility:hidden}
   <!-- ===== Readiness ===== -->
   <section class="block" style="padding-top:6px">
     <div class="wrap">
-      <div class="kicker reveal">Readiness</div>
+      <div class="sechead reveal"><span class="secnum">02</span><span class="secword">Readiness</span><span class="secrule"></span></div>
       <h2 class="sec reveal">Know where you stand.</h2>
       <p class="lead reveal">Your readiness on the exam you study most — the same score the Simulator keeps.</p>
       <div id="readiness-slot"></div>
@@ -530,7 +530,7 @@ html.bb-pending #hero-def{visibility:hidden}
   <!-- ===== The three doors ===== -->
   <section class="block" style="padding-top:6px">
     <div class="wrap">
-      <div class="kicker reveal">The house</div>
+      <div class="sechead reveal"><span class="secnum">03</span><span class="secword">The house</span><span class="secrule"></span></div>
       <h2 class="sec reveal">Three doors, all yours.</h2>
       <p class="lead reveal">Watch in the Library. Read the guide. Prove it in the Simulator.</p>
       <div class="doors">
@@ -1651,6 +1651,26 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
 .cov-type{color:rgba(245,240,223,.78)}
 .cov-rule{background:var(--acct,var(--acc))}
 
+
+/* AI-tells fixes (2026-12-27): #4 hero (E1 eyebrow, squared Pip card,
+   framed covers) + #9 numbered-contents section headers */
+.hero .hero-kicker{display:block;font-family:var(--fd);font-weight:600;font-size:16.5px;letter-spacing:.01em;color:var(--cream);background:none;border:none;padding:0;border-radius:0;margin-bottom:22px}
+.hero .hero-kicker::before{content:"";display:block;width:28px;height:3px;background:#FFC21C;margin:0 auto 14px}
+.hero .hero-kicker .hk-dot{color:#2F7FA8}
+.pip-bubble{border:2.5px solid var(--navy-deep);border-radius:0;box-shadow:8px 8px 0 rgba(10,34,66,.16)}
+.pip-bubble::before{display:none}
+.cover{border-radius:0}
+.cover::before{border-radius:0}
+.xcard .cover{border-radius:0}
+.sechead{display:flex;align-items:center;gap:16px;text-align:left;margin-bottom:14px}
+.sechead .secnum{font-family:var(--fd);font-weight:800;font-size:44px;line-height:1;color:var(--sky-deep)}
+.sechead .secword{font-family:var(--fm);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-deep)}
+.sechead .secrule{flex:1;height:1px;background:rgba(10,34,66,.2)}
+.band-navy .sechead .secnum{color:#34A9DE}
+.band-navy .sechead .secword{color:#FFC21C}
+.band-navy .sechead .secrule{background:rgba(245,240,223,.3)}
+.sechead + h2.sec{text-align:left}
+.sechead ~ p.lead{text-align:left;margin-left:0;margin-right:0}
 </style>
 </body>
 </html>
