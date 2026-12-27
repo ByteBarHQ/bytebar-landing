@@ -508,30 +508,32 @@ html.bb-pending body{visibility:hidden}
   .price-card .amount{font-family:var(--display);font-weight:800;font-size:clamp(54px,5.6vw,80px);line-height:1;color:var(--gold);}
   .price-card .per{color:rgba(10,34,66,.78);margin-top:10px;font-size:15.5px;}
   .price-card .per b{color:var(--navy);}
-  .price-card .plist{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:11px;}
-  .price-card .plist li{display:flex;gap:10px;font-weight:600;font-size:16px;}
+  .price-card .plist{list-style:none;margin:22px 0 26px;padding:0;}
+  .price-card .plist li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:11px 0;border-top:1px solid rgba(10,34,66,.16);font-weight:600;font-size:16px;}
   .price-card .ck{color:#34D399;font-weight:800;flex:none;}
+  .price-card .plist .ptag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A7A52;padding-top:3px;text-align:right;white-space:nowrap;}
+
   .price-card .btn-gold{background:var(--gold);color:var(--navy);}
 
   /* FAQ — navy ground */
   .block-faq{background:var(--navy);color:var(--cream);}
   .block-faq .sec-num{color:#34A9DE;}
   .block-faq .sec-head h2 .accent{color:#34A9DE;}
-  .faq{max-width:820px;margin-top:clamp(30px,4vw,48px);display:grid;gap:12px;}
-  .faq-item{background:var(--navy-deep);border:2.5px solid rgba(245,240,223,.25);overflow:hidden;}
+  .faq{max-width:820px;margin-top:clamp(30px,4vw,48px);display:grid;gap:0;}
+  .faq-item{background:none;border:none;border-top:1px solid rgba(245,240,223,.28);overflow:visible;}
   .faq-q{
     width:100%;background:none;border:none;font:inherit;text-align:left;padding:20px 22px;cursor:pointer;
     display:flex;justify-content:space-between;align-items:center;gap:14px;
-    font-family:var(--display);font-weight:700;font-size:16.5px;color:var(--cream);min-height:44px;
+    font-family:var(--display);font-weight:700;font-size:16.5px;color:var(--cream);min-height:44px;padding-left:2px;padding-right:2px;
   }
   .faq-q:hover{background:rgba(245,240,223,.05);}
   .faq-q .pm{
-    flex:none;width:28px;height:28px;border:2px solid currentColor;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:17px;transition:transform .2s;
+    flex:none;width:auto;height:auto;border:none;border-radius:0;color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;transition:transform .2s;
   }
   .faq-item.open .faq-q .pm{transform:rotate(45deg);}
   .faq-a{max-height:0;overflow:hidden;transition:max-height .3s var(--ease);}
-  .faq-a p{padding:0 22px 20px;margin:0;font-size:15.5px;color:rgba(245,240,223,.82);}
+  .faq-a p{padding:0 2px 20px;margin:0;font-size:15.5px;color:rgba(245,240,223,.82);}
   .faq-a p b{color:var(--cream);}
 
   /* FINAL CTA — cream ground, navy panel */
@@ -875,15 +877,15 @@ html.bb-pending body{visibility:hidden}
         <div class="amount">$9.99</div>
         <div class="per"><b>one-time payment</b> · all 31 exams + the Library + the study guides · yours forever</div>
         <ul class="plist">
-          <li><span class="ck">✓</span> All 31 certification exams, included</li>
-          <li><span class="ck">✓</span> Every video book in the Library — included</li>
-<li><span class="ck">✓</span> A written study guide for every exam — read in the browser or download the PDF</li>
-          <li><span class="ck">✓</span> Full question banks, every answer explained</li>
-          <li><span class="ck">✓</span> Timed simulations in real exam formats</li>
-          <li><span class="ck">✓</span> Hands-on terminal tasks (CKA &amp; CKAD)</li>
-          <li><span class="ck">✓</span> Domain breakdowns &amp; readiness prediction</li>
-          <li><span class="ck">✓</span> Custom quiz builder &amp; analytics</li>
-          <li><span class="ck">✓</span> Free future question additions</li>
+          <li><span class="pt">All 31 certification exams, included</span><span class="ptag">ALL 31</span></li>
+          <li><span class="pt">Every video book in the Library — included</span><span class="ptag">INCLUDED</span></li>
+<li><span class="pt">A written study guide for every exam — read in the browser or download the PDF</span><span class="ptag">EVERY EXAM</span></li>
+          <li><span class="pt">Full question banks, every answer explained</span><span class="ptag">EXPLAINED</span></li>
+          <li><span class="pt">Timed simulations in real exam formats</span><span class="ptag">TEST-DAY</span></li>
+          <li><span class="pt">Hands-on terminal tasks (CKA &amp; CKAD)</span><span class="ptag">CKA · CKAD</span></li>
+          <li><span class="pt">Domain breakdowns &amp; readiness prediction</span><span class="ptag">BY DOMAIN</span></li>
+          <li><span class="pt">Custom quiz builder &amp; analytics</span><span class="ptag">INCLUDED</span></li>
+          <li><span class="pt">Free future question additions</span><span class="ptag">LIFETIME</span></li>
         </ul>
         <a class="btn btn-gold btn-lg" href="https://bytebarhq.com/get" rel="noopener" style="width:100%"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
       </div>
