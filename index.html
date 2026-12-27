@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://bytebarhq.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <meta property="og:site_name" content="ByteBar">
 <meta property="og:image" content="https://bytebarhq.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -71,639 +71,589 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
    2500ms safety timeout clears the hold unconditionally. */
 html.bb-pending body{visibility:hidden}
 </style>
-<style>
-/* ============ Tokens ============ */
-:root{
-  --navy:#0b1e42; --navy2:#132c5e; --navy3:#1b3a7a;
-  --bg:#f6f1e6; --card:#fffdf8; --ink:#2c2620; --mut:#6f695c; --line:#e6dcc4;
-  --cyan:#0b8fc4; --cyan-d:#0873a0; --green:#16a34a; --green-d:#15803d;
-  --gold:#f5a623; --gold-d:#d98a0b; --pink:#f472b6; --lime:#a3e635;
-  --r:20px;
-  --shadow:0 6px 24px rgba(11,30,66,.10);
-  --shadow-lg:0 14px 44px rgba(11,30,66,.14);
-  --ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box; margin:0; padding:0}
-html{scroll-behavior:smooth}
-section[id]{scroll-margin-top:84px}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden}
-img,svg{max-width:100%; display:block}
-a{color:inherit}
-.wrap{max-width:1120px; margin:0 auto; padding:0 22px}
+<style id="design-3c">
+/* ============================================================
+   ByteBar design system 3C (Cori approved 2026-12-27, mock 3C).
+   Bricolage Grotesque is the voice; Anton lives only inside
+   cover artwork. Navy/cream grounds, color in the accents,
+   gold exactly once: the pricing block.
+   ============================================================ */
+  :root{
+    --navy:#0A2242;
+    --navy-deep:#061831;
+    --ink-cover:#0B0F14;
+    --cream:#F5F0DF;
+    --gold:#FFC21C;
+    --sky-deep:#075985;
+    --rose-deep:#BE123C;
+    --amber-deep:#B45309;
+    --sky:#38BDF8;
+    --mut:#5A6B84;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --anton:'Anton', Impact, sans-serif;
+    --display:'Bricolage Grotesque','Archivo',system-ui,sans-serif;
+    --sans:'Archivo', system-ui, sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--navy);
+    color:var(--cream);
+    font-family:var(--display);
+    font-size:17px;
+    line-height:1.55;
+    overflow-x:clip;
+  }
+  ::selection{background:var(--gold);color:var(--navy);}
+  a{color:inherit;}
+  button{font-family:inherit;cursor:pointer;min-height:44px;}
+  :focus-visible{outline:3px solid #34A9DE;outline-offset:2px;}
+  section[id], div[id="demo"]{scroll-margin-top:86px;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px);}
 
-/* ============ 3D tactile buttons ============ */
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  font-weight:800; font-size:16px; letter-spacing:.01em; text-decoration:none; cursor:pointer; white-space:nowrap;
-  border:none; border-radius:16px; padding:15px 30px; transition:transform .08s, box-shadow .08s, filter .15s;
-  user-select:none; -webkit-tap-highlight-color:transparent}
-.lbl-short{display:none}
-@media(max-width:720px){.lbl-full{display:none} .lbl-short{display:inline}}
-.btn-primary{background:linear-gradient(180deg,#22b8e8,var(--cyan)); color:#fff;
-  box-shadow:0 5px 0 var(--cyan-d), 0 10px 24px rgba(11,143,196,.35); text-shadow:0 1px 2px rgba(0,0,0,.15)}
-.btn-primary:hover{filter:brightness(1.05)}
-.btn-primary:active{transform:translateY(4px); box-shadow:0 1px 0 var(--cyan-d)}
-.btn-gold{background:linear-gradient(180deg,#ffc53d,var(--gold)); color:#3a2a00;
-  box-shadow:0 5px 0 var(--gold-d), 0 10px 24px rgba(245,166,35,.35)}
-.btn-gold:hover{filter:brightness(1.04)}
-.btn-gold:active{transform:translateY(4px); box-shadow:0 1px 0 var(--gold-d)}
-.btn-ghost{background:var(--card); color:var(--navy); border:2px solid var(--line); box-shadow:0 4px 0 var(--line)}
-.btn-ghost:active{transform:translateY(3px); box-shadow:0 1px 0 var(--line)}
-.btn-lg{font-size:18px; padding:18px 38px; border-radius:18px}
-.btn-light{background:#fff; color:var(--navy); box-shadow:0 5px 0 rgba(255,255,255,.35)}
-.btn-light:active{transform:translateY(4px); box-shadow:0 1px 0 rgba(255,255,255,.35)}
+  /* ---------- buttons (live hooks: .btn-gold is the buy door the
+     owner-state script swaps; it wears the system's rose) ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:52px;
+    font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.03em;text-transform:uppercase;
+    text-decoration:none;padding:13px 26px 11px;border:3px solid var(--navy-deep);
+    box-shadow:6px 6px 0 var(--navy-deep);cursor:pointer;background:transparent;color:var(--cream);
+  }
+  .btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--navy-deep);}
+  .btn-lg{min-height:58px;padding:16px 32px 14px;font-size:19px;}
+  .btn-gold{background:var(--rose-deep);color:var(--cream);}
+  .btn-primary{background:var(--cream);color:var(--navy);}
+  .btn-ghost{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:6px 6px 0 rgba(245,240,223,.25);}
+  .btn-ghost:active{box-shadow:3px 3px 0 rgba(245,240,223,.25);}
+  .btn-outline{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:6px 6px 0 rgba(245,240,223,.25);}
+  .btn-outline:active{box-shadow:3px 3px 0 rgba(245,240,223,.25);}
+  #pricing .btn-ghost{color:var(--navy);border-color:var(--navy);box-shadow:6px 6px 0 rgba(10,34,66,.3);}
+  .lbl-short{display:none;}
+  .nav-cta .lbl-full{display:none;}
+  .nav-cta .lbl-short{display:inline;}
+  @media (max-width:640px){
+    .lbl-full{display:none;}
+    .lbl-short{display:inline;}
+  }
 
-/* ============ Sim loading overlay (exam card click feedback) ============ */
-#sim-loader{position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center;
-  background:rgba(246,241,230,.96); backdrop-filter:blur(8px)}
-#sim-loader.on{display:flex}
-#sim-loader .sl-card{text-align:center; padding:40px}
-#sim-loader .sl-spin{width:56px; height:56px; margin:0 auto 20px; border-radius:50%;
-  border:5px solid var(--line); border-top-color:var(--cyan); animation:slspin .8s linear infinite}
-@keyframes slspin{to{transform:rotate(360deg)}}
-#sim-loader .sl-txt{font-weight:800; font-size:18px; color:var(--navy)}
-#sim-loader .sl-sub{font-size:14px; color:var(--mut); margin-top:6px}
-@media(prefers-reduced-motion:reduce){#sim-loader .sl-spin{animation:none; border-top-color:var(--line)}}
-.nav{position:sticky; top:0; z-index:50; background:rgba(246,241,230,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
-.nav-inner{display:flex; align-items:center; justify-content:space-between; height:68px}
-.brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:900; font-size:19px; letter-spacing:.28em; color:var(--navy)}
-.brand .mark{width:34px; height:34px; border-radius:10px; flex:none; background:linear-gradient(135deg,var(--navy),var(--navy3));
-  display:flex; align-items:center; justify-content:center; color:#7ee7f7; font-size:17px; font-weight:900; letter-spacing:0;
-  box-shadow:0 3px 0 rgba(11,30,66,.35)}
-.nav-links{display:flex; align-items:center; gap:26px}
-.nav-links a.nl{text-decoration:none; font-weight:600; font-size:15px; color:var(--ink); opacity:.85}
-.nav-links a.nl:hover{opacity:1; color:var(--navy)}
-.nav-links a.nl.dim{opacity:.55; font-weight:500}
-.nav .btn{padding:11px 22px; font-size:14.5px}
-.nav .btn-gold{box-shadow:0 3px 0 var(--gold-d), 0 4px 10px rgba(245,166,35,.28)}
-.nav-right{display:flex; align-items:center; gap:26px; margin-left:auto}
-.burger{display:none; background:none; border:none; font-size:24px; cursor:pointer; color:var(--navy); padding:8px}
-@media(max-width:1100px){ /* text links collapse behind the burger; the gold CTA stays in the bar with its short label (Cori 2026-11-16) */
-  .nav-links{position:fixed; top:68px; left:0; right:0; background:var(--card); flex-direction:column; align-items:stretch; gap:0;
-    padding:8px 22px 18px; border-bottom:1px solid var(--line); box-shadow:var(--shadow-lg); display:none}
-  .nav-links.open{display:flex}
-  .nav-links a.nl{padding:13px 4px; border-bottom:1px solid var(--line); font-size:16px}
-  .nav-right{gap:12px}
-  .nav .btn.nav-cta{padding:10px 16px; font-size:13.5px}
-  .nav-cta .lbl-full{display:none}
-  .nav-cta .lbl-short{display:inline}
-  .burger{display:block}
-}
+  /* ---------- ticker ---------- */
+  .ticker{
+    background:var(--navy-deep);
+    border-bottom:3px solid var(--cream);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:9px 0 7px;
+    position:relative;
+    z-index:5;
+  }
+  .ticker-track{display:inline-flex;animation:tick 46s linear infinite;will-change:transform;}
+  .ticker span{
+    font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.14em;
+    padding:0 14px;color:var(--cream);
+  }
+  .ticker span i{font-style:normal;padding-right:28px;}
+  .ticker .c1{color:#35A6DC;} .ticker .c2{color:#EFA93B;} .ticker .c3{color:#DB3557;}
+  .ticker .c4{color:#AE4BD8;} .ticker .c5{color:#2FBF8F;} .ticker .c6{color:#F08A3C;}
+  @keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;}
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+    .reveal{opacity:1 !important;transform:none !important;}
+  }
+  .ticker.rose{background:var(--navy-deep);border-bottom:none;border-top:3px solid var(--cream);}
 
-@media(max-width:720px){ /* phone bar fit: brand + gold CTA + burger share one line at 390px */
-  .nav .wrap{padding:0 14px}
-  .nav .brand{letter-spacing:.16em}
-  .nav .btn.nav-cta{padding:9px 12px; font-size:12.5px}
-  .nav .burger{padding:6px}
-}
+  /* ---------- nav (live element, 3C dress) ---------- */
+  .nav{
+    position:sticky;top:0;z-index:80;
+    background:var(--navy-deep);
+    border-bottom:1px solid rgba(245,240,223,.16);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;position:relative;}
+  .brand{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.01em;line-height:1;color:var(--cream);
+  }
+  .brand .mark{
+    display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;
+    background:var(--rose-deep);color:var(--cream);font-size:20px;font-weight:800;
+    border:2.5px solid var(--navy-deep);box-shadow:3px 3px 0 rgba(0,0,0,.45);
+  }
+  .brand .tm{font-size:10px;color:rgba(245,240,223,.6);margin-left:-6px;}
+  .nav-right{display:flex;align-items:center;gap:16px;}
+  .nav-links{display:flex;gap:4px;align-items:center;}
+  .nl{
+    font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    text-decoration:none;padding:10px;color:var(--cream);display:inline-block;
+  }
+  .nl:hover{color:#34A9DE;}
+  .owndot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F5B544;margin-right:7px;vertical-align:1px;}
+  .nav .btn{min-height:44px;padding:9px 16px 7px;font-size:14.5px;box-shadow:4px 4px 0 rgba(0,0,0,.45);}
+  .nav .btn:active{box-shadow:2px 2px 0 rgba(0,0,0,.45);}
+  .burger{
+    display:none;background:none;border:2.5px solid var(--cream);color:var(--cream);
+    font-size:17px;width:44px;height:44px;align-items:center;justify-content:center;flex:none;
+  }
+  @media (max-width:860px){
+    .burger{display:inline-flex;}
+    .nav-links{
+      display:none;position:absolute;top:100%;left:0;right:0;z-index:81;
+      background:var(--navy-deep);flex-direction:column;align-items:stretch;
+      padding:8px 18px 16px;border-bottom:3px solid var(--cream);
+    }
+    .nav-links.open{display:flex;}
+    .nav-links .nl{padding:13px 6px;border-bottom:1px solid rgba(245,240,223,.14);}
+    .nav-links .nl:last-child{border-bottom:none;}
+  }
 
-/* ============ Pip dialogue ============ */
-.pip-says{display:flex; gap:14px; align-items:flex-start; max-width:560px; margin:0 auto 34px}
-.pip-says .pip-face{flex:none; width:64px; height:64px}
-.pip-says .bubble{background:var(--card); border:1.5px solid var(--line); border-radius:4px 18px 18px 18px;
-  padding:14px 18px; font-size:15.5px; font-weight:600; color:var(--navy); box-shadow:var(--shadow); position:relative}
-.pip-says .bubble b{color:var(--cyan-d)}
-.pip-says.dark .bubble{background:#16295a; border-color:#2a4480; color:#eaf2ff}
-.pip-says.dark .bubble b{color:#7ee7f7}
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(1100px 480px at 88% -10%, rgba(7,89,133,.55), transparent 62%),
+      var(--navy);
+    overflow:clip;
+    padding:clamp(28px,4vw,52px) 0 0;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:clamp(20px,3vw,44px);align-items:end;
+    margin-top:clamp(26px,4vw,50px);
+  }
+  .hero-kicker{
+    display:inline-block;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.22em;
+    background:var(--cream);color:var(--navy);padding:7px 12px 5px;transform:rotate(-1.6deg);
+  }
+  h1{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;font-optical-sizing:auto;
+    font-size:clamp(52px,7.8vw,118px);line-height:.96;letter-spacing:-.01em;
+    margin:22px 0 0;
+  }
+  h1 .l1{color:var(--cream);display:block;}
+  h1 .l2{color:#2FA3DC;display:block;}
+  h1 .l3{display:block;color:var(--cream);}
+  h1 .l3 em{font-style:normal;color:#DB3557;}
+  .hero-sub{max-width:52ch;font-size:clamp(16.5px,1.5vw,19px);color:rgba(245,240,223,.88);margin:26px 0 0;}
+  .hero-sub b{color:var(--cream);}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;align-items:center;}
+  .hero-counts{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(34px,4vw,52px);
+    border-top:3px solid var(--cream);
+  }
+  .hcount{padding:16px 14px 4px 0;}
+  .hcount .n{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1;display:block;}
+  .hcount .l{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,223,.75);display:block;margin-top:6px;}
+  .hcount .tick{display:block;width:26px;height:5px;margin-bottom:10px;}
+  .hcount:nth-child(1) .tick{background:#0284C7;}
+  .hcount:nth-child(2) .tick{background:#D97706;}
+  .hcount:nth-child(3) .tick{background:var(--rose-deep);}
+  .hcount:nth-child(4) .tick{background:#059669;}
 
-/* ============ Hero (punchy) ============ */
-.hero{position:relative; padding:80px 0 30px; overflow:hidden}
-.hero::before{content:""; position:absolute; inset:0; pointer-events:none;
-  background:none}
-.hero-inner{position:relative; text-align:center; max-width:860px; margin:0 auto}
-.sticker{display:inline-block; background:var(--navy); color:#7ee7f7; font-weight:800; font-size:13px; letter-spacing:.14em;
-  padding:8px 18px; border-radius:999px; transform:rotate(-2deg); margin-bottom:22px; box-shadow:0 3px 0 rgba(11,30,66,.3)}
-.hero h1{font-size:clamp(44px,7vw,76px); line-height:1.06; letter-spacing:-.03em; color:var(--navy); margin-bottom:20px}
-.hero h1 .strike{position:relative; color:var(--mut); font-weight:700}
-.hero h1 .strike::after{content:""; position:absolute; left:-2%; right:-2%; top:52%; height:6px; background:#ef4444;
-  border-radius:4px; transform:rotate(-3deg)}
-.hero h1 .pop{color:var(--green-d)}
-.hero p.def{font-size:18px; color:var(--ink); max-width:660px; margin:-4px auto 22px; font-weight:600}
-.hero p.sub{font-size:19px; color:var(--mut); max-width:640px; margin:0 auto 30px}
-.hero p.sub b{color:var(--ink)}
-.hero-ctas{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-bottom:14px}
-.hero-note{font-size:14px; color:var(--mut)}
-.hero-note b{color:var(--green-d)}
-/* ============ Hero Pip intro ============ */
-.hero-pip{display:flex; flex-direction:column; align-items:center; margin-bottom:26px; position:relative}
-.hero-pip .pip-big{width:132px; height:132px; filter:drop-shadow(0 10px 24px rgba(30,120,232,.28)); animation:pip-bob 3.6s ease-in-out infinite}
-@keyframes pip-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
-.hero-pip .pip-tag{display:inline-block; margin-top:10px; background:#fff; border:2px solid var(--navy); border-radius:999px;
-  padding:8px 20px; font-weight:800; font-size:15px; color:var(--navy); box-shadow:0 4px 0 rgba(11,30,66,.18); position:relative}
-.hero-pip .pip-tag::before{content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%) rotate(45deg);
-  width:14px; height:14px; background:#fff; border-left:2px solid var(--navy); border-top:2px solid var(--navy)}
-.hero-pip .pip-tag b{color:var(--cyan-d)}
-@media (prefers-reduced-motion:reduce){.hero-pip .pip-big{animation:none}}
+  /* cover fan — cascade: hero cover whole in front; supporters tuck behind
+     at the spine side only, so every code, rule and title stays readable */
+  .fan{position:relative;height:520px;}
+  .fan .cover{position:absolute;width:176px;padding:20px 14px 16px 22px;transform-origin:50% 100%;box-shadow:0 30px 50px rgba(2,8,20,.55);}
+  .fan .f1{left:0;bottom:92px;transform:rotate(-8deg);z-index:1;}
+  .fan .f2{left:96px;bottom:110px;transform:rotate(-4.5deg);z-index:2;}
+  .fan .f3{left:186px;bottom:128px;transform:rotate(-1.5deg);z-index:3;}
+  .fan .f4{left:277px;bottom:118px;width:236px;transform:rotate(2.5deg);z-index:4;}
+  .fan .cover .ghost{right:5%;bottom:3%;font-size:5em;}
+  .sticker{
+    position:absolute;z-index:6;background:var(--rose-deep);color:var(--cream);
+    font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.03em;
+    padding:12px 16px 10px;font-size:19px;line-height:1.05;text-align:center;
+    transform:rotate(7deg);border:3px solid var(--navy-deep);box-shadow:6px 6px 0 var(--navy-deep);
+    max-width:218px;
+  }
+  .fan .sticker{right:0;bottom:424px;}
+  .sticker small{display:block;font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.18em;margin-top:5px;}
 
-/* ============ Mini quiz ============ */
-.quiz{max-width:680px; margin:0 auto; background:var(--card); border:2px solid var(--navy); border-radius:26px;
-  box-shadow:0 8px 0 var(--navy), var(--shadow-lg); overflow:hidden}
-.quiz-head{background:var(--navy); color:#fff; padding:18px 26px; display:flex; justify-content:space-between; align-items:center}
-.quiz-head .qt{font-weight:800; font-size:15px; letter-spacing:.06em}
-.quiz-head .qs{font-size:13px; color:#9db4dd; font-weight:600}
-.quiz-body{padding:28px 26px}
-.quiz-q{font-size:18px; font-weight:700; color:var(--navy); margin-bottom:20px; line-height:1.45}
-.quiz-opts{display:grid; gap:10px}
-.quiz-opt{text-align:left; background:var(--bg); border:2px solid var(--line); border-radius:14px; padding:14px 18px;
-  font:inherit; font-size:15.5px; font-weight:600; color:var(--ink); cursor:pointer; transition:all .15s var(--ease);
-  display:flex; gap:12px; align-items:center; box-shadow:0 3px 0 var(--line)}
-.quiz-opt:hover:not(:disabled){border-color:var(--cyan); transform:translateY(-2px)}
-.quiz-opt .letter{flex:none; width:30px; height:30px; border-radius:9px; background:#fff; border:1.5px solid var(--line);
-  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:var(--navy)}
-.quiz-opt.correct{background:#e8f7ee; border-color:var(--green); box-shadow:0 3px 0 var(--green)}
-.quiz-opt.correct .letter{background:var(--green); color:#fff; border-color:var(--green)}
-.quiz-opt.wrong{background:#fdecec; border-color:#ef4444; box-shadow:0 3px 0 #ef4444}
-.quiz-opt.wrong .letter{background:#ef4444; color:#fff; border-color:#ef4444}
-.quiz-opt:disabled{cursor:default; opacity:.92}
-.quiz-why{margin-top:18px; background:#eef7fd; border:1.5px solid #cdeaf7; border-radius:14px; padding:14px 18px;
-  font-size:14.5px; color:var(--navy); display:none}
-.quiz-why.show{display:block; animation:pop .3s var(--ease)}
-.quiz-why b{color:var(--cyan-d)}
-@keyframes pop{from{transform:scale(.97); opacity:0}to{transform:scale(1); opacity:1}}
-.quiz-next{margin-top:18px; display:none; text-align:right}
-.quiz-next.show{display:block}
-.quiz-done{text-align:center; padding:10px 0}
-.quiz-done .score{font-size:52px; font-weight:900; color:var(--navy); letter-spacing:-.02em}
-.quiz-done p{color:var(--mut); margin:8px 0 20px; font-size:16px}
+  /* ---------- covers ---------- */
+  .cover{
+    aspect-ratio:148/208;background:var(--ink-cover);color:var(--cream);position:relative;overflow:hidden;
+    padding:7% 8% 7% 13%;display:flex;flex-direction:column;text-align:left;
+  }
+  .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;background:rgba(245,240,223,.06);border-right:1px solid rgba(245,240,223,.16);}
+  .cover .brand{font-family:var(--mono);font-size:.52em;letter-spacing:.34em;color:rgba(245,240,223,.55);font-weight:600;}
+  .cover .code{font-family:var(--mono);font-weight:700;letter-spacing:.1em;margin-top:9%;}
+  .cover .rule{width:22%;height:.32em;min-height:3px;margin:6% 0 7%;}
+  .cover .title{font-family:var(--anton);font-weight:400;line-height:1.12;text-transform:uppercase;}
+  .cover .ghost{position:absolute;right:3%;bottom:2%;font-family:var(--anton);line-height:1;color:rgba(245,240,223,.08);pointer-events:none;}
+  .cover .kind{margin-top:auto;font-family:var(--mono);font-weight:600;letter-spacing:.26em;color:rgba(245,240,223,.55);}
+  .cover{font-size:16px;}
+  .cover .code{font-size:.78em;}
+  .cover .title{font-size:1.42em;}
+  .cover .ghost{font-size:5.4em;}
+  .cover .kind{font-size:.56em;}
+  .fan .cover{font-size:clamp(13px,1.18vw,15.5px);}
 
-/* ============ Sections ============ */
-section.block{padding:76px 0}
-section.dark{background:var(--navy); color:#eaf2ff}
-section.dark .kicker{color:#7ee7f7}
-section.dark h2.sec{color:#fff}
-section.dark p.lead{color:#9db4dd}
-#how .kicker{color:#7ee7f7} #how h2.sec{color:#fff}
-.kicker{font-size:13px; font-weight:800; letter-spacing:.22em; color:var(--cyan); text-transform:uppercase; margin-bottom:12px; text-align:center}
-h2.sec{font-size:clamp(28px,3.6vw,42px); letter-spacing:-.02em; color:var(--navy); text-align:center; margin-bottom:14px; line-height:1.12}
-p.lead{text-align:center; color:var(--mut); font-size:17.5px; max-width:660px; margin:0 auto 44px}
+  /* ---------- sections ---------- */
+  section.block{position:relative;padding:clamp(56px,7vw,96px) 0 clamp(64px,7vw,100px);overflow:clip;}
+  .sec-head{display:flex;align-items:flex-start;gap:clamp(16px,3vw,36px);}
+  .sec-num{
+    font-family:var(--display);font-weight:800;line-height:.8;font-size:clamp(88px,11vw,168px);
+    color:transparent;-webkit-text-stroke:3px currentColor;flex:none;opacity:.9;
+  }
+  .sec-head h2{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;font-optical-sizing:auto;
+    font-size:clamp(40px,6vw,86px);line-height:.98;letter-spacing:-.01em;margin:10px 0 0;
+  }
+  .sec-head .sec-sub{max-width:56ch;margin:18px 0 0;font-size:clamp(16px,1.4vw,18.5px);}
+  .panel{
+    margin-top:clamp(30px,4vw,48px);background:var(--navy-deep);color:var(--cream);
+    border:3px solid var(--navy-deep);box-shadow:12px 12px 0 rgba(3,10,24,.35);
+    padding:clamp(20px,3.4vw,40px);
+  }
+  .panel-tag{
+    display:inline-block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;padding:6px 10px 4px;margin-bottom:18px;
+  }
+  /* owner-state injected type (script swaps #pricing for owners) */
+  .kicker{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;}
+  .sec{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;font-optical-sizing:auto;
+    font-size:clamp(38px,5.4vw,72px);line-height:.98;letter-spacing:-.01em;margin:12px 0 0;
+  }
+  .lead{font-size:clamp(16px,1.4vw,18.5px);max-width:56ch;}
+  /* text links under panels */
+  .tlink{
+    font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    text-decoration:none;border-bottom:2.5px solid currentColor;padding-bottom:2px;display:inline-block;
+  }
+  .door-links{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:24px;align-items:center;}
+  .door-sep{width:2px;height:18px;background:currentColor;opacity:.3;}
 
-/* ============ How it works ============ */
-.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card); border:1.5px solid var(--line); border-radius:var(--r); padding:30px 26px; box-shadow:var(--shadow)}
-.step .num{width:44px; height:44px; border-radius:14px; background:linear-gradient(135deg,var(--navy),var(--navy3));
-  color:#7ee7f7; font-weight:900; font-size:19px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;
-  box-shadow:0 3px 0 rgba(11,30,66,.3)}
-.step h3{color:var(--navy); font-size:18px; margin-bottom:8px}
-.step p{font-size:14.5px; color:var(--mut)}
+  /* reveal on scroll (driven by the live script) */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
 
-/* ============ Exams ============ */
-.examcats{display:grid; gap:26px}
-.examcat h3{font-size:15px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--navy);
-  margin-bottom:14px; display:flex; align-items:center; gap:10px}
-.examcat h3::after{content:""; flex:1; height:1.5px; background:var(--line); border-radius:2px}
-.examgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
-@media(max-width:860px){.examgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.examgrid{grid-template-columns:1fr}}
-.exam{background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-wrap:wrap; gap:14px;
-  align-items:center; box-shadow:0 3px 0 var(--line); text-decoration:none; transition:transform .15s var(--ease)}
-.exam:hover{transform:translateY(-3px); box-shadow:0 6px 0 var(--line), var(--shadow)}
-.exam .eic{width:46px; height:46px; border-radius:13px; flex:none; display:flex; align-items:center; justify-content:center;
-  font-size:21px; color:#fff; font-weight:900; box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.exam .enm{font-weight:800; font-size:14.5px; color:var(--navy); line-height:1.25}
-.exam .ecd{font-size:12px; font-weight:700; color:var(--mut); letter-spacing:.03em}
-.exam .etb{margin-left:auto; flex:none; font-size:10.5px; font-weight:800; letter-spacing:.05em; background:#0b1e42;
-  color:#7ee7f7; border-radius:6px; padding:5px 9px; font-family:ui-monospace,monospace}
-.exam .ex-doors{flex:0 0 100%; display:flex; gap:8px; margin-top:6px}
-.ex-door{flex:1; text-align:center; text-decoration:none; font-size:12px; font-weight:800; letter-spacing:.02em; padding:9px 4px; border-radius:10px; transition:filter .15s var(--ease), border-color .15s var(--ease)}
-.ex-watch{background:var(--bg); border:1.5px solid var(--line); color:var(--navy)}
-.ex-watch:hover{border-color:var(--cyan); color:var(--cyan-d)}
-.ex-sit{background:var(--navy); color:#fff; border:1.5px solid var(--navy)}
-.ex-sit:hover{filter:brightness(1.25)}
+  /* WATCH — cream ground, deep sky in the accents */
+  .block-watch{background:var(--cream);color:var(--navy);}
+  .block-watch .sec-num{color:var(--sky-deep);}
+  .block-watch .sec-head h2 .accent{color:var(--sky-deep);}
+  .block-watch .panel-tag{background:var(--sky-deep);color:var(--cream);}
+  .block-watch .tlink{color:var(--navy);}
+  .block-watch .tlink:hover{color:var(--sky-deep);}
+  .watch-grid{display:grid;grid-template-columns:290px 1fr;gap:clamp(22px,3.4vw,44px);align-items:start;}
+  .watch-cover .cover{font-size:15px;box-shadow:0 22px 38px rgba(2,8,20,.5);}
+  .watch-note{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:rgba(245,240,223,.65);margin-top:14px;text-transform:uppercase;}
+  .chapters{border-top:2px solid rgba(245,240,223,.22);}
+  .ch{
+    display:grid;grid-template-columns:52px 1fr auto auto;gap:14px;align-items:center;
+    padding:15px 4px;border-bottom:2px solid rgba(245,240,223,.22);
+  }
+  .ch .cn{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--sky);}
+  .ch .ct{font-weight:600;font-size:16.5px;}
+  .ch .free{
+    font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.14em;
+    background:#059669;color:var(--cream);padding:5px 8px 3px;
+  }
+  .ch .lock{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:rgba(245,240,223,.5);}
+  .ch .tm{font-family:var(--mono);font-size:13px;color:rgba(245,240,223,.7);}
+  .watch-foot{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:rgba(245,240,223,.75);text-transform:uppercase;}
+  .watch-foot b{color:var(--cream);}
 
-/* ============ Pricing ============ */
-.price-wrap{max-width:600px; margin:0 auto}
-.price-card{background:linear-gradient(180deg,#fffdf8,#fdf6e9); border:2px solid var(--gold); border-radius:26px;
-  padding:44px 40px; box-shadow:var(--shadow-lg); text-align:center; position:relative; overflow:hidden}
-.price-card::before{content:"ONE PRICE · EVERYTHING"; position:absolute; top:18px; left:50%; transform:translateX(-50%);
-  font-size:11px; font-weight:800; letter-spacing:.24em; color:var(--gold-d)}
-.price-card .amount{font-size:64px; font-weight:900; color:var(--navy); letter-spacing:-.03em; margin:18px 0 4px}
-.price-card .per{font-size:15px; color:var(--mut); font-weight:600; margin-bottom:22px}
-.price-card .per b{color:var(--navy)}
-.plist{list-style:none; text-align:left; margin:0 auto 28px; max-width:400px; display:grid; gap:12px}
-.plist li{display:flex; gap:11px; align-items:flex-start; font-size:15px; font-weight:600}
-.plist li .ck{color:var(--green); font-weight:900; flex:none; font-size:17px; line-height:1.4}
-.price-note{font-size:13.5px; color:var(--mut); margin-top:18px}
-.price-note b{color:var(--ink)}
-.vs{margin-top:22px; font-size:14px; color:var(--mut); background:var(--bg); border:1.5px dashed var(--line);
-  border-radius:14px; padding:14px 18px}
-.vs b{color:var(--navy)}
+  /* READ — navy ground, bronze-amber in the accents */
+  .block-read{background:var(--navy);color:var(--cream);}
+  .block-read .sec-num{color:var(--amber-deep);}
+  .block-read .sec-head h2 .accent{color:var(--amber-deep);}
+  .guide{
+    background:var(--cream);color:var(--navy);border:3px solid var(--navy-deep);font-family:var(--sans);
+    box-shadow:12px 12px 0 rgba(60,40,10,.35);padding:clamp(22px,3.6vw,44px);
+    margin-top:clamp(30px,4vw,48px);
+  }
+  .guide-head{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;border-bottom:3px solid var(--navy);padding-bottom:14px;}
+  .guide-head .g1{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;}
+  .guide-head .g2{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:rgba(10,34,66,.65);text-transform:uppercase;}
+  .guide h3{font-family:var(--display);font-weight:800;font-size:clamp(27px,3.4vw,40px);text-transform:uppercase;margin:20px 0 4px;line-height:1.04;letter-spacing:-.01em;}
+  .guide .g-dom{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:16px;}
+  .guide p{max-width:68ch;margin:0 0 14px;font-size:16.5px;}
+  .guide p b{background:rgba(245,158,11,.35);padding:0 3px;}
+  .guide table{width:100%;border-collapse:collapse;margin:20px 0 6px;font-size:15px;}
+  .guide th{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-align:left;border-bottom:3px solid var(--navy);padding:8px 10px 6px 0;}
+  .guide td{border-bottom:1.5px solid rgba(10,34,66,.25);padding:9px 10px 8px 0;vertical-align:top;}
+  .guide td:first-child{font-weight:700;white-space:nowrap;}
+  .tip{
+    margin-top:20px;border:3px solid var(--navy);padding:14px 16px 12px;display:flex;gap:14px;align-items:flex-start;
+    background:rgba(7,89,133,.12);
+  }
+  .tip .tip-k{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;background:var(--navy);color:var(--cream);padding:6px 9px 4px;flex:none;}
+  .tip p{margin:0;font-size:15.5px;}
+  .guide .page-num{text-align:center;font-family:var(--mono);font-size:12.5px;letter-spacing:.3em;color:rgba(10,34,66,.55);margin-top:22px;}
 
-/* ============ FAQ ============ */
-.faq{max-width:760px; margin:0 auto; display:grid; gap:12px}
-.faq-item{background:var(--card); border:1.5px solid var(--line); border-radius:16px; overflow:hidden}
-.faq-q{width:100%; background:none; border:none; font:inherit; text-align:left; padding:20px 22px; cursor:pointer;
-  display:flex; justify-content:space-between; align-items:center; gap:14px; font-weight:700; font-size:16px; color:var(--navy)}
-.faq-q .pm{flex:none; width:28px; height:28px; border-radius:50%; background:var(--bg); display:flex; align-items:center;
-  justify-content:center; font-size:18px; color:var(--cyan-d); transition:transform .2s}
-.faq-item.open .faq-q .pm{transform:rotate(45deg)}
-.faq-a{max-height:0; overflow:hidden; transition:max-height .3s var(--ease)}
-.faq-a p{padding:0 22px 20px; font-size:15px; color:var(--mut)}
-.faq-a p b{color:var(--ink)}
+  /* PROVE — cream ground, deep rose in the accents */
+  .block-prove{background:var(--cream);color:var(--navy);}
+  .block-prove .sec-num{color:var(--rose-deep);}
+  .block-prove .sec-head h2 .accent{color:var(--rose-deep);}
+  .block-prove .panel-tag{background:var(--rose-deep);color:var(--cream);}
+  .pip-says{display:flex;gap:16px;align-items:center;margin-top:clamp(26px,3.4vw,40px);}
+  .pip-says .pip-face{width:84px;height:84px;flex:none;}
+  .pip-says .bubble{
+    background:var(--navy-deep);color:var(--cream);font-weight:600;font-size:16.5px;
+    padding:14px 18px;border:3px solid var(--navy-deep);box-shadow:8px 8px 0 rgba(3,10,24,.25);
+  }
+  .pip-says .bubble b{color:var(--sky);}
+  /* the live exam picker, dressed as the panel's working quiz */
+  .quiz{max-width:760px;margin:0 auto;}
+  .quiz-head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    border-bottom:2px solid rgba(245,240,223,.22);padding-bottom:14px;
+  }
+  .quiz-head .qt{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.14em;display:inline-flex;align-items:center;gap:8px;}
+  .quiz-head .qs{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.1em;color:rgba(245,240,223,.7);text-transform:uppercase;}
+  .quiz-body{padding-top:20px;}
+  .pick-head h3{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;line-height:1.1;}
+  .pick-head p{color:rgba(245,240,223,.78);margin:0;font-size:16px;}
+  .pick-row{display:flex;gap:12px;align-items:stretch;margin-top:18px;}
+  .pick-select{
+    flex:1 1 auto;min-width:0;font:inherit;font-family:var(--display);font-size:16px;font-weight:600;
+    color:var(--navy);background:var(--cream);border:3px solid var(--navy-deep);
+    padding:12px 14px;min-height:52px;cursor:pointer;border-radius:0;
+  }
+  .pick-select:focus{outline:3px solid #34A9DE;outline-offset:2px;}
+  .pick-go{flex:none;white-space:nowrap;}
+  @media (max-width:560px){
+    .pick-row{flex-direction:column;}
+    .pick-go{width:100%;}
+  }
+  /* sample sim report — the artifact, in real form */
+  .report-card{
+    max-width:680px;margin:36px auto 0;background:#FFFDF4;color:var(--navy);
+    border:3px solid var(--navy-deep);box-shadow:12px 12px 0 rgba(3,10,24,.35);text-align:left;
+  }
+  .rc-head{background:var(--navy-deep);color:var(--cream);padding:13px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+  .rc-head .rc-t{font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.12em;}
+  .rc-code{white-space:nowrap;}
+  .rc-sample{flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#7EE7F7;border:1.5px solid rgba(126,231,247,.5);padding:3px 9px;}
+  .rc-body{padding:20px 22px 16px;}
+  .rc-top{display:flex;gap:18px;align-items:center;margin-bottom:16px;}
+  .rc-ring{position:relative;flex:none;width:96px;height:96px;}
+  .rc-ring svg{transform:rotate(-90deg);}
+  .rc-pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .rc-pct b{font-family:var(--display);font-size:24px;font-weight:800;color:var(--navy);line-height:1;}
+  .rc-pct span{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin-top:2px;}
+  .rc-verdict b{display:block;font-size:18.5px;font-weight:800;color:var(--navy);line-height:1.25;}
+  .rc-verdict p{font-size:13.5px;color:var(--mut);line-height:1.5;margin-top:3px;}
+  .rc-verdict p b{display:inline;font-size:13.5px;color:#0D9D6C;}
+  .rc-domh{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:4px 0 12px;}
+  .rc-dom{margin-bottom:12px;}
+  .rc-dom.weak{background:#FBF3DC;border:1.5px solid #E4CF9E;padding:10px 12px;margin-left:-12px;margin-right:-12px;}
+  .rc-dom .dl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;margin-bottom:6px;}
+  .rc-dom .dn{font-weight:700;color:var(--navy);}
+  .rc-dom .dp{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .rc-tag{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-left:7px;}
+  .rc-bar{height:11px;background:#E9E4D2;border-radius:99px;overflow:hidden;}
+  .rc-bar > div{height:100%;border-radius:99px;}
+  .rc-cap{font-size:12.5px;color:var(--mut);text-align:center;margin-top:14px;}
+  @media (max-width:560px){
+    .rc-top{flex-direction:column;text-align:center;}
+    .rc-head .rc-t{font-size:11px;letter-spacing:.05em;}
+    .rc-head{padding:12px 16px;}
+  }
 
-/* ============ Final CTA ============ */
-.final{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%,var(--navy3) 100%); border-radius:32px;
-  padding:64px 40px; text-align:center; color:#fff; position:relative; overflow:hidden; box-shadow:var(--shadow-lg)}
-.final::before{content:""; position:absolute; inset:0;
-  background:none}
-.final h2{font-size:clamp(30px,4vw,44px); letter-spacing:-.02em; margin-bottom:14px; position:relative}
-.final p{color:#b9cdf0; font-size:17px; max-width:520px; margin:0 auto 30px; position:relative}
-.final .row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative}
+  /* SHELF — navy wall */
+  .block-shelf{background:var(--navy-deep);color:var(--cream);}
+  .block-shelf .sec-head h2 .accent{color:#9333EA;}
+  .shelf-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .chip{
+    font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+    background:transparent;color:var(--cream);border:2.5px solid rgba(245,240,223,.45);padding:10px 16px 8px;min-height:44px;
+  }
+  .chip:hover{border-color:var(--cream);}
+  .chip[aria-pressed="true"]{background:var(--cream);color:var(--navy-deep);border-color:var(--cream);}
+  .wall{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:34px 22px;margin-top:40px;
+  }
+  .cover-link{display:block;text-decoration:none;}
+  .cover-link .cover{font-size:12.5px;box-shadow:0 16px 30px rgba(0,0,0,.5);transition:transform .18s ease;}
+  .cover-link:nth-child(odd) .cover{transform:rotate(-1.4deg);}
+  .cover-link:nth-child(even) .cover{transform:rotate(1.2deg);}
+  .cover-link:nth-child(3n) .cover{transform:rotate(-.5deg) translateY(8px);}
+  .cover-link:hover .cover,.cover-link:focus-visible .cover{transform:rotate(0) translateY(-5px);}
+  .wall .cover.fit .title{font-size:1.14em;line-height:1.16;}
+  .cover-cap{margin-top:13px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,240,223,.6);display:flex;justify-content:space-between;gap:8px;}
+  .cover-cap b{color:var(--cream);font-weight:700;}
+  .wall-empty{display:none;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:rgba(245,240,223,.7);margin-top:30px;}
+  .wall-empty.show{display:block;}
+  .trail-link{margin-top:36px;}
+  .block-shelf .tlink{color:var(--cream);}
+  .block-shelf .tlink:hover{color:#C084FC;}
 
-/* ============ Footer ============ */
-footer{border-top:1px solid var(--line); padding:52px 0 34px; margin-top:20px}
-.fgrid2{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px; margin-bottom:36px}
-@media(max-width:760px){.fgrid2{grid-template-columns:1fr 1fr} .fgrid2 .fcol:first-child{grid-column:1 / -1}}
-.fcol h4{font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--navy); margin-bottom:14px}
-.fcol a:not(.btn){display:block; text-decoration:none; font-size:14.5px; color:var(--mut); padding:5px 0}
-.fcol a:not(.btn):hover{color:var(--navy)}
-.fbrand{font-weight:900; letter-spacing:.28em; color:var(--navy); font-size:16px; margin-bottom:12px}
-.fcol p{font-size:14px; color:var(--mut); max-width:280px}
-/* Button audit 2026-11-15: the footer gold button's full label (label+padding ≈316px, DejaVu Bold)
-   overflows its footer column between 721px and ~1135px, and the 1.4fr column is under 242px
-   (the short label's width) between 761px and ~900px. Short label in the footer up to 1240px,
-   and the brand column spans 2 columns in the 761–1100px band so the button fits its column. */
-@media(max-width:1240px){.fcol .lbl-full{display:none} .fcol .lbl-short{display:inline}}
-@media(min-width:761px) and (max-width:1100px){.fgrid2 .fcol:first-child{grid-column:span 2}}
-.disclaimer{font-size:12.5px; color:var(--mut); border-top:1px solid var(--line); padding-top:22px; line-height:1.7}
-.disclaimer b{color:var(--ink)}
-.copy{font-size:13px; color:var(--mut); margin-top:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+  /* PRICING — the gold block (the page's one gold surface) */
+  .block-price{background:var(--gold);color:var(--navy);}
+  .price-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,60px);align-items:center;}
+  .price-kicker{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;}
+  .price-big{font-family:var(--display);font-weight:800;font-size:clamp(84px,12vw,184px);line-height:.92;margin:10px 0 0;letter-spacing:-.015em;}
+  .price-line{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.4vw,60px);text-transform:uppercase;line-height:1.02;margin-top:8px;letter-spacing:-.01em;}
+  .price-note{margin-top:20px;font-size:17px;max-width:46ch;font-weight:500;}
+  #pricing .buy-main{background:var(--navy);color:var(--cream);margin-top:26px;}
+  .price-fine{margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(10,34,66,.75);}
+  .price-list{list-style:none;margin:clamp(30px,4vw,48px) 0 0;padding:0;border-top:3px solid var(--navy);}
+  .price-list li{
+    display:flex;justify-content:space-between;gap:16px;padding:14px 2px;border-bottom:3px solid var(--navy);
+    font-weight:700;font-size:17px;
+  }
+  .price-list li span:last-child{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding-top:4px;text-align:right;}
+  /* the live price card, on the gold ground as a navy panel */
+  .price-card{
+    background:var(--navy-deep);color:var(--cream);position:relative;height:100%;
+    border:3px solid var(--navy-deep);box-shadow:12px 12px 0 rgba(3,10,24,.35);
+    padding:clamp(22px,3vw,36px);
+  }
+  .bb-owner .price-card::before{
+    content:"ALREADY YOURS";position:absolute;top:14px;right:14px;
+    font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.14em;
+    background:var(--rose-deep);color:var(--cream);padding:5px 9px 3px;
+  }
+  .price-card .amount{font-family:var(--display);font-weight:800;font-size:clamp(54px,5.6vw,80px);line-height:1;}
+  .price-card .per{color:rgba(245,240,223,.8);margin-top:10px;font-size:15.5px;}
+  .price-card .per b{color:var(--cream);}
+  .price-card .plist{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:11px;}
+  .price-card .plist li{display:flex;gap:10px;font-weight:600;font-size:16px;}
+  .price-card .ck{color:#34D399;font-weight:800;flex:none;}
+  .price-card .btn-gold{background:var(--cream);color:var(--navy);}
 
-/* ============ Sticky mobile buy bar ============ */
-.stickybuy{position:fixed; bottom:0; left:0; right:0; z-index:60; padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(11,30,66,.96); backdrop-filter:blur(10px); border-top:1px solid #2a4480;
-  display:none; align-items:center; gap:12px; transform:translateY(110%); transition:transform .3s var(--ease)}
-.stickybuy.show{transform:none}
-.stickybuy .sb-price{color:#fff; font-weight:800; font-size:14px; line-height:1.3; flex:1}
-.stickybuy .sb-price small{display:block; color:#9db4dd; font-weight:600; font-size:11.5px}
-.stickybuy .btn{padding:12px 20px; font-size:14.5px; flex:none}
-@media(max-width:760px){ .stickybuy.show{display:flex} }
-/* Button audit 2026-11-15: at 390px the nowrap btn-lg label + padding exceeds its card —
-   pricing card content box is 262px (needs ≈302px) and the final-CTA row is 266px (needs ≈302px).
-   Font/padding step at the narrow breakpoint; both fit with slack at 390px and 440px after it. */
-@media(max-width:480px){
-  .price-card .btn-lg{font-size:16px; padding:16px 20px}
-  .final .btn-lg{font-size:16px; padding:16px 24px}
-}
+  /* FAQ — navy ground */
+  .block-faq{background:var(--navy);color:var(--cream);}
+  .block-faq .sec-num{color:#34A9DE;}
+  .block-faq .sec-head h2 .accent{color:#34A9DE;}
+  .faq{max-width:820px;margin-top:clamp(30px,4vw,48px);display:grid;gap:12px;}
+  .faq-item{background:var(--navy-deep);border:2.5px solid rgba(245,240,223,.25);overflow:hidden;}
+  .faq-q{
+    width:100%;background:none;border:none;font:inherit;text-align:left;padding:20px 22px;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    font-family:var(--display);font-weight:700;font-size:16.5px;color:var(--cream);min-height:44px;
+  }
+  .faq-q:hover{background:rgba(245,240,223,.05);}
+  .faq-q .pm{
+    flex:none;width:28px;height:28px;border:2px solid currentColor;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:17px;transition:transform .2s;
+  }
+  .faq-item.open .faq-q .pm{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s var(--ease);}
+  .faq-a p{padding:0 22px 20px;margin:0;font-size:15.5px;color:rgba(245,240,223,.82);}
+  .faq-a p b{color:var(--cream);}
 
-/* Reveal on scroll */
-.reveal{opacity:0; transform:translateY(26px); transition:opacity .7s var(--ease), transform .7s var(--ease)}
-.reveal.in{opacity:1; transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none} html{scroll-behavior:auto}}
+  /* FINAL CTA — cream ground, navy panel */
+  .block-final{background:var(--cream);color:var(--navy);}
+  .final{
+    background:var(--navy-deep);color:var(--cream);
+    border:3px solid var(--navy-deep);box-shadow:12px 12px 0 rgba(3,10,24,.35);
+    padding:clamp(28px,4vw,52px);
+  }
+  .final h2{
+    font-family:var(--display);font-weight:800;text-transform:uppercase;font-optical-sizing:auto;
+    font-size:clamp(34px,4.6vw,58px);line-height:1;margin:0;letter-spacing:-.01em;
+  }
+  .final p{color:rgba(245,240,223,.86);max-width:62ch;margin:16px 0 0;font-size:17px;}
+  .final .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;}
 
-/* ============ Exam picker ============ */
-.pick-head{margin-bottom:6px}
-.pick-head h3{font-size:22px; font-weight:800; color:var(--navy); margin-bottom:6px}
-.pick-head p{font-size:15px; color:var(--mut)}
-.pick-row{display:flex; gap:12px; align-items:stretch; margin-top:16px}
-.pick-select{flex:1 1 auto; min-width:0; font:inherit; font-size:15.5px; font-weight:700; color:var(--navy);
-  background:#f8f9fb; border:2px solid var(--line); border-radius:14px; padding:13px 14px; cursor:pointer}
-.pick-select:focus{outline:none; border-color:var(--cyan)}
-.pick-go{flex:none; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap}
-@media(max-width:640px){
-  .pick-row{flex-direction:column}
-  .pick-go{width:100%}
-}
+  /* footer */
+  footer{background:var(--navy);padding:52px 0 40px;overflow:clip;color:var(--cream);}
+  .foot-mark{font-family:var(--display);font-weight:800;font-size:clamp(44px,7.2vw,104px);line-height:.95;text-transform:uppercase;color:transparent;-webkit-text-stroke:2.5px rgba(245,240,223,.5);}
+  .fgrid2{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(22px,4vw,48px);margin-top:34px;}
+  .fbrand{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.01em;}
+  .fcol p{color:rgba(245,240,223,.72);font-size:15px;max-width:38ch;margin:10px 0 0;}
+  .fcol h4{
+    font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(245,240,223,.55);margin:6px 0 12px;
+  }
+  .fcol a{display:block;color:rgba(245,240,223,.85);text-decoration:none;padding:5px 0;font-weight:600;font-size:15.5px;}
+  .fcol a:hover{color:var(--cream);}
+  .disclaimer{
+    border-top:1px solid rgba(245,240,223,.2);margin-top:30px;padding-top:18px;
+    font-size:12.5px;line-height:1.6;color:rgba(245,240,223,.55);
+  }
+  .disclaimer b{color:rgba(245,240,223,.8);}
+  .copy{
+    display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;
+    border-top:1px solid rgba(245,240,223,.2);margin-top:18px;padding-top:16px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,240,223,.6);
+  }
+  @media (max-width:720px){.fgrid2{grid-template-columns:1fr;}}
 
+  /* sticky mobile buy bar (live element) */
+  .stickybuy{
+    position:fixed;bottom:0;left:0;right:0;z-index:90;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(6,24,49,.97);border-top:3px solid var(--cream);
+    display:none;align-items:center;gap:12px;
+  }
+  .stickybuy .sb-price{color:var(--cream);font-family:var(--display);font-weight:800;font-size:14px;line-height:1.3;flex:1;}
+  .stickybuy .sb-price small{display:block;color:rgba(245,240,223,.65);font-weight:600;font-size:11.5px;}
+  .stickybuy .btn{flex:none;min-height:46px;padding:10px 18px 8px;font-size:14.5px;box-shadow:4px 4px 0 rgba(0,0,0,.45);}
+  @media (max-width:900px){
+    .stickybuy{display:flex;transform:translateY(110%);transition:transform .3s var(--ease);}
+    .stickybuy.show{transform:none;}
+    body{padding-bottom:78px;}
+  }
 
-/* ==== Tier-1 preview additions (2026-10-24) ==== */
-.report-card{max-width:560px; margin:36px auto 4px; background:var(--card); border:2px solid var(--navy); border-radius:22px; box-shadow:0 8px 0 var(--navy), var(--shadow-lg); overflow:hidden; text-align:left}
-.rc-head{background:var(--navy); color:#fff; padding:13px 22px; display:flex; justify-content:space-between; align-items:center; gap:10px}
-.rc-head .rc-t{font-weight:800; font-size:13px; letter-spacing:.1em}
-.rc-code{white-space:nowrap}
-.rc-sample{flex:none; font-size:10.5px; font-weight:800; letter-spacing:.12em; color:#7ee7f7; background:rgba(126,231,247,.14); border:1px solid rgba(126,231,247,.35); padding:3px 9px; border-radius:6px}
-.rc-body{padding:20px 22px 16px}
-.rc-top{display:flex; gap:18px; align-items:center; margin-bottom:16px}
-.rc-ring{position:relative; flex:none; width:96px; height:96px}
-.rc-ring svg{transform:rotate(-90deg)}
-.rc-pct{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
-.rc-pct b{font-size:24px; font-weight:900; color:var(--navy); line-height:1}
-.rc-pct span{font-size:10px; font-weight:800; letter-spacing:.14em; color:var(--mut); text-transform:uppercase; margin-top:2px}
-.rc-verdict b{display:block; font-size:18.5px; font-weight:850; color:var(--navy); line-height:1.25}
-.rc-verdict p{font-size:13.5px; color:var(--mut); line-height:1.5; margin-top:3px}
-.rc-verdict p b{display:inline; font-size:13.5px; color:#0d9d6c}
-.rc-domh{font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); margin:4px 0 12px}
-.rc-dom{margin-bottom:12px; border-radius:12px}
-.rc-dom.weak{background:#fdf6e9; border:1.5px solid #f0d9a4; padding:10px 12px; margin-left:-12px; margin-right:-12px}
-.rc-dom .dl{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:13.5px; margin-bottom:6px}
-.rc-dom .dn{font-weight:700; color:var(--navy)}
-.rc-dom .dp{font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
-.rc-tag{font-size:10px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; margin-left:7px}
-.rc-bar{height:11px; background:#edf1f8; border-radius:99px; overflow:hidden}
-.rc-bar > div{height:100%; border-radius:99px}
-.rc-cap{font-size:12.5px; color:var(--mut); text-align:center; margin-top:14px}
-@media(max-width:560px){.rc-top{flex-direction:column; text-align:center} .rc-head .rc-t{font-size:11.5px; letter-spacing:.06em} .rc-head{padding:12px 16px}}
-</style>
-<style id="v2-overrides">
+  /* sim loading overlay (live element) */
+  #sim-loader{
+    position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+    background:rgba(245,240,223,.96);backdrop-filter:blur(8px);
+  }
+  #sim-loader.on{display:flex;}
+  #sim-loader .sl-card{text-align:center;padding:40px;}
+  #sim-loader .sl-spin{
+    width:56px;height:56px;margin:0 auto 20px;border-radius:50%;
+    border:5px solid #D9D2BC;border-top-color:var(--sky-deep);animation:slspin .8s linear infinite;
+  }
+  @keyframes slspin{to{transform:rotate(360deg);}}
+  #sim-loader .sl-txt{font-family:var(--display);font-weight:800;font-size:18px;color:var(--navy);}
+  #sim-loader .sl-sub{font-size:14px;color:var(--mut);margin-top:6px;}
 
-/* ===== V2 COMMON — Midnight Pro discipline on the current page ===== */
-.hero{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%20viewBox%3D%270%200%20260%20260%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%237ee7f7%27%20stroke-opacity%3D%270.05%27%20stroke-width%3D%271.5%27%3E%3Cpath%20d%3D%27M20%2040h80v50h70%27%2F%3E%3Cpath%20d%3D%27M240%20200h-90v-60h-60%27%2F%3E%3Cpath%20d%3D%27M40%20230v-70h60%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%237ee7f7%27%20fill-opacity%3D%270.055%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%2790%27%20r%3D%273.5%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%27140%27%20r%3D%273.5%27%2F%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27160%27%20r%3D%273.5%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") top left repeat, linear-gradient(180deg,#0a1a3a 0%, #0b1e42 55%, #0a1a38 100%)}
-.hero::before{background:none}
-.hero h1{color:#ffffff}
-.hero h1 .strike{color:#8fa5c8}
-.hero h1 .strike::after{background:var(--gold)}
-.hero p.def{color:#d7e3f5}
-.hero p.sub{color:#9db4dd}
-.sticker{background:rgba(255,255,255,.07); color:#dbe7fa; border:1px solid rgba(255,255,255,.22); box-shadow:none}
-.hero-note{color:#9db4dd}
-.hero-note b{color:var(--gold)}
-.report-card{border:1px solid rgba(255,255,255,.28); box-shadow:0 30px 60px rgba(2,8,23,.5)}
-.rc-sample{color:#cfe3f5; background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.32)}
-.rc-verdict p b{color:#2e7d5b}
-.rc-ring circle[stroke="#0d9d6c"]{stroke:#35a06f}
-.rc-bar > div[style*="#0d9d6c"]{background:#35a06f !important}
-.rc-bar > div[style*="#c77408"]{background:#c08a35 !important}
-.rc-bar > div[style*="#d63a3a"]{background:#c05a52 !important}
-.rc-dom .dp[style*="#0d9d6c"]{color:#2e7d5b !important}
-.rc-dom .dp[style*="#c77408"]{color:#a8742a !important}
-.rc-dom .dp[style*="#d63a3a"]{color:#b34a44 !important}
-.rc-dom.weak{border-color:#e4cf9e}
+  /* ---------- responsive ---------- */
+  @media (max-width:1280px){
+    .fan .f3{display:none;}
+    .fan{height:500px;}
+  }
+  @media (max-width:1020px){
+    .wall{grid-template-columns:repeat(4,1fr);}
+    .fan{height:460px;}
+  }
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;align-items:start;}
+    .fan{height:480px;margin-top:14px;}
+    .fan .cover{width:72%;}
+    .fan .f1{display:none;}
+    .fan .f2{display:block;left:21%;bottom:82px;transform:rotate(5deg);z-index:1;}
+    .fan .f3{display:block;left:11%;bottom:46px;transform:rotate(2deg);z-index:2;}
+    .fan .f4{left:0;bottom:6px;width:77%;transform:rotate(-1deg);z-index:3;}
+    .fan .sticker{bottom:auto;top:-8px;right:0;font-size:16px;max-width:196px;}
+    .hero-counts{grid-template-columns:repeat(2,1fr);row-gap:10px;}
+    .watch-grid{grid-template-columns:1fr;}
+    .watch-cover{max-width:250px;}
+    .price-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .wall{grid-template-columns:repeat(3,1fr);gap:26px 13px;}
+    .cover-link .cover{font-size:10px;}
+    .cover-cap{font-size:9px;}
+    .ch{grid-template-columns:38px 1fr auto;padding:13px 2px;}
+    .ch .tm{display:none;}
+    .sec-head{flex-direction:column;gap:4px;}
+    .sec-num{font-size:74px;}
+    .guide table{font-size:13.5px;}
+    .guide td:first-child{white-space:normal;}
+    .pip-says .pip-face{width:64px;height:64px;}
+    .pip-says .bubble{font-size:15px;}
+  }
+  @media (max-width:380px){
+    .wall{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .nav .btn{font-size:13px;padding:8px 11px 6px;line-height:1.2;text-align:center;}
+    .brand{font-size:21px;}
+    .brand .mark{width:30px;height:30px;font-size:17px;}
+  }
 
-
-/* ===== V5 QUIET — maximum restraint, flat ===== */
-.hero{background:#0a1a38}
-.hero::before{display:none}
-.sticker{transform:none; border-radius:10px; letter-spacing:.18em}
-.hero-pip .pip-tag{box-shadow:none; border-width:1.5px}
-.report-card{border-radius:16px; box-shadow:0 10px 30px rgba(2,8,23,.32)}
-.hero h1{letter-spacing:-.02em}
-
-/* ===== V6 — V3 spec sheet, restyled in the quiet language ===== */
-
-</style>
-
-<style id="detail-pass">
-/* ===== Designer detail pass (Cori 2026-11-16) — finishing, not restyling.
-   One spacing rhythm; one treatment per role, executed the same way
-   everywhere it appears; consistent hover/focus states. ===== */
-
-/* Spacing rhythm: every section breathes on the same scale (was a 76px
-   base buried under one-off 20px/24px inline tops). */
-section.block{padding:56px 0}
-#how{padding-top:48px; padding-bottom:64px}
-.hero{padding-bottom:0}
-.report-card{margin:44px auto 0}
-footer{margin-top:0}
-@media(max-width:760px){
-  section.block{padding:44px 0}
-  #how{padding-top:40px; padding-bottom:48px}
-  .hero{padding-top:56px}
-  .report-card{margin-top:36px}
-}
-/* Card grids share one gap token (was 18 / 14 / 26). */
-.steps{gap:16px}
-.examgrid{gap:16px}
-.examcats{gap:28px}
-
-/* Hero headline gap without the negative-margin fudge (net gap unchanged). */
-.hero h1{margin-bottom:16px}
-.hero p.def{margin-top:0}
-
-/* Secondary action on navy — ONE treatment, shared by the hero and the
-   final CTA (was hero-only overrides + a one-off inline style). */
-.btn-outline{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.35);
-  box-shadow:none; text-shadow:none}
-.btn-outline:hover{border-color:#fff; background:rgba(255,255,255,.06); filter:none}
-.btn-outline:active{transform:translateY(2px); box-shadow:none}
-
-/* Ghost buttons get the hover their sibling buttons already had. */
-.btn-ghost:hover{border-color:var(--cyan); color:var(--cyan-d)}
-
-/* Quiet next step: the text link with arrow. Refined underline, the
-   arrow leans in on hover, an on-dark variant in the hero's own accent. */
-.tlink{font-weight:700; color:var(--cyan-d); text-decoration:underline;
-  text-decoration-thickness:1.5px; text-underline-offset:4px;
-  text-decoration-color:rgba(8,115,160,.38);
-  transition:color .15s var(--ease), text-decoration-color .15s var(--ease)}
-.tlink:hover{text-decoration-color:currentColor}
-.tlink .arr{display:inline-block; transition:transform .15s var(--ease)}
-.tlink:hover .arr{transform:translateX(3px)}
-.tlink.on-dark{color:#7ee7f7; text-decoration-color:rgba(126,231,247,.42)}
-.trail-link{text-align:center; margin-top:36px}
-/* In the footer the link keeps the footer's own convention (no underline,
-   like every footer link) — the class supplies color and weight there. */
-.fcol a.tlink{color:var(--cyan-d)}
-.fcol a.tlink:hover{color:var(--cyan-d)}
-
-/* The free doors under the steps: a real separator and spacing that look
-   chosen; each link is one unbreakable phrase — on phones they stack
-   instead of wrapping mid-phrase. */
-.door-links{display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
-  gap:12px 22px; margin-top:36px}
-.door-links .tlink{white-space:nowrap}
-.door-sep{width:4px; height:4px; border-radius:50%; background:#7ee7f7; opacity:.5; flex:none}
-@media(max-width:640px){
-  .door-links{flex-direction:column; gap:14px}
-  .door-sep{display:none}
-}
-
-/* FAQ rows answer the pointer like every other control. */
-.faq-q{transition:background .15s var(--ease)}
-.faq-q:hover{background:#faf6ec}
-
-/* Report verdict weight sits on the type scale (was 850, which browsers
-   round differently). */
-.rc-verdict b{font-weight:800}
-
-/* One visible keyboard-focus treatment everywhere. */
-:focus-visible{outline:3px solid rgba(11,143,196,.55); outline-offset:2px}
-
-/* Small courtesies. */
-::selection{background:rgba(245,166,35,.32)}
-a,button{-webkit-tap-highlight-color:transparent}
-@media(prefers-reduced-motion:reduce){.tlink .arr{transition:none}}
-</style>
-
-<style id="redesign-2026-12-13">
-/* ============ REDESIGN 2026-12-13 — Direction A (Cori-approved mock):
-   Anton display type, the videos' navy field on heroes and the shelf band,
-   the Library's cover art promoted to the homepage. Palette, buttons and
-   components are the live system; this block only restyles. ============ */
-:root{--disp:'Anton',Impact,'Arial Narrow',sans-serif}
-.hero h1, h2.sec, .final h2{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.015em}
-h2.sec{font-size:clamp(30px,3.8vw,44px); line-height:1.06}
-.final h2{font-size:clamp(32px,4.2vw,48px); line-height:1.05}
-.price-card .amount{font-family:var(--disp); font-weight:400; font-size:74px; letter-spacing:.01em}
-
-/* Hero — navy field: gradient + grid + registration marks (the videos' field) */
-.hero{background:linear-gradient(170deg,#0d2450 0%, var(--navy) 46%, #071633 100%); padding:64px 0 74px}
-.hero::before{display:block; opacity:.6;
-  background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.055) 46px 47px),
-             repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.055) 46px 47px)}
-.hero::after{content:"+"; position:absolute; top:20px; left:28px; font-size:15px; line-height:1;
-  color:rgba(126,231,247,.35); pointer-events:none;
-  text-shadow:150px 200px 0 rgba(126,231,247,.20), 540px 46px 0 rgba(126,231,247,.26),
-              880px 260px 0 rgba(126,231,247,.18), 1060px 110px 0 rgba(126,231,247,.22)}
-.hero-inner{max-width:1120px; text-align:left; display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
-.hero-copy{position:relative}
-.hero h1{font-size:clamp(48px,6.2vw,80px); line-height:.99; margin-bottom:18px}
-.hero p.def{margin:0 0 26px; max-width:520px}
-.hero-ctas{justify-content:flex-start; margin-bottom:16px}
-.sticker{transform:none}
-
-/* Cover component — the Library shelf's art, shared verbatim */
-.cover{position:relative; aspect-ratio:4/3; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; padding:28px 20px; overflow:hidden; border-radius:10px;
-  background:radial-gradient(340px 170px at 50% -8%, rgba(126,231,247,.14), transparent 70%),
-             linear-gradient(158deg,#123064 0%, var(--navy) 52%, #071633 100%)}
-.cover::before{content:""; position:absolute; inset:11px; border:2px solid rgba(255,255,255,.82); border-radius:8px; pointer-events:none}
-.cover::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
-  background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
-             repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px)}
-.cov-mast{position:relative; font-size:10.5px; font-weight:800; letter-spacing:.34em; line-height:1.3; color:var(--acc)}
-.cov-code{position:relative; font-size:13px; font-weight:800; letter-spacing:.18em; line-height:1.3; color:var(--acc); margin-top:11px}
-.cov-title{position:relative; font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.01em;
-  font-size:clamp(25px,2.4vw,33px); color:#fff; line-height:1.05; margin-top:7px; max-width:92%}
-.cov-type{position:relative; font-size:10.5px; font-weight:800; letter-spacing:.3em; line-height:1.3; color:#cfe3f5; margin-top:9px}
-.cov-rule{position:relative; width:44px; height:3px; border-radius:2px; background:var(--acc); margin-top:11px}
-.cov-title.fit{font-size:clamp(20px,1.8vw,23px); letter-spacing:0}
-a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
-
-/* Hero cover fan */
-.fan{position:relative; height:352px}
-.fan .cover{position:absolute; width:248px; box-shadow:0 30px 60px rgba(0,0,0,.5)}
-.fan .fc1{left:0; top:146px; transform:rotate(-7deg); z-index:1}
-.fan .fc2{left:50%; margin-left:-116px; top:0; z-index:3; width:230px}
-.fan .fc3{right:0; top:146px; transform:rotate(7deg); z-index:2}
-@media(max-width:960px){
-  .hero-inner{grid-template-columns:1fr; gap:38px}
-  .fan{height:296px; max-width:520px; width:100%; margin:0 auto}
-  .fan .cover{width:232px}
-  .fan .fc2{margin-left:-122px; width:227px}
-  .fan .fc1, .fan .fc3{top:104px}
-}
-@media(max-width:551px) and (min-width:522px){
-  /* Fan sliver 522-551px: the front cover tracks the masthead letter
-     gaps of the covers behind it (fluid width), and its type steps
-     down to match the narrower card. */
-  .fan .fc2{margin-left:calc(137.75px - 50%); width:calc(100% - 293px)}
-  .fan .fc2 .cov-mast{font-size:10px}
-  .fan .fc2 .cov-code{font-size:13px; margin-top:8px}
-  .fan .fc2 .cov-title{font-size:26px; margin-top:5px}
-  .fan .fc2 .cov-type{font-size:9.5px; margin-top:7px}
-  .fan .fc2 .cov-rule{margin-top:8px}
-}
-@media(max-width:521px){
-  .fan .fc2{margin-left:-116px; width:218px}
-}
-@media(max-width:640px){
-  .hero{padding:48px 0 54px}
-  .hero h1{font-size:clamp(42px,13vw,58px)}
-  .hero-ctas .btn{flex:1 1 100%}
-}
-@media(max-width:520px){
-  .fan{height:214px}
-  .fan .cover{width:164px; padding:23px 10px}
-  .fan .fc2{margin-left:-88px}
-  .fan .fc3{right:-3px}
-  .fan .fc1, .fan .fc3{top:76px}
-  .fan .cov-mast{font-size:8px; line-height:1.2}
-  .fan .cov-code{font-size:10px; margin-top:6px; line-height:1.2}
-  .fan .cov-title{font-size:18px; margin-top:4px}
-  .fan .cov-type{font-size:8px; margin-top:5px; line-height:1.2}
-  .fan .cov-rule{margin-top:6px}
-  .fan .cov-title.fit{font-size:15px}
-}
-
-/* How it works — cream section again */
-#how .kicker{color:var(--cyan-d)}
-#how h2.sec{color:var(--navy)}
-
-/* Exams — navy shelf band */
-#exams{position:relative; overflow:hidden; color:#eaf2ff;
-  background:linear-gradient(170deg,#0d2450 0%, var(--navy) 46%, #071633 100%)}
-#exams::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.6;
-  background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.055) 46px 47px),
-             repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.055) 46px 47px)}
-#exams .wrap{position:relative}
-#exams .kicker{color:#7ee7f7}
-#exams h2.sec{color:#fff}
-#exams p.lead{color:#9db4dd}
-#exams p.lead b{color:#e8f1fc}
-#exams .examcat h3{font-family:var(--disp); font-weight:400; text-transform:uppercase; letter-spacing:.06em;
-  font-size:19px; color:#fff}
-#exams .examcat h3::after{background:rgba(255,255,255,.18)}
-#exams .tlink{color:#7ee7f7; text-decoration-color:rgba(126,231,247,.42)}
-.feat{display:grid; grid-template-columns:repeat(4,1fr); gap:28px 22px; margin:6px 0 38px}
-.fbk .cover{box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 34px -6px var(--acc); transition:transform .25s var(--ease)}
-.fbk:hover .cover{transform:translateY(-6px)}
-.fbk-name{font-weight:800; font-size:15.5px; color:#fff; line-height:1.3; margin-top:14px}
-.fbk-meta{font-size:13px; color:#8fa5c8; font-weight:600; margin-top:2px}
-.fbk-tag{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em; margin-top:9px;
-  color:var(--acc); border:1.5px solid var(--acc); border-radius:6px; padding:4px 9px}
-.feat-note{text-align:center; color:#9db4dd; font-size:15.5px; margin:0 0 46px}
-.feat-note b{color:#fff}
-@media(max-width:960px){.feat{grid-template-columns:repeat(3,1fr)}
-  .feat .cov-mast{font-size:9.5px}
-  .feat .cov-code{font-size:12px; margin-top:10px}
-  .feat .cov-title{font-size:22px; margin-top:6px}
-  .feat .cov-type{font-size:10px; margin-top:8px}
-  .feat .cov-rule{margin-top:9px}
-  .feat .cov-title.fit{font-size:15px}
-  .feat .cov-title.fit-long{font-size:13.5px}}
-@media(min-width:961px) and (max-width:1120px){
-  .feat .cov-title.fit{font-size:15px}
-  .feat .cov-title.fit-long{font-size:13.5px}}
-@media(max-width:640px){.feat{grid-template-columns:repeat(2,1fr); gap:22px 14px}
-  .feat .cover{padding:24px 14px}
-  .feat .cov-mast{font-size:8px}
-  .feat .cov-code{font-size:10.5px; margin-top:4px; letter-spacing:.06em}
-  .feat .cov-title{font-size:17px; margin-top:4px}
-  .feat .cov-type{letter-spacing:.18em; font-size:8.5px; margin-top:3px}
-  .feat .cov-rule{margin-top:6px}
-  .feat .cov-title.fit{font-size:14px; letter-spacing:0}
-  .feat .cov-title.fit-long{font-size:12.5px}}
-
-/* Pricing — sim result beside the price */
-.prove-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; align-items:start; max-width:1060px; margin:0 auto}
-.prove-grid .report-card{margin:0; max-width:none; width:100%}
-.prove-grid .price-wrap{margin:0; max-width:none}
-@media(max-width:860px){.prove-grid{grid-template-columns:1fr}}
-
-/* Quiz head: bolt icon sits on the text baseline */
-.quiz-head .qt{display:inline-flex; align-items:center; gap:8px}
-
-/* Final CTA picks up the field grid */
-.final::before{background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px), repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px)}
-</style>
-<style>
-/* ===== QA SWEEP FIX 2026-12-13 — tap targets >=44px + small-text contrast, measured in audit/measure-results.json. Appended after the redesign block; no redesign rules edited. ===== */
-.burger{min-width:44px;min-height:44px}
-.ex-door{min-height:44px}
-.nav-cta{min-height:44px}
-#demo .kicker, #pricing .kicker, #faq .kicker{color:var(--cyan-d)}
-</style>
-<style id="calm-2026-12-13">
-/* ===== ENGINEERED CALM PASS 2026-12-13 (Cori-approved, audit §6/§7) ===== */
-/* Item 2: header buy CTA -> hairline outline pill; gold stays on the
-   in-flow buy moments (hero, pricing, final, footer, sticky bar). */
-.nav .btn-gold{background:transparent; color:var(--navy); border:1px solid rgba(11,30,66,.35); box-shadow:none; text-shadow:none}
-.nav .btn-gold:hover{filter:none; border-color:rgba(11,30,66,.65)}
-.nav .btn-gold:active{transform:translateY(1px); box-shadow:none}
-/* Item 4: quieter fan, field glow down to the reference's near-invisible
-   grid, hairline cover frames, feat-cover accent glow off. */
-.hero::before{opacity:.28}
-#exams::before{opacity:.28}
-.fan .cover{box-shadow:0 1px 2px rgba(0,0,0,.30), 0 18px 42px rgba(0,0,0,.26)}
-.fan .fc1{transform:rotate(-4deg)}
-.fan .fc3{transform:rotate(4deg)}
-.cover::before{border-width:1px; border-color:rgba(255,255,255,.48)}
-.cover::after{opacity:.22}
-.fbk .cover{box-shadow:0 1px 2px rgba(7,18,40,.35), 0 12px 32px rgba(7,18,40,.20)}
-/* Rider 7.4: nav + footer link rows to >=44px touch height. */
-.nav-links a.nl{padding-top:10px; padding-bottom:10px}
-.fcol a:not(.btn){padding-top:11px; padding-bottom:11px}
-</style>
-<style id="tm-20261213">.brand .tm{font-size:.52em;font-weight:700;letter-spacing:0;line-height:1;align-self:flex-start;margin-top:3px;margin-left:-8px}</style>
-<style id="footerfix-20261213">
-/* Footer clearance for the sticky mobile buy bar (fix 2026-12-13): the bar measures 69px tall
-   at 390px with a zero safe-area inset and grows by env(safe-area-inset-bottom) on notched
-   devices. This lifts the footer bottom padding (34px desktop value kept) so at maximum scroll
-   the copyright line rests fully above the bar with ~19px of clear space. */
-@media(max-width:760px){footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <radialGradient id="pipv3-bodyG" cx="0.38" cy="0.30" r="0.95">
@@ -720,6 +670,10 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 </pattern>
 </defs>
 </svg>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker-track"></div></div>
+
 <!-- ============ NAV ============ -->
 <nav class="nav">
   <div class="wrap nav-inner">
@@ -734,56 +688,71 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
     </div>
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
-</nav>
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
-  <div class="wrap hero-inner">
-    <div class="hero-copy">
-    <h1>Stop paying <span class="strike">$99</span><br>per exam.</h1>
-    <p class="def">ByteBar is the whole system: video books that teach you the material chapter by chapter, a written study guide for every exam, and practice exams that mirror test day — timed, scored, with domain breakdowns. All 31 exams included. One price. Yours forever.</p>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-kicker">Video books · Study guides · Exam simulator</span>
+        <h1>
+          <span class="l1">Learn it.</span>
+          <span class="l2">Prove it.</span>
+          <span class="l3">Pass <em>it.</em></span>
+        </h1>
+        <p class="hero-sub">ByteBar teaches <b>31 certification exams</b> the way the videos do — one living diagram, the mechanism performed on screen, plain English first. Watch the book, read the guide, then sit <b>1,000 practice questions per exam</b> under test-day conditions.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold btn-lg" href="https://bytebarhq.com/get" rel="noopener"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
+          <a class="btn btn-ghost btn-lg" href="#quiz">Answer one now ↓</a>
+        </div>
+        <div class="hero-counts">
+          <div class="hcount"><span class="tick"></span><span class="n">30</span><span class="l">Video books</span></div>
+          <div class="hcount"><span class="tick"></span><span class="n">31</span><span class="l">Exams covered</span></div>
+          <div class="hcount"><span class="tick"></span><span class="n">1,000</span><span class="l">Questions per exam</span></div>
+          <div class="hcount"><span class="tick"></span><span class="n">3</span><span class="l">Chapters free, every book</span></div>
+        </div>
+      </div>
 
-    <div class="hero-ctas">
-      <a class="btn btn-gold btn-lg" href="https://bytebarhq.com/get" rel="noopener"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
-      <a class="btn btn-outline btn-lg" href="#quiz">Prove it — quiz me ↓</a>
-    </div>
-    <p class="hero-note">Or start free: watch the first three chapters of any book and try 10 free questions — no signup.</p>
-    </div>
-    <div class="fan" aria-hidden="true">
-      <div class="cover fc1" style="--acc:#EF4444">
-        <div class="cov-mast">B Y T E B A R</div>
-        <div class="cov-code">PT0-003</div>
-        <div class="cov-title">PenTest+</div>
-        <div class="cov-type">V I D E O &nbsp; B O O K</div>
-        <div class="cov-rule"></div>
-      </div>
-      <div class="cover fc2" style="--acc:#3896FF">
-        <div class="cov-mast">B Y T E B A R</div>
-        <div class="cov-code">SY0-701</div>
-        <div class="cov-title">Security+</div>
-        <div class="cov-type">V I D E O &nbsp; B O O K</div>
-        <div class="cov-rule"></div>
-      </div>
-      <div class="cover fc3" style="--acc:#FF9900">
-        <div class="cov-mast">B Y T E B A R</div>
-        <div class="cov-code">SAA-C03</div>
-        <div class="cov-title fit">Solutions Architect</div>
-        <div class="cov-type">V I D E O &nbsp; B O O K</div>
-        <div class="cov-rule"></div>
+      <div class="fan" aria-hidden="true">
+        <div class="sticker">First 3 chapters free<small>Every book</small><small>No account required</small></div>
+        <div class="cover f1" style="--acc:#2DD4BF"><span class="brand">BYTEBAR</span><span class="code">200-301</span><span class="rule" style="background:#2DD4BF"></span><span class="title">CCNA</span><span class="ghost">C</span><span class="kind">VIDEO BOOK</span></div>
+        <div class="cover f2" style="--acc:#F5B544"><span class="brand">BYTEBAR</span><span class="code">ISC2</span><span class="rule" style="background:#F5B544"></span><span class="title">CISSP</span><span class="ghost">C</span><span class="kind">VIDEO BOOK</span></div>
+        <div class="cover f3" style="--acc:#FB923C"><span class="brand">BYTEBAR</span><span class="code">220-1201</span><span class="rule" style="background:#FB923C"></span><span class="title">A+</span><span class="ghost">A</span><span class="kind">VIDEO BOOK</span></div>
+        <div class="cover f4" style="--acc:#3896FF"><span class="brand">BYTEBAR</span><span class="code">SY0-801</span><span class="rule" style="background:#3896FF"></span><span class="title">Security+</span><span class="ghost">S</span><span class="kind">VIDEO BOOK</span></div>
       </div>
     </div>
   </div>
 </header>
-<!-- ============ HOW IT WORKS ============ -->
-<section class="block" id="how">
+
+<!-- ============ 01 WATCH ============ -->
+<section class="block block-watch" id="watch">
   <div class="wrap">
-    <div class="kicker reveal">How ByteBar works</div>
-    <h2 class="sec reveal">Learn it. Prove it. Pass it.</h2>
-    <div class="steps">
-      <div class="step reveal"><div class="num">1</div><h3>Learn — watch the book</h3><p>Every exam has a complete video book in the Library, taught chapter by chapter in exam order. The first three chapters of every book are free.</p></div>
-      <div class="step reveal"><div class="num">2</div><h3>Read — study the guide</h3><p>Every exam also has a written study guide: the same material in print, with its own practice questions and every answer explained. Read it in your browser, or download the PDF and keep it.</p></div>
-<div class="step reveal"><div class="num">3</div><h3>Prove — take the practice exam</h3><p>Take the same exam in the Simulator — timed, scored, in the real format. Your domain breakdown shows exactly what still needs work.</p></div>
-      <div class="step reveal"><div class="num">4</div><h3>Pass — walk in ready</h3><p>Go back to the chapters behind your weak domains, re-test, and book the real exam when your scores say you're ready.</p></div>
+    <div class="sec-head reveal">
+      <div class="sec-num">01</div>
+      <div>
+        <h2><span class="accent">Watch it.</span><br>Taught, not told.</h2>
+        <p class="sec-sub">Every chapter is one living diagram performing the mechanism while the lesson walks it. Sound off, it still makes sense. This is the Security+ book, open at the start — the first three chapters of every book are free.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <span class="panel-tag">Now showing · Security+ SY0-801</span>
+      <div class="watch-grid">
+        <div class="watch-cover">
+          <div class="cover"><span class="brand">BYTEBAR</span><span class="code">SY0-801</span><span class="rule" style="background:#3896FF"></span><span class="title">Security+</span><span class="ghost">S</span><span class="kind">VIDEO BOOK</span></div>
+          <p class="watch-note">CompTIA · 32 chapters</p>
+        </div>
+        <div>
+          <div class="chapters">
+            <div class="ch"><span class="cn">CH 1</span><span class="ct">General Security Concepts</span><span class="free">FREE</span><span class="tm">41:02</span></div>
+            <div class="ch"><span class="cn">CH 2</span><span class="ct">Threats, Vulnerabilities &amp; Mitigations</span><span class="free">FREE</span><span class="tm">52:47</span></div>
+            <div class="ch"><span class="cn">CH 3</span><span class="ct">Security Architecture</span><span class="free">FREE</span><span class="tm">47:19</span></div>
+            <div class="ch"><span class="cn">CH 4</span><span class="ct">Security Operations</span><span class="lock">COMPLETE</span><span class="tm">38:15</span></div>
+            <div class="ch"><span class="cn">CH 5</span><span class="ct">Program Management &amp; Oversight</span><span class="lock">COMPLETE</span><span class="tm">33:58</span></div>
+          </div>
+          <div class="watch-foot"><span>Chapters 1–3 <b>free</b></span><span><b>No account</b> needed to look</span><span>Same five domains the exam tests</span></div>
+        </div>
+      </div>
     </div>
       <div class="door-links reveal">
         <a class="tlink" href="/library/">Watch the first three chapters free <span class="arr" aria-hidden="true">→</span></a>
@@ -793,99 +762,60 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
   </div>
 </section>
 
-<!-- ============ MINI QUIZ ============ -->
-<section class="block" id="demo">
+<!-- ============ 02 READ ============ -->
+<section class="block block-read" id="read">
   <div class="wrap">
-    <div class="kicker reveal">Prove — try it free</div>
-    <h2 class="sec reveal">Real questions from the Simulator.</h2>
-    <p class="lead reveal">Same questions, same clock as the real exam. Your first 10 are free — and you get detailed results showing exactly where you stand, domain by domain.</p>
+    <div class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <div>
+        <h2><span class="accent">Read it.</span><br>The book, in writing.</h2>
+        <p class="sec-sub">Every video book has a written twin — the same lessons as a real guide page you can scan, search, and re-read the night before. This is an actual page from the Security+ guide, not a picture of one.</p>
+      </div>
+    </div>
+
+    <article class="guide reveal">
+      <div class="guide-head"><span class="g1">ByteBar Study Guide</span><span class="g2">Security+ · SY0-801</span></div>
+      <h3>2.3 — Authentication Attacks</h3>
+      <div class="g-dom">Domain 2 · Threats, Vulnerabilities &amp; Mitigations</div>
+      <p>A <b>brute-force attack</b> is patience with a script: the attacker tries password after password against one account until something opens. You spot it in the logs as a wall of failures from a single source, aimed at a single name — and, if it works, one success at the end.</p>
+      <p><b>Password spraying</b> flips the shape. Instead of many passwords against one account, the attacker tries one common password — <i>Winter2026!</i> — against many accounts, staying under the lockout threshold on each. Same goal, opposite footprint.</p>
+      <table>
+        <thead><tr><th>Attack</th><th>What you see</th><th>First move</th></tr></thead>
+        <tbody>
+          <tr><td>Brute force</td><td>Many failures, one account, one source</td><td>Lockout + MFA</td></tr>
+          <tr><td>Spraying</td><td>One password, many accounts, few failures each</td><td>Banned-password list</td></tr>
+          <tr><td>Credential stuffing</td><td>Leaked email/password pairs tried at scale</td><td>MFA + breach screening</td></tr>
+        </tbody>
+      </table>
+      <div class="tip"><span class="tip-k">Exam tip</span><p>The question stem tells you the attack by its <b>shape</b>: count the passwords and count the accounts. Many-to-one is brute force. One-to-many is spraying.</p></div>
+      <div class="page-num">— 47 —</div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 03 PROVE ============ -->
+<section class="block block-prove" id="prove">
+  <div class="wrap" id="demo">
+    <div class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <div>
+        <h2><span class="accent">Prove it.</span><br>Like test day.</h2>
+        <p class="sec-sub">1,000 questions per exam, timed and scored like the real thing, with a breakdown by domain and every miss saved for review. Don't take our word for it — pick your exam and start free.</p>
+      </div>
+    </div>
+
     <div class="pip-says reveal">
       <svg class="pip-face" viewBox="0 0 96 96" role="img" aria-label="Pip, your ByteBar study buddy"><title>Pip — your study buddy</title><ellipse cx="48" cy="89" rx="26" ry="5" fill="url(#pipv3-shadG)"/><path d="M78.6,56.0C78.6,58.3 78.2,60.6 77.5,62.8C76.9,65.0 75.9,67.1 74.7,69.1C73.6,71.1 72.2,73.0 70.6,74.7C69.1,76.4 67.3,78.1 65.3,79.4C63.3,80.6 61.0,81.7 58.7,82.4C56.5,83.2 54.0,83.5 51.6,83.6C49.2,83.7 46.8,83.5 44.5,83.2C42.1,82.8 39.8,82.3 37.6,81.6C35.4,80.8 33.2,80.0 31.1,78.8C29.1,77.6 27.2,76.2 25.6,74.6C24.0,72.9 22.6,71.0 21.5,69.0C20.4,67.0 19.6,64.8 19.0,62.7C18.4,60.5 18.1,58.2 17.9,56.0C17.8,53.8 17.9,51.4 18.4,49.2C18.9,47.0 19.6,44.7 20.8,42.7C21.9,40.6 23.4,38.7 25.1,37.1C26.8,35.5 28.9,34.1 30.9,32.9C33.0,31.7 35.2,30.8 37.5,30.1C39.7,29.3 42.1,28.7 44.4,28.4C46.8,28.1 49.2,28.0 51.6,28.3C54.0,28.6 56.4,29.2 58.5,30.0C60.7,30.9 62.8,32.1 64.7,33.4C66.6,34.7 68.4,36.2 70.0,37.8C71.6,39.4 73.1,41.2 74.4,43.1C75.6,45.0 76.8,47.1 77.5,49.2C78.2,51.4 78.6,53.7 78.6,56.0Z" fill="url(#pipv3-bodyG)"/><path d="M78.6,56.0C78.6,58.3 78.2,60.6 77.5,62.8C76.9,65.0 75.9,67.1 74.7,69.1C73.6,71.1 72.2,73.0 70.6,74.7C69.1,76.4 67.3,78.1 65.3,79.4C63.3,80.6 61.0,81.7 58.7,82.4C56.5,83.2 54.0,83.5 51.6,83.6C49.2,83.7 46.8,83.5 44.5,83.2C42.1,82.8 39.8,82.3 37.6,81.6C35.4,80.8 33.2,80.0 31.1,78.8C29.1,77.6 27.2,76.2 25.6,74.6C24.0,72.9 22.6,71.0 21.5,69.0C20.4,67.0 19.6,64.8 19.0,62.7C18.4,60.5 18.1,58.2 17.9,56.0C17.8,53.8 17.9,51.4 18.4,49.2C18.9,47.0 19.6,44.7 20.8,42.7C21.9,40.6 23.4,38.7 25.1,37.1C26.8,35.5 28.9,34.1 30.9,32.9C33.0,31.7 35.2,30.8 37.5,30.1C39.7,29.3 42.1,28.7 44.4,28.4C46.8,28.1 49.2,28.0 51.6,28.3C54.0,28.6 56.4,29.2 58.5,30.0C60.7,30.9 62.8,32.1 64.7,33.4C66.6,34.7 68.4,36.2 70.0,37.8C71.6,39.4 73.1,41.2 74.4,43.1C75.6,45.0 76.8,47.1 77.5,49.2C78.2,51.4 78.6,53.7 78.6,56.0Z" fill="url(#pipv3-fp)" opacity="0.45"/><ellipse cx="17" cy="61" rx="5" ry="9" fill="url(#pipv3-bodyG)"/><ellipse cx="17" cy="61" rx="5" ry="9" fill="url(#pipv3-fp)" opacity="0.45"/><ellipse cx="79" cy="61" rx="5" ry="9" fill="url(#pipv3-bodyG)"/><ellipse cx="79" cy="61" rx="5" ry="9" fill="url(#pipv3-fp)" opacity="0.45"/><path d="M48,30 Q48,22.5 48,15" stroke="#2E8B47" stroke-width="3.2" fill="none" stroke-linecap="round"/><g><ellipse cx="41" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-leafG)" transform="rotate(-28 41 22)"/><ellipse cx="41" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-fp)" opacity="0.4" transform="rotate(-28 41 22)"/><ellipse cx="55" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-leafG)" transform="rotate(28 55 22)"/><ellipse cx="55" cy="22" rx="6.5" ry="3.4" fill="url(#pipv3-fp)" opacity="0.4" transform="rotate(28 55 22)"/></g><ellipse cx="37" cy="50" rx="4.5" ry="6.5" fill="#22304A"/><ellipse cx="59" cy="50" rx="4.5" ry="6.5" fill="#22304A"/><path d="M41,65 Q48,69.5 55,65" stroke="#22304A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
       <div class="bubble">Pick your exam — <b>try 10 free questions</b> right now. No signup.</div>
     </div>
-    <div class="quiz reveal" id="quiz">
+    <div class="panel reveal">
+      <span class="panel-tag">Simulator · Live demo</span>
+      <div class="quiz reveal" id="quiz">
       <div class="quiz-head"><span class="qt"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f5a623" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>TRY IT FREE</span><span class="qs" id="qcount">Question 1 of 3</span></div>
       <div class="quiz-body" id="qbody"></div>
     </div>
-  </div>
-</section>
-
-<!-- ============ EXAMS ============ -->
-<section class="block" id="exams">
-  <div class="wrap">
-    <div class="kicker reveal">Every exam — one home</div>
-    <h2 class="sec reveal">31 exams. Watch the book.<br>Read the guide. Take the final exam.</h2>
-    <p class="lead reveal">Every exam lives here once. Watch its video book in the Library — the first three chapters of every book are free — read its study guide, then sit its final exam in the Simulator: timed, scored, on the real exam's clock and format, with a domain breakdown after every attempt. <b>31,000 exam-style questions across the full bank, every answer explained.</b> <b>Not per exam. All of them.</b></p>
-    <div class="examcats">
-      <div class="examcat reveal">
-        <h3>Cloud</h3>
-        <div class="examgrid">
-          <div class="exam"><span class="eic" style="background:#38bdf8">A</span><span><span class="enm">Azure Fundamentals</span><br><span class="ecd">AZ-900</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-az900.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#0ea5e9">A</span><span><span class="enm">Azure Administrator</span><br><span class="ecd">AZ-104</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-az104.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#fb923c">S</span><span><span class="enm">AWS Solutions Architect</span><br><span class="ecd">SAA-C03</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-saac03.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#ea580c">S</span><span><span class="enm">AWS Solutions Architect – Professional</span><br><span class="ecd">SAP-C03</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-sapc03.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#ff9900">D</span><span><span class="enm">AWS Certified Developer – Associate</span><br><span class="ecd">DVA-C03</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-dvac03.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#a78bfa">C</span><span><span class="enm">CompTIA Cloud+</span><br><span class="ecd">CV0-004</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-cloudplus.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#34d399">G</span><span><span class="enm">GCP Associate Engineer</span><br><span class="ecd">GCP-ACE</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-gcpace.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#ff9900">A</span><span><span class="enm">AWS AI Practitioner</span><br><span class="ecd">AIF-C01</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-aifc01.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#0891b2">A</span><span><span class="enm">AWS Cloud Practitioner</span><br><span class="ecd">CLF-C02</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-clfc02.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-        </div>
-      </div>
-      <div class="examcat reveal">
-        <h3>Security</h3>
-        <div class="examgrid">
-          <div class="exam"><span class="eic" style="background:#f472b6">C</span><span><span class="enm">CompTIA CySA+</span><br><span class="ecd">CS0-004</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-cysa.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#fb7185">S</span><span><span class="enm">CompTIA Security+</span><br><span class="ecd">SY0-701</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-secplus.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#2dd4bf">S</span><span><span class="enm">CompTIA Security+</span><br><span class="ecd">SY0-801</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-secplus801.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#ef4444">P</span><span><span class="enm">CompTIA PenTest+</span><br><span class="ecd">PT0-003</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-pentestplus.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#c084fc">I</span><span><span class="enm">ISC2 CISSP</span><br><span class="ecd">CISSP</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-cissp.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#d946ef">I</span><span><span class="enm">ISC2 CCSP</span><br><span class="ecd">CCSP</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-ccsp.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#22c55e">I</span><span><span class="enm">ISC2 Certified in Cybersecurity</span><br><span class="ecd">CC</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-isc2cc.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-        </div>
-      </div>
-      <div class="examcat reveal">
-        <h3>DevOps &amp; Containers</h3>
-        <div class="examgrid">
-          <div class="exam"><span class="eic" style="background:#818cf8">K</span><span><span class="enm">Certified Kubernetes Admin</span><br><span class="ecd">CKA</span></span><span class="etb">TERMINAL</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-cka.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#facc15">K</span><span><span class="enm">K8s App Developer</span><br><span class="ecd">CKAD</span></span><span class="etb">TERMINAL</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-ckad.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#2dd4bf">D</span><span><span class="enm">Docker Certified Associate</span><br><span class="ecd">DCA</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-dca.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#c084fc">T</span><span><span class="enm">Terraform Associate</span><br><span class="ecd">Terraform</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-terraform.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-        </div>
-      </div>
-      <div class="examcat reveal">
-        <h3>Systems &amp; Service</h3>
-        <div class="examgrid">
-          <div class="exam"><span class="eic" style="background:#fbbf24">L</span><span><span class="enm">CompTIA Linux+</span><br><span class="ecd">XK0-006</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-linuxplus.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#38bdf8">N</span><span><span class="enm">CompTIA Network+</span><br><span class="ecd">N10-009</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-networkplus.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#fbbf24">A</span><span><span class="enm">CompTIA A+ Core 1</span><br><span class="ecd">220-1101</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-aplus.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#f59e0b">A</span><span><span class="enm">CompTIA A+ Core 2</span><br><span class="ecd">220-1102</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-aplus.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#60a5fa">I</span><span><span class="enm">ITIL 4 Foundation</span><br><span class="ecd">ITIL-4</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-itil4.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#1ba0d7">C</span><span><span class="enm">Cisco CCNA</span><br><span class="ecd">200-301</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-ccna.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#ee0000">R</span><span><span class="enm">Red Hat RHCSA</span><br><span class="ecd">EX200</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-rhcsa.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-        </div>
-      </div>
-      <div class="examcat reveal">
-        <h3>Nursing</h3>
-        <div class="examgrid">
-          <div class="exam"><span class="eic" style="background:#f472b6">N</span><span><span class="enm">NCLEX-RN</span><br><span class="ecd">NCLEX-RN</span></span><span class="etb">ADAPTIVE</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-nclexrn.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#fb7185">N</span><span><span class="enm">NCLEX-PN</span><br><span class="ecd">NCLEX-PN</span></span><span class="etb">ADAPTIVE</span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-nclexpn.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#38bdf8">T</span><span><span class="enm">TEAS 7</span><br><span class="ecd">TEAS 7</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-teas7.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-          <div class="exam"><span class="eic" style="background:#818cf8">H</span><span><span class="enm">HESI A2</span><br><span class="ecd">HESI A2</span></span><span class="ex-doors"><a class="ex-door ex-watch" href="https://bytebarhq.com/library/book-hesia2.html" rel="noopener">Video Book · Study Guide · Simulator</a></span></div>
-        </div>
-      </div>
     </div>
-        <p class="trail-link reveal"><a class="tlink" href="https://sim.bytebarhq.com/sim-preview/" rel="noopener">Start any exam free — 10 questions, no signup <span class="arr" aria-hidden="true">→</span></a></p>
-  </div>
-</section>
-
-<!-- ============ PRICING ============ -->
-<section class="block" id="pricing">
-  <div class="wrap">
-        <div class="kicker reveal">Pricing</div>
-    <h2 class="sec reveal">One price. Every exam. Forever.</h2>
-    <p class="lead reveal">No tiers. No per-exam fees. No subscription. No "Pro+."</p>
-    <div class="prove-grid">
-<div class="report-card reveal">
+    <div class="report-card reveal">
         <div class="rc-head"><span class="rc-t">SIM RESULT — SECURITY+ <span class="rc-code">SY0-701</span></span><span class="rc-sample">SAMPLE</span></div>
         <div class="rc-body">
           <div class="rc-top">
@@ -904,7 +834,51 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
           <p class="rc-cap">A sample report — yours appears after every simulation, with a study plan for your weakest domain.</p>
         </div>
       </div>
-    <div class="price-wrap reveal">
+  </div>
+</section>
+
+<!-- ============ TICKER 2 ============ -->
+<div class="ticker rose" aria-hidden="true"><div class="ticker-track" id="ticker-track-2"></div></div>
+
+<!-- ============ 04 THE SHELF ============ -->
+<section class="block block-shelf" id="exams">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>The shelf.<br><span class="accent">Pick your exam.</span></h2>
+        <p class="sec-sub">30 video books, 31 exams — every one with its guide and its simulator bank behind the same cover. First three chapters free on all of them.</p>
+      </div>
+    </div>
+
+    <div class="shelf-tools" role="group" aria-label="Filter the shelf">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All 30</button>
+      <button class="chip" type="button" data-filter="security" aria-pressed="false">Security</button>
+      <button class="chip" type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
+      <button class="chip" type="button" data-filter="systems" aria-pressed="false">Systems</button>
+      <button class="chip" type="button" data-filter="devops" aria-pressed="false">DevOps</button>
+      <button class="chip" type="button" data-filter="nursing" aria-pressed="false">Nursing</button>
+    </div>
+
+    <div class="wall" id="wall"></div>
+    <p class="wall-empty" id="wall-empty">Nothing on that shelf yet.</p>
+    <p class="trail-link reveal"><a class="tlink" href="https://sim.bytebarhq.com/sim-preview/" rel="noopener">Start any exam free — 10 questions, no signup <span class="arr" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="block block-price" id="pricing">
+  <div class="wrap">
+    <div class="price-grid">
+      <div class="reveal">
+        <span class="price-kicker">ByteBar Complete · One price, every exam</span>
+        <div class="price-big">$9.99</div>
+        <div class="price-line">Everything. Once.</div>
+        <p class="price-note">Every video book, every study guide, every simulator bank — for a whole career of exams, not one test. The first three chapters of every book are free, so look before you pay.</p>
+        <a class="btn btn-gold btn-lg buy-main" href="https://bytebarhq.com/get" rel="noopener"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
+        <p class="price-fine">Lifetime access · No subscription · 14-day refund on defective products</p>
+      </div>
+      <div class="price-wrap reveal">
       <div class="price-card">
         <div class="amount">$9.99</div>
         <div class="per"><b>one-time payment</b> · all 31 exams + the Library + the study guides · yours forever</div>
@@ -921,16 +895,28 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
         </ul>
         <a class="btn btn-gold btn-lg" href="https://bytebarhq.com/get" rel="noopener" style="width:100%"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
       </div>
+      </div>
     </div>
-    </div>
+    <ul class="price-list">
+        <li><span>30 video books</span><span>Watch</span></li>
+        <li><span>31 exams, one library</span><span>All of them</span></li>
+        <li><span>Study guide for every exam</span><span>Read</span></li>
+        <li><span>1,000 questions per exam</span><span>Prove</span></li>
+        <li><span>First 3 chapters free</span><span>Every book</span></li>
+        <li><span>Pay once, keep it</span><span>Lifetime</span></li>
+      </ul>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="block" id="faq">
+<section class="block block-faq" id="faq">
   <div class="wrap">
-    <div class="kicker reveal">FAQ</div>
-    <h2 class="sec reveal">Questions, answered straight.</h2>
+    <div class="sec-head reveal">
+      <div class="sec-num">05</div>
+      <div>
+        <h2>Questions,<br><span class="accent">answered straight.</span></h2>
+      </div>
+    </div>
     <div class="faq">
       <div class="faq-item reveal"><button class="faq-q">Is $9.99 per exam, or for all exams?<span class="pm">+</span></button><div class="faq-a"><p><b>All exams.</b> One $9.99 payment covers all 31 exams, every video book in the Library, and the study guide for every exam — full question banks, timed simulations, terminal tasks, everything. Others charge $99 per exam, per year. We charge $9.99 for all of them, forever.</p></div></div>
       <div class="faq-item reveal"><button class="faq-q">Is this a subscription?<span class="pm">+</span></button><div class="faq-a"><p><b>No.</b> One-time payment, lifetime access — including all future question additions. No renewals, ever.</p></div></div>
@@ -949,7 +935,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 </section>
 
 <!-- ============ FINAL CTA ============ -->
-<section class="block">
+<section class="block block-final">
   <div class="wrap">
     <div class="final reveal">
       <h2>Your exam date is coming.<br>Be ready for it.</h2>
@@ -965,6 +951,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
+    <div class="foot-mark">Learn it. Prove it.</div>
     <div class="fgrid2">
       <div class="fcol">
         <div class="fbrand">BYTEBAR</div>
@@ -995,7 +982,6 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
     </div>
   </div>
 </footer>
-<!-- ============ STICKY MOBILE BUY BAR ============ -->
 <div class="stickybuy" id="stickybuy">
   <div class="sb-price">$9.99<small>all 31 exams + the Library + the study guides · forever</small></div>
   <a class="btn btn-gold" href="https://bytebarhq.com/get" rel="noopener"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
@@ -1251,5 +1237,104 @@ function bbAuthStorage() {
 <style>.owndot{display:inline-block; width:8px; height:8px; border-radius:50%; background:#f5b544; margin-right:7px; vertical-align:1px}
 .bb-owner .price-card::before{content:"ALREADY YOURS"}</style>
 
+
+<script>
+
+/* ============ Design 3C: ticker + shelf wall (self-contained) ============ */
+(function(){
+  "use strict";
+
+  /* ---------- ticker ---------- */
+  var CODES = [
+    ["SY0-801","c1"],["N10-009","c2"],["AZ-104","c3"],["200-301","c4"],["SAA-C03","c5"],["CISSP","c6"],
+    ["XK0-006","c1"],["CKA","c2"],["AZ-900","c3"],["NCLEX-RN","c4"],["PT0-003","c5"],["CS0-004","c6"],
+    ["TEAS 7","c1"],["DVA-C03","c2"],["220-1201","c3"],["CLF-C02","c4"],["EX200","c5"],["SAP-C03","c6"]
+  ];
+  function tickerHTML(){
+    var s = "";
+    for (var r = 0; r < 2; r++){
+      for (var i = 0; i < CODES.length; i++){
+        s += '<span class="' + CODES[i][1] + '">' + CODES[i][0] + ' <i>◆</i></span>';
+      }
+    }
+    return s;
+  }
+  var t1 = document.getElementById("ticker-track");
+  var t2 = document.getElementById("ticker-track-2");
+  if (t1) t1.innerHTML = tickerHTML();
+  if (t2) t2.innerHTML = tickerHTML();
+
+  /* ---------- shelf (real covers; every cover links to its exam hub) ---------- */
+  var BOOKS = [
+    {code:"SY0-701", title:"Security+", name:"CompTIA Security+ (SY0-701)", acc:"#3896FF", ghost:"S", cat:"security", meta:"31 chapters", href:"https://bytebarhq.com/library/book-secplus.html"},
+    {code:"SY0-801", title:"Security+", name:"CompTIA Security+ (SY0-801)", acc:"#3896FF", ghost:"S", cat:"security", meta:"32 chapters", href:"https://bytebarhq.com/library/book-secplus801.html"},
+    {code:"PT0-003", title:"PenTest+", name:"CompTIA PenTest+", acc:"#EF4444", ghost:"P", cat:"security", meta:"11 chapters", href:"https://bytebarhq.com/library/book-pentestplus.html"},
+    {code:"CS0-004", title:"CySA+", name:"CompTIA CySA+", acc:"#D946EF", ghost:"C", cat:"security", meta:"11 chapters", href:"https://bytebarhq.com/library/book-cysa.html"},
+    {code:"ISC2", title:"CISSP", name:"ISC2 CISSP", acc:"#F5B544", ghost:"C", cat:"security", meta:"9 chapters", href:"https://bytebarhq.com/library/book-cissp.html"},
+    {code:"CCSP", title:"CCSP", name:"ISC2 CCSP", acc:"#C084FC", ghost:"C", cat:"security", meta:"19 chapters", href:"https://bytebarhq.com/library/book-ccsp.html"},
+    {code:"CC", title:"Certified in Cybersecurity", name:"ISC2 Certified in Cybersecurity", acc:"#22C55E", ghost:"C", cat:"security", meta:"16 chapters", href:"https://bytebarhq.com/library/book-isc2cc.html"},
+    {code:"SAA-C03", title:"Solutions Architect", name:"AWS Solutions Architect", acc:"#FF9900", ghost:"S", cat:"cloud", meta:"17 chapters", href:"https://bytebarhq.com/library/book-saac03.html"},
+    {code:"AZ-104", title:"Azure Administrator", name:"Azure Administrator", acc:"#38BDF8", ghost:"A", cat:"cloud", meta:"10 chapters", href:"https://bytebarhq.com/library/book-az104.html"},
+    {code:"AIF-C01", title:"AI Practitioner", name:"AWS AI Practitioner", acc:"#A78BFA", ghost:"A", cat:"cloud", meta:"8 chapters", href:"https://bytebarhq.com/library/book-aifc01.html"},
+    {code:"CLF-C02", title:"Cloud Practitioner", name:"AWS Cloud Practitioner", acc:"#22D3EE", ghost:"C", cat:"cloud", meta:"5 chapters", href:"https://bytebarhq.com/library/book-clfc02.html"},
+    {code:"AZ-900", title:"Azure Fundamentals", name:"Azure Fundamentals", acc:"#0284C7", ghost:"A", cat:"cloud", meta:"13 chapters", href:"https://bytebarhq.com/library/book-az900.html"},
+    {code:"CV0-004", title:"Cloud+", name:"CompTIA Cloud+", acc:"#8B5CF6", ghost:"C", cat:"cloud", meta:"19 chapters", href:"https://bytebarhq.com/library/book-cloudplus.html"},
+    {code:"GCP-ACE", title:"Associate Cloud Engineer", name:"GCP Associate Cloud Engineer", acc:"#34D399", ghost:"G", cat:"cloud", meta:"13 chapters", href:"https://bytebarhq.com/library/book-gcpace.html"},
+    {code:"SAP-C03", title:"Solutions Architect Professional", name:"AWS Solutions Architect - Professional", acc:"#F59E0B", ghost:"S", cat:"cloud", meta:"21 chapters", href:"https://bytebarhq.com/library/book-sapc03.html"},
+    {code:"DVA-C03", title:"Developer", name:"AWS Certified Developer - Associate", acc:"#2563EB", ghost:"D", cat:"cloud", meta:"14 chapters", href:"https://bytebarhq.com/library/book-dvac03.html"},
+    {code:"N10-009", title:"Network+", name:"CompTIA Network+", acc:"#34D399", ghost:"N", cat:"systems", meta:"29 chapters", href:"https://bytebarhq.com/library/book-networkplus.html"},
+    {code:"XK0-006", title:"Linux+", name:"CompTIA Linux+", acc:"#FBBF24", ghost:"L", cat:"systems", meta:"33 chapters", href:"https://bytebarhq.com/library/book-linuxplus.html"},
+    {code:"200-301", title:"CCNA", name:"Cisco CCNA", acc:"#2DD4BF", ghost:"C", cat:"systems", meta:"14 chapters", href:"https://bytebarhq.com/library/book-ccna.html"},
+    {code:"220-1201 · 220-1202", title:"A+", name:"CompTIA A+ Core 1 & Core 2", acc:"#FB923C", ghost:"A", cat:"systems", meta:"13 chapters", href:"https://bytebarhq.com/library/book-aplus.html"},
+    {code:"ITIL-4", title:"ITIL 4 Foundation", name:"ITIL 4 Foundation", acc:"#60A5FA", ghost:"I", cat:"systems", meta:"16 chapters", href:"https://bytebarhq.com/library/book-itil4.html"},
+    {code:"EX200", title:"RHCSA", name:"Red Hat RHCSA", acc:"#EE0000", ghost:"R", cat:"systems", meta:"23 chapters", href:"https://bytebarhq.com/library/book-rhcsa.html"},
+    {code:"CKA", title:"Kubernetes Administrator", name:"Certified Kubernetes Administrator", acc:"#F43F5E", ghost:"K", cat:"devops", meta:"12 chapters", href:"https://bytebarhq.com/library/book-cka.html"},
+    {code:"CKAD", title:"Kubernetes App Developer", name:"Kubernetes App Developer", acc:"#FACC15", ghost:"K", cat:"devops", meta:"16 chapters", href:"https://bytebarhq.com/library/book-ckad.html"},
+    {code:"DCA", title:"Docker", name:"Docker Certified Associate", acc:"#2DD4BF", ghost:"D", cat:"devops", meta:"19 chapters", href:"https://bytebarhq.com/library/book-dca.html"},
+    {code:"004", title:"Terraform", name:"Terraform Associate", acc:"#7B42BC", ghost:"T", cat:"devops", meta:"In production", href:"https://bytebarhq.com/library/book-terraform.html"},
+    {code:"NCLEX-RN", title:"NCLEX-RN", name:"NCLEX-RN", acc:"#F472B6", ghost:"N", cat:"nursing", meta:"In production", href:"https://bytebarhq.com/library/book-nclexrn.html"},
+    {code:"NCLEX-PN", title:"NCLEX-PN", name:"NCLEX-PN", acc:"#FB7185", ghost:"N", cat:"nursing", meta:"In production", href:"https://bytebarhq.com/library/book-nclexpn.html"},
+    {code:"TEAS 7", title:"TEAS 7", name:"TEAS 7", acc:"#60A5FA", ghost:"T", cat:"nursing", meta:"In production", href:"https://bytebarhq.com/library/book-teas7.html"},
+    {code:"HESI A2", title:"HESI A2", name:"HESI A2", acc:"#818CF8", ghost:"H", cat:"nursing", meta:"In production", href:"https://bytebarhq.com/library/book-hesia2.html"}
+  ];
+  var wall = document.getElementById("wall");
+  var wallEmpty = document.getElementById("wall-empty");
+  if (wall) {
+    BOOKS.forEach(function(b){
+      var a = document.createElement("a");
+      a.className = "cover-link";
+      a.href = b.href;
+      a.setAttribute("data-cat", b.cat);
+      a.setAttribute("aria-label", b.name + " — video book, study guide and simulator");
+      var fit = b.title.length >= 19 ? " fit" : "";
+      a.innerHTML =
+        '<div class="cover' + fit + '"><span class="brand">BYTEBAR</span>' +
+        '<span class="code">' + b.code + '</span>' +
+        '<span class="rule" style="background:' + b.acc + '"></span>' +
+        '<span class="title">' + b.title + '</span>' +
+        '<span class="ghost">' + b.ghost + '</span>' +
+        '<span class="kind">VIDEO BOOK</span></div>' +
+        '<div class="cover-cap"><b>' + b.code + '</b><span>' + b.meta + '</span></div>';
+      wall.appendChild(a);
+    });
+    var chips = document.querySelectorAll(".chip");
+    chips.forEach(function(chip){
+      chip.addEventListener("click", function(){
+        chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+        chip.setAttribute("aria-pressed","true");
+        var f = chip.getAttribute("data-filter");
+        var shown = 0;
+        wall.querySelectorAll(".cover-link").forEach(function(link){
+          var show = (f === "all" || link.getAttribute("data-cat") === f);
+          link.style.display = show ? "" : "none";
+          if (show) shown++;
+        });
+        if (wallEmpty) wallEmpty.classList.toggle("show", shown === 0);
+      });
+    });
+  }
+})();
+
+</script>
 </body>
 </html>
