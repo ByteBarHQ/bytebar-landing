@@ -567,7 +567,7 @@ h1,h2,h3{font-family:var(--fd)}
 /* ---------- nav ---------- */
 .nav{background:var(--navy-deep);border-bottom:1px solid rgba(245,240,223,.16);box-shadow:none}
 .brand{font-family:var(--fd);font-weight:800;font-size:24px;letter-spacing:.01em;color:var(--cream)}
-.brand .mark{background:var(--rose-deep);color:var(--cream);border-radius:0;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+.brand .mark{background:var(--navy);color:var(--cream);border-radius:0;box-shadow:none}
 .brand .tm{color:rgba(245,240,223,.6)}
 .nav-links a.nl{font-family:var(--fm);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);opacity:1}
 .nav-links a.nl:hover{color:#34A9DE;opacity:1}
@@ -582,25 +582,25 @@ h1,h2,h3{font-family:var(--fd)}
 
 /* ---------- buttons ---------- */
 .btn{font-family:var(--fd);font-weight:800;letter-spacing:.03em;text-transform:uppercase;
-  border:3px solid var(--navy-deep);border-radius:0;box-shadow:6px 6px 0 var(--navy-deep);text-shadow:none}
-.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--navy-deep)}
+  border:1px solid rgba(0,0,0,.35);border-radius:0;box-shadow:none;text-shadow:none}
+.btn:active{transform:none;box-shadow:none}
 .btn-primary{background:var(--navy);color:var(--cream)}
 .btn-primary:hover{filter:brightness(1.15)}
-.btn-gold{background:var(--rose-deep);color:var(--cream)}
+.btn-gold{background:#FFC21C;color:#0A2242}
 .btn-gold:hover{filter:brightness(1.08)}
-.btn-ghost{background:transparent;color:var(--navy);border-color:var(--navy-deep);box-shadow:6px 6px 0 rgba(10,34,66,.25)}
-.btn-ghost:active{box-shadow:3px 3px 0 rgba(10,34,66,.25)}
-.btn-outline{background:transparent;color:var(--navy);border-color:var(--navy-deep);box-shadow:6px 6px 0 rgba(10,34,66,.25);text-shadow:none}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--navy-deep);box-shadow:none}
+.btn-ghost:active{box-shadow:none}
+.btn-outline{background:transparent;color:var(--navy);border-color:var(--navy-deep);box-shadow:none;text-shadow:none}
 .btn-outline:hover{background:rgba(10,34,66,.06)}
-.btn-outline:active{box-shadow:3px 3px 0 rgba(10,34,66,.25)}
+.btn-outline:active{box-shadow:none}
 .btn-navy{background:var(--navy);color:var(--cream)}
-.btn-light{background:var(--cream);color:var(--navy);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.btn-light{background:var(--cream);color:var(--navy);box-shadow:none}
 .hero .btn-primary,.final .btn-primary{background:var(--cream);color:var(--navy)}
-.hero .btn-ghost,.final .btn-ghost{color:var(--cream);border-color:var(--cream);box-shadow:6px 6px 0 rgba(245,240,223,.25)}
-.hero .btn-outline,.final .btn-outline{color:var(--cream);border-color:var(--cream);box-shadow:6px 6px 0 rgba(245,240,223,.25)}
-.nav .btn-gold,.nav .btn-gold:hover{background:var(--rose-deep);color:var(--cream);border:3px solid #04101F;box-shadow:4px 4px 0 rgba(0,0,0,.45);text-shadow:none;filter:none}
-.nav .btn-gold:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.45)}
-.nav .btn-primary{background:var(--rose-deep);color:var(--cream);border:3px solid #04101F;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.hero .btn-ghost,.final .btn-ghost{color:var(--cream);border-color:var(--cream);box-shadow:none}
+.hero .btn-outline,.final .btn-outline{color:var(--cream);border-color:var(--cream);box-shadow:none}
+.nav .btn-gold,.nav .btn-gold:hover{background:#FFC21C;color:#0A2242;border:3px solid #04101F;box-shadow:none;text-shadow:none;filter:none}
+.nav .btn-gold:active{transform:none;box-shadow:none}
+.nav .btn-primary{background:#FFC21C;color:#0A2242;border:3px solid #04101F;box-shadow:none}
 @media(max-width:720px){
   .brand{font-size:20px}
   .nav .brand{letter-spacing:.01em}
@@ -671,6 +671,9 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
 
 /* ---------- price rail card (money surface, squared to the system) ---------- */
 .price-card{border:3px solid var(--navy-deep);border-radius:0;box-shadow:10px 10px 0 rgba(10,34,66,.18);background:var(--card)}
+
+/* G4 (2026-12-27): the money card's price takes gold on its cream ground */
+.price-card .amount{color:#FFC21C}
 </style>
 </head>
 
@@ -711,7 +714,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
       <div class="specs">
         <div><div class="n">13</div><div class="l">Chapters in the book</div></div>
         <div><div class="n">3</div><div class="l">Domains, exam order</div></div>
-        <div><div class="n">1,000</div><div class="l">Final-exam questions</div></div>
+        <div><div class="n">Test-day</div><div class="l">Final-exam conditions</div></div>
         <div><div class="n">4:27</div><div class="l">Free intro chapter</div></div>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:26px">
@@ -738,7 +741,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
           <a class="irow chrow" data-ch="10" href="https://bytebarhq.com/get"><span class="chchip">CH 10</span><div class="ttl"><b>Cost Control</b><div class="sub">Domain 3 · Describe Azure Management and Governance</div></div><span class="dur">9:38</span><div class="st chst"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>Locked</span></div></a>
           <a class="irow chrow" data-ch="11" href="https://bytebarhq.com/get"><span class="chchip">CH 11</span><div class="ttl"><b>Governance in Practice</b><div class="sub">Domain 3 · Describe Azure Management and Governance</div></div><span class="dur">8:59</span><div class="st chst"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>Locked</span></div></a>
           <a class="irow chrow" data-ch="12" href="https://bytebarhq.com/get"><span class="chchip">CH 12</span><div class="ttl"><b>Monitoring, SLAs, and Trust</b><div class="sub">Domain 3 · Describe Azure Management and Governance</div></div><span class="dur">9:46</span><div class="st chst"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><span>Locked</span></div></a>
-          <a class="irow examrow" href="https://sim.bytebarhq.com/sim-preview/?exam=az900"><span class="chchip exam">Exam</span><div class="ttl"><b>The Final Exam — Azure Fundamentals (AZ-900)</b><div class="sub">The final exam · 1,000 questions · readiness score</div></div><div class="st"><span class="simlink">Simulator</span></div></a>
+          <a class="irow examrow" href="https://sim.bytebarhq.com/sim-preview/?exam=az900"><span class="chchip exam">Exam</span><div class="ttl"><b>The Final Exam — Azure Fundamentals (AZ-900)</b><div class="sub">The final exam · a full test-day rehearsal · readiness score</div></div><div class="st"><span class="simlink">Simulator</span></div></a>
     </div>
     <div>
     <div class="price-card railcard reveal">
@@ -790,7 +793,7 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
 <section class="hubmod" id="simulator">
   <div class="hubmod-head"><span class="hubmod-k">Simulator</span></div>
   <h2 class="hubmod-t">The Final Exam — Azure Fundamentals (AZ-900)</h2>
-  <p class="hubmod-p">The final exam · 1,000 questions · readiness score — in the Simulator, timed and scored like test day.</p>
+  <p class="hubmod-p">The final exam — a full rehearsal in the Simulator, timed and scored like test day, with a readiness score when you finish.</p>
   <div class="hubmod-doors"><a class="btn btn-primary" href="https://sim.bytebarhq.com/sim-preview/?exam=az900">Simulator</a></div>
 </section>
 </div>
