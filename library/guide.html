@@ -489,8 +489,17 @@ html.bb-pending .chrow .chst{visibility:hidden}
 .guide-etsy a{color:var(--cyan-d);text-decoration:none}
 .guide-etsy a:hover{text-decoration:underline}
 .guide-view{margin-top:22px;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
-.guide-view iframe{display:block;width:100%;height:calc(100vh - 250px);min-height:540px;border:0}
-@media (max-width:640px){.guide-view iframe{height:calc(100vh - 230px);min-height:430px}}
+/* In-page reader (2026-12-27): every page a canvas in normal page
+   flow - iOS's iframe PDF view showed only page one, clipped, with
+   no way to move; the reader scrolls with the page itself. */
+.guide-bar{position:sticky;top:68px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--navy);color:#fff;padding:9px 16px;font-size:13.5px;font-weight:700;letter-spacing:.05em}
+.guide-bar .pg-count{font-variant-numeric:tabular-nums lining-nums;color:#7ee7f7}
+.guide-pages{display:flex;flex-direction:column;gap:14px;background:#e9e2cf;padding:14px}
+.guide-page{background:#fff;border-radius:3px;box-shadow:0 2px 10px rgba(11,30,66,.18);overflow:hidden}
+.guide-page canvas{display:block;width:100%;height:auto}
+.guide-page .pg-ph{display:flex;align-items:center;justify-content:center;color:var(--mut);
+  font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 </style>
 </head>
 
@@ -525,8 +534,9 @@ html.bb-pending .chrow .chst{visibility:hidden}
     <h2>Opening your guide&hellip;</h2>
     <p>One moment — checking your library.</p>
   </div>
-  <div class="guide-view" id="guideView" style="display:none">
-    <iframe id="pdfFrame" title="Study guide PDF" src="about:blank"></iframe>
+  <div class="guide-view" id="guideView" style="display:none" data-reader="none">
+    <div class="guide-bar" id="guideBar"><span>Study Guide</span><span class="pg-count" id="pgCount"></span></div>
+    <div class="guide-pages" id="guidePages"></div>
   </div>
 </main>
 <footer>
@@ -606,6 +616,7 @@ document.querySelectorAll('#navlinks a').forEach(function(a){
   a.addEventListener('click', function(){ document.getElementById('navlinks').classList.remove('open'); });
 });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script>
 /* ==== Guide viewer ====
    The PDF never lives at a public address: it sits in the private
@@ -896,7 +907,9 @@ function bbAuthStorage() {
   var noteEl = document.getElementById("guideNote");
   var stateEl = document.getElementById("guideState");
   var viewEl = document.getElementById("guideView");
-  var frame = document.getElementById("pdfFrame");
+  var pagesEl = document.getElementById("guidePages");
+  var barEl = document.getElementById("guideBar");
+  var countEl = document.getElementById("pgCount");
   var dlBtn = document.getElementById("dlBtn");
   function done() { document.documentElement.classList.remove("bb-pending"); }
   function note(msg, err) {
@@ -970,6 +983,129 @@ function bbAuthStorage() {
         + "<p>Please try again in a moment.</p>"
         + '<div class="row"><a class="btn btn-primary" href="">Try again</a>' + BACK + "</div>");
   }
+  /* ==== In-page reader (2026-12-27) ====
+     The iframe this replaces rendered the PDF through iOS's built-in
+     viewer, which showed the first page oversized and clipped with
+     no page navigation - an owner could open a guide but not move
+     through it. The reader below draws every page to its own canvas
+     in normal page flow (PDF.js), fit to the container width, lazily
+     as pages near the viewport, with a sticky page indicator. If the
+     signed URL cannot be fetched as bytes (CORS/network), the reader
+     steps aside for a full-screen open of the same signed URL: a
+     top-level PDF gets iOS's full native viewer. The path taken is
+     recorded on #guideView's data-reader attribute and the console. */
+  var PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+  function markReader(path) {
+    viewEl.setAttribute("data-reader", path);
+    if (window.console && console.info) console.info("[guide] reader path: " + path);
+  }
+  /* Owner header (standing rule: owners are never sold to). A 200
+     from guide-sign-url IS the ownership proof, so the nav's gold
+     buy door takes the same end state the Library page's owner
+     script gives it: converted to the plain way in. Non-owners and
+     signed-out visitors keep the header exactly as served. */
+  function ownerHeader() {
+    document.querySelectorAll('a.btn-gold[href="https://bytebarhq.com/get"]').forEach(function (a) {
+      a.setAttribute("href", "https://bytebarhq.com/library/");
+      a.classList.remove("btn-gold"); a.classList.add("btn-primary");
+      a.innerHTML = "Open the Library";
+    });
+  }
+  function readerFallback(url, why) {
+    markReader("fallback-" + why);
+    var safe = String(url).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    state("<h2>Your guide is ready.</h2>"
+        + "<p>The on-screen reader couldn&rsquo;t load it on this device, so open it "
+        + "full-screen instead &mdash; same guide, every page.</p>"
+        + '<div class="row"><a class="btn btn-primary" href="' + safe + '">Open the guide full-screen</a>'
+        + BACK + "</div>");
+    dlBtn.style.display = "";
+  }
+  function openReader(url) {
+    stateEl.style.display = "none";
+    viewEl.style.display = "block";
+    dlBtn.style.display = "";
+    note("", false);
+    done();
+    markReader("loading");
+    if (!window.pdfjsLib) { readerFallback(url, "no-pdfjs"); return; }
+    try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER; } catch (e) {}
+    fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("http " + res.status);
+      return res.arrayBuffer();
+    }).then(function (buf) {
+      return window.pdfjsLib.getDocument({ data: buf }).promise;
+    }).then(function (pdf) {
+      buildReader(pdf);
+    }).catch(function () {
+      readerFallback(url, "fetch-failed");
+    });
+  }
+  function buildReader(pdf) {
+    var total = pdf.numPages;
+    markReader("pdfjs");
+    countEl.textContent = "Page 1 of " + total;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rendered = {};
+    var shells = [];
+    var renderObs = null, pageObs = null;
+    function renderPage(n, shell) {
+      if (rendered[n]) return;
+      rendered[n] = true;
+      pdf.getPage(n).then(function (page) {
+        var w = shell.clientWidth || pagesEl.clientWidth || 320;
+        var base = page.getViewport({ scale: 1 });
+        var vp = page.getViewport({ scale: (w / base.width) * dpr });
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.floor(vp.width);
+        canvas.height = Math.floor(vp.height);
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "Page " + n + " of " + total);
+        var ph = shell.querySelector(".pg-ph");
+        if (ph) ph.remove();
+        shell.appendChild(canvas);
+        return page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+      }).catch(function () { rendered[n] = false; });
+    }
+    pdf.getPage(1).then(function (p1) {
+      var b1 = p1.getViewport({ scale: 1 });
+      var ratio = b1.height / b1.width;
+      for (var n = 1; n <= total; n++) {
+        var shell = document.createElement("div");
+        shell.className = "guide-page";
+        shell.setAttribute("data-page", String(n));
+        var ph = document.createElement("div");
+        ph.className = "pg-ph";
+        ph.textContent = "Page " + n;
+        ph.style.height = Math.round((pagesEl.clientWidth || 320) * ratio) + "px";
+        shell.appendChild(ph);
+        pagesEl.appendChild(shell);
+        shells.push(shell);
+      }
+      renderObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            var sh = en.target;
+            renderPage(parseInt(sh.getAttribute("data-page"), 10), sh);
+            renderObs.unobserve(sh);
+          }
+        });
+      }, { rootMargin: "700px 0px 700px 0px" });
+      pageObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            countEl.textContent = "Page " + en.target.getAttribute("data-page") + " of " + total;
+          }
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      shells.forEach(function (sh) { renderObs.observe(sh); pageObs.observe(sh); });
+    }).catch(function () {
+      /* getPage(1) failed on a loaded document: treat as unreadable
+         here and hand the owner the full-screen open instead. */
+      readerFallback(viewEl.getAttribute("data-url") || "", "load-failed");
+    });
+    viewEl.setAttribute("data-pages", String(total));
+  }
   sb.auth.getSession().then(function (r) {
     session = (r && r.data && r.data.session) || null;
     if (!session || !session.user) { signInState(); return null; }
@@ -977,12 +1113,9 @@ function bbAuthStorage() {
   }).then(function (r) {
     if (!r) return;
     if (r.status === 200 && r.data && r.data.url) {
-      frame.src = r.data.url;
-      stateEl.style.display = "none";
-      viewEl.style.display = "block";
-      dlBtn.style.display = "";
-      note("", false);
-      done();
+      ownerHeader();
+      viewEl.setAttribute("data-url", r.data.url);
+      openReader(r.data.url);
     } else if (r.status === 403) {
       notOwnerState();
     } else if (r.status === 404) {
