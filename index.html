@@ -114,22 +114,22 @@ html.bb-pending body{visibility:hidden}
   .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px);}
 
   /* ---------- buttons (live hooks: .btn-gold is the buy door the
-     owner-state script swaps; it wears the system's rose) ---------- */
+     owner-state script swaps; it wears the system's gold) ---------- */
   .btn{
     display:inline-flex;align-items:center;justify-content:center;min-height:52px;
     font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.03em;text-transform:uppercase;
-    text-decoration:none;padding:13px 26px 11px;border:3px solid var(--navy-deep);
-    box-shadow:6px 6px 0 var(--navy-deep);cursor:pointer;background:transparent;color:var(--cream);
+    text-decoration:none;padding:13px 26px 11px;border:1px solid rgba(0,0,0,.35);
+    box-shadow:none;cursor:pointer;background:transparent;color:var(--cream);
   }
-  .btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--navy-deep);}
+  .btn:active{transform:none;box-shadow:none;}
   .btn-lg{min-height:58px;padding:16px 32px 14px;font-size:19px;}
-  .btn-gold{background:var(--rose-deep);color:var(--cream);}
+  .btn-gold{background:var(--gold);color:var(--navy);}
   .btn-primary{background:var(--cream);color:var(--navy);}
-  .btn-ghost{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:6px 6px 0 rgba(245,240,223,.25);}
-  .btn-ghost:active{box-shadow:3px 3px 0 rgba(245,240,223,.25);}
-  .btn-outline{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:6px 6px 0 rgba(245,240,223,.25);}
-  .btn-outline:active{box-shadow:3px 3px 0 rgba(245,240,223,.25);}
-  #pricing .btn-ghost{color:var(--navy);border-color:var(--navy);box-shadow:6px 6px 0 rgba(10,34,66,.3);}
+  .btn-ghost{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:none;}
+  .btn-ghost:active{box-shadow:none;}
+  .btn-outline{background:transparent;color:var(--cream);border-color:var(--cream);box-shadow:none;}
+  .btn-outline:active{box-shadow:none;}
+  #pricing .btn-ghost{color:var(--navy);border-color:var(--navy);box-shadow:none;}
   .lbl-short{display:none;}
   .nav-cta .lbl-full{display:none;}
   .nav-cta .lbl-short{display:inline;}
@@ -141,21 +141,22 @@ html.bb-pending body{visibility:hidden}
   /* ---------- ticker ---------- */
   .ticker{
     background:var(--navy-deep);
-    border-bottom:3px solid var(--cream);
+    border-top:1px solid rgba(245,240,223,.28);
+    border-bottom:1px solid rgba(245,240,223,.28);
     overflow:hidden;
     white-space:nowrap;
     padding:9px 0 7px;
     position:relative;
     z-index:5;
   }
-  .ticker-track{display:inline-flex;animation:tick 46s linear infinite;will-change:transform;}
+  .ticker-track{display:inline-flex;animation:tick 80s linear infinite;will-change:transform;}
   .ticker span{
-    font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.14em;
+    font-family:var(--display);font-weight:600;font-size:13.5px;letter-spacing:.05em;
     padding:0 14px;color:var(--cream);
   }
   .ticker span i{font-style:normal;padding-right:28px;}
-  .ticker .c1{color:#35A6DC;} .ticker .c2{color:#EFA93B;} .ticker .c3{color:#DB3557;}
-  .ticker .c4{color:#AE4BD8;} .ticker .c5{color:#2FBF8F;} .ticker .c6{color:#F08A3C;}
+  .ticker .c1{color:#2F7FA8;} .ticker .c2{color:#C08327;} .ticker .c3{color:#9A3412;}
+  .ticker .c4{color:#7E4A9E;} .ticker .c5{color:#2E8C6B;} .ticker .c6{color:#B45309;}
   @keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
   @media (prefers-reduced-motion: reduce){
     .ticker-track{animation:none;}
@@ -163,7 +164,7 @@ html.bb-pending body{visibility:hidden}
     *{transition:none !important;}
     .reveal{opacity:1 !important;transform:none !important;}
   }
-  .ticker.rose{background:var(--navy-deep);border-bottom:none;border-top:3px solid var(--cream);}
+  .ticker.rose{background:var(--navy-deep);border-bottom:1px solid rgba(245,240,223,.28);border-top:1px solid rgba(245,240,223,.28);}
 
   /* ---------- nav (live element, 3C dress) ---------- */
   .nav{
@@ -178,8 +179,8 @@ html.bb-pending body{visibility:hidden}
   }
   .brand .mark{
     display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;
-    background:var(--rose-deep);color:var(--cream);font-size:20px;font-weight:800;
-    border:2.5px solid var(--navy-deep);box-shadow:3px 3px 0 rgba(0,0,0,.45);
+    background:var(--navy);color:var(--cream);font-size:20px;font-weight:800;
+    border:2.5px solid var(--navy-deep);box-shadow:none;
   }
   .brand .tm{font-size:10px;color:rgba(245,240,223,.6);margin-left:-6px;}
   .nav-right{display:flex;align-items:center;gap:16px;}
@@ -190,8 +191,8 @@ html.bb-pending body{visibility:hidden}
   }
   .nl:hover{color:#34A9DE;}
   .owndot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F5B544;margin-right:7px;vertical-align:1px;}
-  .nav .btn{min-height:44px;padding:9px 16px 7px;font-size:14.5px;box-shadow:4px 4px 0 rgba(0,0,0,.45);}
-  .nav .btn:active{box-shadow:2px 2px 0 rgba(0,0,0,.45);}
+  .nav .btn{min-height:44px;padding:9px 16px 7px;font-size:14.5px;box-shadow:none;}
+  .nav .btn:active{box-shadow:none;}
   .burger{
     display:none;background:none;border:2.5px solid var(--cream);color:var(--cream);
     font-size:17px;width:44px;height:44px;align-items:center;justify-content:center;flex:none;
@@ -223,9 +224,13 @@ html.bb-pending body{visibility:hidden}
     margin-top:clamp(26px,4vw,50px);
   }
   .hero-kicker{
-    display:inline-block;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.22em;
-    background:var(--cream);color:var(--navy);padding:7px 12px 5px;transform:rotate(-1.6deg);
+    display:block;font-family:var(--display);font-weight:600;font-size:16.5px;letter-spacing:.01em;
+    background:none;color:var(--cream);padding:0;
   }
+  .hero-kicker::before{
+    content:"";display:block;width:28px;height:3px;background:var(--gold);margin-bottom:14px;
+  }
+  .hero-kicker .hk-dot{color:#2F7FA8;}
   h1{
     font-family:var(--display);font-weight:800;text-transform:uppercase;font-optical-sizing:auto;
     font-size:clamp(52px,7.8vw,118px);line-height:.96;letter-spacing:-.01em;
@@ -234,22 +239,15 @@ html.bb-pending body{visibility:hidden}
   h1 .l1{color:var(--cream);display:block;}
   h1 .l2{color:#2FA3DC;display:block;}
   h1 .l3{display:block;color:var(--cream);}
-  h1 .l3 em{font-style:normal;color:#DB3557;}
+  h1 .l3 em{font-style:normal;color:var(--cream);}
   .hero-sub{max-width:52ch;font-size:clamp(16.5px,1.5vw,19px);color:rgba(245,240,223,.88);margin:26px 0 0;}
   .hero-sub b{color:var(--cream);}
   .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;align-items:center;}
-  .hero-counts{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(34px,4vw,52px);
-    border-top:3px solid var(--cream);
+  .hero-line{
+    font-family:var(--display);font-weight:800;font-size:clamp(33px,4vw,46px);line-height:1.28;
+    color:var(--cream);margin-top:clamp(34px,4vw,52px);
   }
-  .hcount{padding:16px 14px 4px 0;}
-  .hcount .n{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1;display:block;}
-  .hcount .l{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,223,.75);display:block;margin-top:6px;}
-  .hcount .tick{display:block;width:26px;height:5px;margin-bottom:10px;}
-  .hcount:nth-child(1) .tick{background:#0284C7;}
-  .hcount:nth-child(2) .tick{background:#D97706;}
-  .hcount:nth-child(3) .tick{background:var(--rose-deep);}
-  .hcount:nth-child(4) .tick{background:#059669;}
+  .hero-line .dot{color:var(--gold);}
 
   /* cover fan — cascade: hero cover whole in front; supporters tuck behind
      at the spine side only, so every code, rule and title stays readable */
@@ -264,7 +262,7 @@ html.bb-pending body{visibility:hidden}
     position:absolute;z-index:6;background:var(--rose-deep);color:var(--cream);
     font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.03em;
     padding:12px 16px 10px;font-size:19px;line-height:1.05;text-align:center;
-    transform:rotate(7deg);border:3px solid var(--navy-deep);box-shadow:6px 6px 0 var(--navy-deep);
+    transform:rotate(7deg);border:3px solid var(--navy-deep);box-shadow:none;
     max-width:218px;
   }
   .fan .sticker{right:0;bottom:424px;}
@@ -481,14 +479,14 @@ html.bb-pending body{visibility:hidden}
   .block-shelf .tlink{color:var(--cream);}
   .block-shelf .tlink:hover{color:#C084FC;}
 
-  /* PRICING — the gold block (the page's one gold surface) */
-  .block-price{background:var(--gold);color:var(--navy);}
+  /* PRICING — cream block, the price set in gold (G4: gold = buy buttons + price type) */
+  .block-price{background:var(--cream);color:var(--navy);}
   .price-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,60px);align-items:center;}
   .price-kicker{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;}
-  .price-big{font-family:var(--display);font-weight:800;font-size:clamp(84px,12vw,184px);line-height:.92;margin:10px 0 0;letter-spacing:-.015em;}
+  .price-big{font-family:var(--display);font-weight:800;font-size:clamp(84px,12vw,184px);line-height:.92;margin:10px 0 0;letter-spacing:-.015em;color:var(--gold);}
   .price-line{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.4vw,60px);text-transform:uppercase;line-height:1.02;margin-top:8px;letter-spacing:-.01em;}
   .price-note{margin-top:20px;font-size:17px;max-width:46ch;font-weight:500;}
-  #pricing .buy-main{background:var(--navy);color:var(--cream);margin-top:26px;}
+  #pricing .buy-main{background:var(--gold);color:var(--navy);margin-top:26px;}
   .price-fine{margin-top:16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(10,34,66,.75);}
   .price-list{list-style:none;margin:clamp(30px,4vw,48px) 0 0;padding:0;border-top:3px solid var(--navy);}
   .price-list li{
@@ -498,7 +496,7 @@ html.bb-pending body{visibility:hidden}
   .price-list li span:last-child{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding-top:4px;text-align:right;}
   /* the live price card, on the gold ground as a navy panel */
   .price-card{
-    background:var(--navy-deep);color:var(--cream);position:relative;height:100%;
+    background:var(--cream);color:var(--navy);position:relative;height:100%;
     border:3px solid var(--navy-deep);box-shadow:12px 12px 0 rgba(3,10,24,.35);
     padding:clamp(22px,3vw,36px);
   }
@@ -507,13 +505,13 @@ html.bb-pending body{visibility:hidden}
     font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.14em;
     background:var(--rose-deep);color:var(--cream);padding:5px 9px 3px;
   }
-  .price-card .amount{font-family:var(--display);font-weight:800;font-size:clamp(54px,5.6vw,80px);line-height:1;}
-  .price-card .per{color:rgba(245,240,223,.8);margin-top:10px;font-size:15.5px;}
-  .price-card .per b{color:var(--cream);}
+  .price-card .amount{font-family:var(--display);font-weight:800;font-size:clamp(54px,5.6vw,80px);line-height:1;color:var(--gold);}
+  .price-card .per{color:rgba(10,34,66,.78);margin-top:10px;font-size:15.5px;}
+  .price-card .per b{color:var(--navy);}
   .price-card .plist{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:11px;}
   .price-card .plist li{display:flex;gap:10px;font-weight:600;font-size:16px;}
   .price-card .ck{color:#34D399;font-weight:800;flex:none;}
-  .price-card .btn-gold{background:var(--cream);color:var(--navy);}
+  .price-card .btn-gold{background:var(--gold);color:var(--navy);}
 
   /* FAQ — navy ground */
   .block-faq{background:var(--navy);color:var(--cream);}
@@ -583,7 +581,7 @@ html.bb-pending body{visibility:hidden}
   }
   .stickybuy .sb-price{color:var(--cream);font-family:var(--display);font-weight:800;font-size:14px;line-height:1.3;flex:1;}
   .stickybuy .sb-price small{display:block;color:rgba(245,240,223,.65);font-weight:600;font-size:11.5px;}
-  .stickybuy .btn{flex:none;min-height:46px;padding:10px 18px 8px;font-size:14.5px;box-shadow:4px 4px 0 rgba(0,0,0,.45);}
+  .stickybuy .btn{flex:none;min-height:46px;padding:10px 18px 8px;font-size:14.5px;box-shadow:none;}
   @media (max-width:900px){
     .stickybuy{display:flex;transform:translateY(110%);transition:transform .3s var(--ease);}
     .stickybuy.show{transform:none;}
@@ -623,7 +621,6 @@ html.bb-pending body{visibility:hidden}
     .fan .f3{display:block;left:11%;bottom:46px;transform:rotate(2deg);z-index:2;}
     .fan .f4{left:0;bottom:6px;width:77%;transform:rotate(-1deg);z-index:3;}
     .fan .sticker{bottom:auto;top:-8px;right:0;font-size:16px;max-width:196px;}
-    .hero-counts{grid-template-columns:repeat(2,1fr);row-gap:10px;}
     .watch-grid{grid-template-columns:1fr;}
     .watch-cover{max-width:250px;}
     .price-grid{grid-template-columns:1fr;}
@@ -694,23 +691,18 @@ html.bb-pending body{visibility:hidden}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="hero-kicker">Video books · Study guides · Exam simulator</span>
+        <span class="hero-kicker">Video books <span class="hk-dot">·</span> Study guides <span class="hk-dot">·</span> Exam simulator</span>
         <h1>
           <span class="l1">Learn it.</span>
           <span class="l2">Prove it.</span>
           <span class="l3">Pass <em>it.</em></span>
         </h1>
-        <p class="hero-sub">ByteBar teaches <b>31 certification exams</b> the way the videos do — one living diagram, the mechanism performed on screen, plain English first. Watch the book, read the guide, then sit <b>1,000 practice questions per exam</b> under test-day conditions.</p>
+        <p class="hero-sub">ByteBar teaches <b>31 certification exams</b> the way the videos do — one living diagram, the mechanism performed on screen, plain English first. Watch the book, read the guide, then <b>practice under test-day conditions</b>.</p>
         <div class="hero-cta">
           <a class="btn btn-gold btn-lg" href="https://bytebarhq.com/get" rel="noopener"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
           <a class="btn btn-ghost btn-lg" href="#quiz">Answer one now ↓</a>
         </div>
-        <div class="hero-counts">
-          <div class="hcount"><span class="tick"></span><span class="n">30</span><span class="l">Video books</span></div>
-          <div class="hcount"><span class="tick"></span><span class="n">31</span><span class="l">Exams covered</span></div>
-          <div class="hcount"><span class="tick"></span><span class="n">1,000</span><span class="l">Questions per exam</span></div>
-          <div class="hcount"><span class="tick"></span><span class="n">3</span><span class="l">Chapters free, every book</span></div>
-        </div>
+        <p class="hero-line">30 video books<span class="dot">.</span> 31 exams<span class="dot">.</span> First 3 chapters free<span class="dot">.</span> Practice under test-day conditions<span class="dot">.</span></p>
       </div>
 
       <div class="fan" aria-hidden="true">
@@ -800,7 +792,7 @@ html.bb-pending body{visibility:hidden}
       <div class="sec-num">03</div>
       <div>
         <h2><span class="accent">Prove it.</span><br>Like test day.</h2>
-        <p class="sec-sub">1,000 questions per exam, timed and scored like the real thing, with a breakdown by domain and every miss saved for review. Don't take our word for it — pick your exam and start free.</p>
+        <p class="sec-sub">Practice under test-day conditions — timed and scored like the real thing, with a breakdown by domain and every miss saved for review. Don't take our word for it — pick your exam and start free.</p>
       </div>
     </div>
 
