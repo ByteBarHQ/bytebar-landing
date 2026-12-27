@@ -105,7 +105,7 @@ a{color:inherit}
 /* ============ Hero — slim navy (fix list 2026-11-28: A1 + F4) ============ */
 .hero{position:relative; padding:44px 0 42px; overflow:hidden; background:#0a1a38}
 .hero::before{content:""; position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(700px 340px at 12% 0%, rgba(11,143,196,.16), transparent 70%)}
+  background:none}
 .hero-inner{position:relative; text-align:left; max-width:1120px; margin:0 auto}
 .sticker{display:inline-block; background:rgba(255,255,255,.07); color:#dbe7fa; border:1px solid rgba(255,255,255,.22);
   font-weight:800; font-size:12.5px; letter-spacing:.18em; padding:7px 16px; border-radius:10px; margin-bottom:16px}
@@ -206,7 +206,7 @@ a.covlink{display:block; text-decoration:none; color:inherit; cursor:pointer}
 .final{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%,var(--navy3) 100%); border-radius:32px;
   padding:64px 40px; text-align:center; color:#fff; position:relative; overflow:hidden; box-shadow:var(--shadow-lg)}
 .final::before{content:""; position:absolute; inset:0;
-  background:radial-gradient(500px 260px at 50% -10%, rgba(126,231,247,.16), transparent 70%)}
+  background:none}
 .final h2{font-size:clamp(30px,4vw,44px); letter-spacing:-.02em; margin-bottom:14px; position:relative}
 .final p{color:#b9cdf0; font-size:17px; max-width:520px; margin:0 auto 30px; position:relative}
 .final .row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative}
@@ -310,9 +310,7 @@ h2.sec{font-size:clamp(30px,3.8vw,44px); line-height:1.06}
 .findbox .fic{display:inline-flex; align-items:center}
 
 /* Final CTA picks up the field grid */
-.final::before{background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
-             repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
-             radial-gradient(500px 260px at 50% -10%, rgba(126,231,247,.16), transparent 70%)}
+.final::before{background:repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px), repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px)}
 
 @media(max-width:640px){
   .hero{padding:46px 0 44px}
@@ -393,6 +391,13 @@ html.bb-pending a.btn-gold[href="https://bytebarhq.com/get"],
 html.bb-pending #pricing,
 html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{visibility:hidden}
 </style>
+<style id="shelf-cards-2026-12-27">
+/* ===== Shelf cards (2026-12-27 streamline): one card, one link ===== */
+.bookcard{position:relative}
+.bk-cardlink{position:absolute;inset:0;z-index:5;border-radius:18px}
+.bk-cardlink:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.bookcard:hover{border-color:var(--acc)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pipv3-bodyG" cx="0.38" cy="0.30" r="0.95">
@@ -409,7 +414,6 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
       <div class="nav-links" id="navlinks">
         <a class="nl active" href="https://bytebarhq.com/library/">Library</a>
         <a class="nl" href="https://sim.bytebarhq.com/sim-preview/">Simulator</a>
-        <a class="nl dim" href="https://bytebarhq.com/library/">Study Guides</a>
         <a class="nl" href="https://sim.bytebarhq.com/sim-preview/?profile=1">Sign In</a>
       </div>
       <a class="btn btn-gold nav-cta" href="https://bytebarhq.com/get"><span class="lbl-full">Get ByteBar Complete — $9.99</span><span class="lbl-short">Get Complete — $9.99</span></a>
@@ -453,22 +457,19 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
     <div class="examcat shelf" id="shelf-security">
       <h3>Security</h3>
       <div class="bookgrid">
-        <article class="bookcard" style="--acc:#3896FF" data-search="security+ sy0-701 comptia security foundations"><a class="covlink" href="book-secplus.html" aria-label="Watch the book: CompTIA Security+">
-          <div class="cover" style="--acc:#3896FF">
+        <article class="bookcard" style="--acc:#3896FF" data-search="security+ sy0-701 comptia security foundations"><div class="cover" style="--acc:#3896FF">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">SY0-701</div>
             <div class="cov-title">Security+</div>
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
-          </div>
-          </a><div class="bk-body">
-            <a class="bk-name" href="book-secplus.html" style="display:block;text-decoration:none;color:inherit">CompTIA Security+</a>
+          </div><div class="bk-body">
+            <div class="bk-name">CompTIA Security+</div>
             <div class="bk-meta">CompTIA · 31 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-secplus.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="secplus"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=secplus_sy0_701">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-secplus.html" aria-label="CompTIA Security+"></a></article>
         <article class="bookcard" style="--acc:#3896FF" data-search="security+ sy0-801 comptia security foundations">
-          <a class="covlink" href="book-secplus801.html" aria-label="Watch the book: Security+ (SY0-801)">
           <div class="cover" style="--acc:#3896FF">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">SY0-801</div>
@@ -476,15 +477,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">CompTIA Security+ (SY0-801)</div>
             <div class="bk-meta">CompTIA · 32 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-secplus801.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="secplus801"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=secplus_sy0_801">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-secplus801.html" aria-label="CompTIA Security+ (SY0-801)"></a></article>
         <article class="bookcard" style="--acc:#EF4444" data-search="pentest+ pt0-003 comptia penetration testing security">
-          <a class="covlink" href="book-pentestplus.html" aria-label="Watch the book: CompTIA PenTest+">
           <div class="cover" style="--acc:#EF4444">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">PT0-003</div>
@@ -492,15 +491,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">CompTIA PenTest+</div>
             <div class="bk-meta">CompTIA · 11 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-pentestplus.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="pentestplus"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=pentest_pt0_003">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-pentestplus.html" aria-label="CompTIA PenTest+"></a></article>
         <article class="bookcard" style="--acc:#D946EF" data-search="cysa+ cs0-004 comptia analyst security">
-          <a class="covlink" href="book-cysa.html" aria-label="Watch the book: CompTIA CySA+">
           <div class="cover" style="--acc:#D946EF">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">CS0-004</div>
@@ -508,15 +505,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">CompTIA CySA+</div>
             <div class="bk-meta">CompTIA · 11 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-cysa.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="cysa"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=cysa_cs0_004">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-cysa.html" aria-label="CompTIA CySA+"></a></article>
         <article class="bookcard" style="--acc:#F5B544" data-search="cissp isc2 security management">
-          <a class="covlink" href="book-cissp.html" aria-label="Watch the book: ISC2 CISSP">
           <div class="cover" style="--acc:#F5B544">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">ISC2</div>
@@ -524,15 +519,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">ISC2 CISSP</div>
             <div class="bk-meta">ISC2 · 9 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-cissp.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="cissp"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=cissp">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-cissp.html" aria-label="ISC2 CISSP"></a></article>
         <article class="bookcard" style="--acc:#C084FC" data-search="ccsp isc2 cloud security">
-          <a class="covlink" href="book-ccsp.html" aria-label="Watch the book: ISC2 CCSP">
           <div class="cover" style="--acc:#C084FC">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">CCSP</div>
@@ -540,15 +533,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">ISC2 CCSP</div>
             <div class="bk-meta">ISC2 · 19 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-ccsp.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="ccsp"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=ccsp">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-ccsp.html" aria-label="ISC2 CCSP"></a></article>
         <article class="bookcard" style="--acc:#22C55E" data-search="cc isc2 certified in cybersecurity security entry level">
-          <a class="covlink" href="book-isc2cc.html" aria-label="Watch the book: ISC2 Certified in Cybersecurity">
           <div class="cover" style="--acc:#22C55E">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">CC</div>
@@ -556,20 +547,18 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">ISC2 Certified in Cybersecurity</div>
             <div class="bk-meta">ISC2 · 16 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-isc2cc.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="isc2cc"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=isc2_cc">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-isc2cc.html" aria-label="ISC2 Certified in Cybersecurity"></a></article>
       </div>
     </div>
     <div class="examcat shelf" id="shelf-cloud">
       <h3>Cloud</h3>
       <div class="bookgrid">
         <article class="bookcard" style="--acc:#FF9900" data-search="saa-c03 aws amazon solutions architect cloud">
-          <a class="covlink" href="book-saac03.html" aria-label="Watch the book: AWS Solutions Architect – Associate">
           <div class="cover" style="--acc:#FF9900">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">SAA-C03</div>
@@ -577,15 +566,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">AWS Solutions Architect – Associate</div>
             <div class="bk-meta">Amazon Web Services · 17 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-saac03.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="saac03"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=saa_c03">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-saac03.html" aria-label="AWS Solutions Architect – Associate"></a></article>
         <article class="bookcard" style="--acc:#38BDF8" data-search="az-104 azure microsoft administrator cloud">
-          <a class="covlink" href="book-az104.html" aria-label="Watch the book: Azure Administrator (AZ-104)">
           <div class="cover" style="--acc:#38BDF8">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">AZ-104</div>
@@ -593,15 +580,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">Microsoft Azure Administrator</div>
             <div class="bk-meta">Microsoft · 10 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-az104.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="az104"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=az104">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-az104.html" aria-label="Microsoft Azure Administrator"></a></article>
         <article class="bookcard" style="--acc:#A78BFA" data-search="aif-c01 aws amazon ai practitioner artificial intelligence cloud">
-          <a class="covlink" href="book-aifc01.html" aria-label="Watch the book: AWS AI Practitioner">
           <div class="cover" style="--acc:#A78BFA">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">AIF-C01</div>
@@ -609,15 +594,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">AWS AI Practitioner</div>
             <div class="bk-meta">Amazon Web Services · 8 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-aifc01.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="aifc01"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=aif_c01">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-aifc01.html" aria-label="AWS AI Practitioner"></a></article>
         <article class="bookcard" style="--acc:#22D3EE" data-search="clf-c02 aws amazon cloud practitioner foundations">
-          <a class="covlink" href="book-clfc02.html" aria-label="Watch the book: AWS Cloud Practitioner">
           <div class="cover" style="--acc:#22D3EE">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">CLF-C02</div>
@@ -625,15 +608,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">AWS Cloud Practitioner</div>
             <div class="bk-meta">Amazon Web Services · 5 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-clfc02.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="clfc02"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=clf_c02">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-clfc02.html" aria-label="AWS Cloud Practitioner"></a></article>
         <article class="bookcard" style="--acc:#0284C7" data-search="az-900 azure microsoft fundamentals cloud">
-          <a class="covlink" href="book-az900.html" aria-label="Watch the book: Microsoft Azure Fundamentals">
           <div class="cover" style="--acc:#0284C7">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">AZ-900</div>
@@ -641,15 +622,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">Microsoft Azure Fundamentals</div>
             <div class="bk-meta">Microsoft · 13 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-az900.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="az900"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=az900">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-az900.html" aria-label="Microsoft Azure Fundamentals"></a></article>
         <article class="bookcard" style="--acc:#8B5CF6" data-search="cloud+ cv0-004 comptia cloud">
-          <a class="covlink" href="book-cloudplus.html" aria-label="Watch the book: CompTIA Cloud+">
           <div class="cover" style="--acc:#8B5CF6">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">CV0-004</div>
@@ -657,15 +636,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">CompTIA Cloud+</div>
             <div class="bk-meta">CompTIA · 19 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-cloudplus.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="cloudplus"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=cloudplus_cv0_004">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-cloudplus.html" aria-label="CompTIA Cloud+"></a></article>
         <article class="bookcard" style="--acc:#34D399" data-search="gcp ace google cloud associate cloud engineer">
-          <a class="covlink" href="book-gcpace.html" aria-label="Watch the book: Google Associate Cloud Engineer">
           <div class="cover" style="--acc:#34D399">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">GCP-ACE</div>
@@ -673,15 +650,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">Google Associate Cloud Engineer</div>
             <div class="bk-meta">Google Cloud · 13 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-gcpace.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="gcpace"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=gcp_ace">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-gcpace.html" aria-label="Google Associate Cloud Engineer"></a></article>
         <article class="bookcard" style="--acc:#F59E0B" data-search="sap-c03 aws amazon solutions architect professional cloud">
-          <a class="covlink" href="book-sapc03.html" aria-label="Watch the book: AWS Solutions Architect – Professional">
           <div class="cover" style="--acc:#F59E0B">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">SAP-C03</div>
@@ -689,15 +664,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">AWS Solutions Architect – Professional</div>
             <div class="bk-meta">Amazon Web Services · 21 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-sapc03.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="sapc03"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=sap_c03">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-sapc03.html" aria-label="AWS Solutions Architect – Professional"></a></article>
         <article class="bookcard" style="--acc:#2563EB" data-search="dva-c03 aws amazon developer associate cloud">
-          <a class="covlink" href="book-dvac03.html" aria-label="Watch the book: AWS Developer – Associate">
           <div class="cover" style="--acc:#2563EB">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">DVA-C03</div>
@@ -705,20 +678,18 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">AWS Developer – Associate</div>
             <div class="bk-meta">Amazon Web Services · 14 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-dvac03.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="dvac03"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=dva_c03">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-dvac03.html" aria-label="AWS Developer – Associate"></a></article>
       </div>
     </div>
     <div class="examcat shelf" id="shelf-systems">
       <h3>Systems & Service</h3>
       <div class="bookgrid">
         <article class="bookcard" style="--acc:#34D399" data-search="network+ n10-009 comptia networking">
-          <a class="covlink" href="book-networkplus.html" aria-label="Watch the book: CompTIA Network+">
           <div class="cover" style="--acc:#34D399">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">N10-009</div>
@@ -726,15 +697,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">CompTIA Network+</div>
             <div class="bk-meta">CompTIA · 29 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-networkplus.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="networkplus"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=netplus_n10_009">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-networkplus.html" aria-label="CompTIA Network+"></a></article>
         <article class="bookcard" style="--acc:#FBBF24" data-search="linux+ xk0-006 comptia linux systems">
-          <a class="covlink" href="book-linuxplus.html" aria-label="Watch the book: CompTIA Linux+">
           <div class="cover" style="--acc:#FBBF24">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">XK0-006</div>
@@ -742,15 +711,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">CompTIA Linux+</div>
             <div class="bk-meta">CompTIA · 33 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-linuxplus.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="linuxplus"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=linuxplus_xk0_006">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-linuxplus.html" aria-label="CompTIA Linux+"></a></article>
         <article class="bookcard" style="--acc:#2DD4BF" data-search="ccna 200-301 cisco networking">
-          <a class="covlink" href="book-ccna.html" aria-label="Watch the book: Cisco CCNA">
           <div class="cover" style="--acc:#2DD4BF">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">200-301</div>
@@ -758,15 +725,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">Cisco CCNA</div>
             <div class="bk-meta">Cisco · 14 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-ccna.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="ccna"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=ccna_200_301">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-ccna.html" aria-label="Cisco CCNA"></a></article>
         <article class="bookcard" style="--acc:#FB923C" data-search="a+ 220-1201 220-1202 comptia hardware systems">
-          <a class="covlink" href="book-aplus.html" aria-label="Watch the book: CompTIA A+ (Core 1 &amp; 2)">
           <div class="cover" style="--acc:#FB923C">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">220-1201 · 220-1202</div>
@@ -774,15 +739,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">CompTIA A+ (Core 1 & 2)</div>
             <div class="bk-meta">CompTIA · 13 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-aplus.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="aplus"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=aplus_220_1101">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-aplus.html" aria-label="CompTIA A+ (Core 1 & 2)"></a></article>
         <article class="bookcard" style="--acc:#60A5FA" data-search="itil 4 foundation itil-4 service management systems">
-          <a class="covlink" href="book-itil4.html" aria-label="Watch the book: ITIL 4 Foundation">
           <div class="cover" style="--acc:#60A5FA">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">ITIL-4</div>
@@ -790,15 +753,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">ITIL 4 Foundation</div>
             <div class="bk-meta">PeopleCert · 16 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-itil4.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="itil4"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=itil4">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-itil4.html" aria-label="ITIL 4 Foundation"></a></article>
         <article class="bookcard" style="--acc:#EE0000" data-search="rhcsa ex200 red hat linux systems administrator">
-          <a class="covlink" href="book-rhcsa.html" aria-label="Watch the book: Red Hat RHCSA">
           <div class="cover" style="--acc:#EE0000">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">EX200</div>
@@ -806,20 +767,18 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">Red Hat RHCSA</div>
             <div class="bk-meta">Red Hat · 23 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-rhcsa.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="rhcsa"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=rhcsa_ex200">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-rhcsa.html" aria-label="Red Hat RHCSA"></a></article>
       </div>
     </div>
     <div class="examcat shelf" id="shelf-devops">
       <h3>DevOps & Containers</h3>
       <div class="bookgrid">
         <article class="bookcard" style="--acc:#F43F5E" data-search="cka kubernetes cncf devops containers administrator">
-          <a class="covlink" href="book-cka.html" aria-label="Watch the book: Certified Kubernetes Administrator">
           <div class="cover" style="--acc:#F43F5E">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">CNCF</div>
@@ -827,15 +786,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">Certified Kubernetes Administrator</div>
             <div class="bk-meta">CNCF · 12 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-cka.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="cka"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=cka">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-cka.html" aria-label="Certified Kubernetes Administrator"></a></article>
         <article class="bookcard" style="--acc:#FACC15" data-search="ckad kubernetes cncf devops containers application developer">
-          <a class="covlink" href="book-ckad.html" aria-label="Watch the book: Certified Kubernetes Application Developer">
           <div class="cover" style="--acc:#FACC15">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">CNCF</div>
@@ -843,15 +800,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">Certified Kubernetes Application Developer</div>
             <div class="bk-meta">CNCF · 16 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-ckad.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="ckad"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=ckad">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-ckad.html" aria-label="Certified Kubernetes Application Developer"></a></article>
         <article class="bookcard" style="--acc:#2DD4BF" data-search="dca docker certified associate devops containers">
-          <a class="covlink" href="book-dca.html" aria-label="Watch the book: Docker Certified Associate">
           <div class="cover" style="--acc:#2DD4BF">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">DCA</div>
@@ -859,15 +814,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">Docker Certified Associate</div>
             <div class="bk-meta">Docker · 19 chapters</div>
-            <div class="bk-doors"><a class="bk-door book" href="book-dca.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="dca"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=dca">Simulator</a></div>
+            
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-dca.html" aria-label="Docker Certified Associate"></a></article>
         <article class="bookcard" style="--acc:#7B42BC" data-search="terraform 004 hashicorp devops infrastructure as code">
-          <a class="covlink" href="book-terraform.html" aria-label="See the book: HashiCorp Terraform Associate">
           <div class="cover" style="--acc:#7B42BC">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">004</div>
@@ -875,20 +828,18 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">HashiCorp Terraform Associate</div>
             <div class="bk-meta">HashiCorp</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div><div class="bk-doors"><a class="bk-door book" href="book-terraform.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="terraform"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=terraform_004">Simulator</a></div>
+            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-terraform.html" aria-label="HashiCorp Terraform Associate"></a></article>
       </div>
     </div>
     <div class="examcat shelf" id="shelf-nursing">
       <h3>Nursing</h3>
       <div class="bookgrid">
         <article class="bookcard" style="--acc:#F472B6" data-search="nclex-rn nclex rn nursing registered nurse">
-          <a class="covlink" href="book-nclexrn.html" aria-label="See the book: NCLEX-RN">
           <div class="cover" style="--acc:#F472B6">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">REGISTERED NURSE</div>
@@ -896,15 +847,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">NCLEX-RN</div>
             <div class="bk-meta">Nursing · 16 chapters</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div><div class="bk-doors"><a class="bk-door book" href="book-nclexrn.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="nclexrn"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=nclex_rn">Simulator</a></div>
+            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-nclexrn.html" aria-label="NCLEX-RN"></a></article>
         <article class="bookcard" style="--acc:#FB7185" data-search="nclex-pn nclex pn nursing practical nurse">
-          <a class="covlink" href="book-nclexpn.html" aria-label="See the book: NCLEX-PN">
           <div class="cover" style="--acc:#FB7185">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">PRACTICAL NURSE</div>
@@ -912,15 +861,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">NCLEX-PN</div>
             <div class="bk-meta">Nursing · 9 chapters</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div><div class="bk-doors"><a class="bk-door book" href="book-nclexpn.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="nclexpn"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=nclex_pn">Simulator</a></div>
+            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-nclexpn.html" aria-label="NCLEX-PN"></a></article>
         <article class="bookcard" style="--acc:#60A5FA" data-search="teas 7 nursing school entry">
-          <a class="covlink" href="book-teas7.html" aria-label="See the book: TEAS 7">
           <div class="cover" style="--acc:#60A5FA">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">NURSING SCHOOL ENTRY</div>
@@ -928,15 +875,13 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">TEAS 7</div>
             <div class="bk-meta">Nursing</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div><div class="bk-doors"><a class="bk-door book" href="book-teas7.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="teas"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=teas7">Simulator</a></div>
+            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-teas7.html" aria-label="TEAS 7"></a></article>
         <article class="bookcard" style="--acc:#818CF8" data-search="hesi a2 nursing school entry">
-          <a class="covlink" href="book-hesia2.html" aria-label="See the book: HESI A2">
           <div class="cover" style="--acc:#818CF8">
             <div class="cov-mast">B Y T E B A R</div>
             <div class="cov-code">NURSING SCHOOL ENTRY</div>
@@ -944,13 +889,12 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
             <div class="cov-type">V I D E O &nbsp; B O O K</div>
             <div class="cov-rule"></div>
           </div>
-          </a>
           <div class="bk-body">
             <div class="bk-name">HESI A2</div>
             <div class="bk-meta">Nursing · 9 chapters</div>
-            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div><div class="bk-doors"><a class="bk-door book" href="book-hesia2.html">Video Book</a><a class="bk-door book guide-btn" href="https://bytebarhq.com/get" data-guide="hesi"><span class="bk-lock" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>Study Guide</a><a class="bk-door exam" href="https://sim.bytebarhq.com/sim-preview/?exam=hesi_a2">Simulator</a></div>
+            <div class="bk-row"><span class="freetag">IN PRODUCTION · CHAPTERS LANDING</span></div>
           </div>
-        </article>
+        <a class="bk-cardlink" href="book-hesia2.html" aria-label="HESI A2"></a></article>
       </div>
     </div>
     </div>
@@ -969,11 +913,11 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
       </div>
       <div class="sstep reveal">
         <div class="num">2</div>
-        <p><b>Try 10 free questions.</b> Real practice questions for your exam — timed, scored, explained. <a class="steplink" href="https://sim.bytebarhq.com/sim-preview/">Open the simulator →</a></p>
+        <p><b>Try 10 free questions.</b> Real practice questions for your exam — timed, scored, explained. <a class="steplink" href="https://sim.bytebarhq.com/sim-preview/">Simulator</a></p>
       </div>
       <div class="sstep reveal">
         <div class="num">3</div>
-        <p><b>Unlock everything at once.</b> All 30 video books and all 31 practice exams, and a study guide for every exam, in one unlock. <a class="steplink" href="https://bytebarhq.com/get">See ByteBar Complete →</a></p>
+        <p><b>Everything at once.</b> All 30 video books and all 31 practice exams, and a study guide for every exam — one price, yours forever. <a class="steplink" href="https://bytebarhq.com/get">See ByteBar Complete →</a></p>
       </div>
     </div>
   </div>
@@ -987,7 +931,7 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
       <div class="row">
         <a class="btn btn-outline btn-lg" href="#shelves">Browse the books</a>
       </div>
-      <p class="simline"><a class="tlink on-dark" href="https://sim.bytebarhq.com/sim-preview/">Open the simulator <span class="arr" aria-hidden="true">→</span></a> <span class="free">· first 10 questions free</span></p>
+      <p class="simline"><a class="tlink on-dark" href="https://sim.bytebarhq.com/sim-preview/">Simulator <span class="arr" aria-hidden="true">→</span></a> <span class="free">· first 10 questions free</span></p>
     </div>
   </div>
 </section>
@@ -1005,10 +949,6 @@ html.bb-pending a.nl[href="https://sim.bytebarhq.com/sim-preview/?profile=1"]{vi
         <a href="https://sim.bytebarhq.com/sim-preview/">Simulator</a>
         <a href="https://bytebarhq.com/#pricing">Pricing</a>
         <a href="https://bytebarhq.com/#faq">FAQ</a>
-      </div>
-      <div class="fcol">
-        <h4>Study Guides</h4>
-        <a href="/library/">Read a study guide</a>
       </div>
       <div class="fcol">
         <h4>Connect</h4>
@@ -1172,10 +1112,10 @@ function bbAuthStorage() {
       ps.innerHTML = '<div class="wrap">' +
         '<div class="kicker">ByteBar Complete</div>' +
         '<h2 class="sec">You own ByteBar Complete.</h2>' +
-        '<p class="lead">Every video book and every practice exam is already yours \u2014 no pitch, promise. Pick up right where you left off.</p>' +
+        '<p class="lead">Every video book, every study guide and every practice exam is already yours \u2014 no pitch, promise. Pick up right where you left off.</p>' +
         '<div style="display:flex; gap:12px; flex-wrap:wrap">' +
         '<a class="btn btn-primary btn-lg" href="https://bytebarhq.com/library/">Open the Library</a>' +
-        '<a class="btn btn-ghost btn-lg" href="https://sim.bytebarhq.com/sim-preview/">Open the simulator</a>' +
+        '<a class="btn btn-ghost btn-lg" href="https://sim.bytebarhq.com/sim-preview/">Simulator</a>' +
         '</div></div>';
     }
     /* The mid-page price card was removed in the 2026-11-28 fix-list
