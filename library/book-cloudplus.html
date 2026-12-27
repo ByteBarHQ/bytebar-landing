@@ -681,6 +681,22 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
 .plist .ptag{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A7A52;padding-top:3px;text-align:right;white-space:nowrap}
 .acctcard{border:2.5px solid var(--navy-deep);border-radius:0;box-shadow:8px 8px 0 rgba(10,34,66,.13)}
 .guide-view{border:2.5px solid var(--navy-deep);border-radius:0;box-shadow:8px 8px 0 rgba(10,34,66,.13)}
+
+/* ---------- fix 7b: chapter rows -> clean contents rows (2026-12-27):
+   blue CH chips become plain mono numbers, FREE is a plain word, the
+   tinted free rows and accent spine are gone, the round play button
+   becomes a small square navy play mark. Hairlines only; no dotted
+   leaders. Titles, order, durations and links are untouched. ------- */
+.irow.free{background:transparent;box-shadow:none}
+a.irow.free:hover{background:#EFE7D2}
+.chchip,.chchip.start,.irow.free .chchip,.irow.free .chchip.start{
+  background:none;box-shadow:none;border:none;height:auto;padding:0;border-radius:0;
+  color:var(--sky-deep);font-size:13px;letter-spacing:.05em}
+.freetag2{background:none;border-radius:0;padding:0;color:var(--sky-deep);
+  font-family:var(--fm);font-size:12px;letter-spacing:.1em}
+.playbtn{width:40px;height:40px;border-radius:0;background:var(--navy);
+  box-shadow:3px 3px 0 rgba(10,34,66,.25)}
+.irow .st.chst{font-family:var(--fm);font-weight:600;letter-spacing:.1em}
 </style>
 </head>
 
