@@ -19,6 +19,9 @@
 <meta name="twitter:title" content="How Long Does It Take to Study for Security+? A Realistic Timeline for SY0-701 and the New SY0-801">
 <meta name="twitter:description" content="How long does Security+ take? 4–8 weeks with IT experience, 12–16 starting cold. A week-by-week study plan split by the SY0-801 domain weights.">
 <meta name="twitter:image" content="https://bytebarhq.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,10 +62,11 @@
   --shadow:0 6px 24px rgba(11,30,66,.10);
   --shadow-lg:0 14px 44px rgba(11,30,66,.14);
   --ease:cubic-bezier(.22,1,.36,1);
+  --display:'Bricolage Grotesque','Archivo',system-ui,sans-serif; --sans:'Archivo',system-ui,sans-serif; --anton:'Anton',Impact,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box; margin:0; padding:0}
 html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+body{font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden}
 img{max-width:100%; display:block}
 a{color:inherit; -webkit-tap-highlight-color:transparent}
 .wrap{max-width:1120px; margin:0 auto; padding:0 22px}
@@ -74,7 +78,7 @@ a{color:inherit; -webkit-tap-highlight-color:transparent}
 @media(max-width:720px){.lbl-full{display:none} .lbl-short{display:inline}}
 .nav{position:sticky; top:0; z-index:50; background:rgba(246,241,230,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
 .nav-inner{display:flex; align-items:center; justify-content:space-between; height:68px}
-.brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:900; font-size:19px; letter-spacing:.28em; color:var(--navy)}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; font-size:19px; letter-spacing:.28em; color:var(--navy)}
 .brand .mark{width:34px; height:34px; border-radius:10px; flex:none; background:linear-gradient(135deg,var(--navy),var(--navy3)); display:flex; align-items:center; justify-content:center; color:#7ee7f7; font-size:17px; font-weight:900; letter-spacing:0; box-shadow:0 3px 0 rgba(11,30,66,.35)}
 .nav-links{display:flex; align-items:center; gap:26px}
 .nav-links a.nl{text-decoration:none; font-weight:600; font-size:15px; color:var(--ink); opacity:.85}
@@ -114,10 +118,10 @@ footer{border-top:1px solid var(--line); padding:52px 0 34px; margin-top:20px}
 @media(max-width:760px){.fgrid2{grid-template-columns:1fr 1fr} .fgrid2 .fcol:first-child{grid-column:1 / -1}}
 @media(min-width:761px) and (max-width:1100px){.fgrid2 .fcol:first-child{grid-column:span 2}}
 @media(max-width:1240px){.fcol .lbl-full{display:none} .fcol .lbl-short{display:inline}}
-.fcol h4{font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--navy); margin-bottom:14px}
+.fcol h4{font-size:13px; font-family:var(--mono); font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--navy); margin-bottom:14px}
 .fcol a:not(.btn){display:block; text-decoration:none; font-size:14.5px; color:var(--mut); padding:5px 0}
 .fcol a:not(.btn):hover{color:var(--navy)}
-.fbrand{font-weight:900; letter-spacing:.28em; color:var(--navy); font-size:16px; margin-bottom:12px}
+.fbrand{font-weight:800; letter-spacing:.28em; color:var(--navy); font-size:16px; margin-bottom:12px}
 .fcol p{font-size:14px; color:var(--mut); max-width:280px}
 .disclaimer{font-size:12.5px; color:var(--mut); border-top:1px solid var(--line); padding-top:22px; line-height:1.7}
 .disclaimer b{color:var(--ink)}
@@ -138,11 +142,11 @@ footer{margin-top:0}
 .article-main{padding:48px 0 72px}
 .article-col{max-width:720px; margin:0 auto}
 .backlink{display:inline-block; font-size:14.5px; margin-bottom:28px}
-.article-tag{display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--cyan-d); margin-bottom:14px}
-.article h1{font-size:clamp(36px,5.4vw,54px); line-height:1.08; letter-spacing:-.02em; font-weight:900; color:var(--navy); margin-bottom:16px}
+.article-tag{display:inline-block; font-size:12.5px; font-family:var(--mono); font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--cyan-d); margin-bottom:14px}
+.article h1{font-size:clamp(36px,5.4vw,54px); line-height:1.08; letter-spacing:-.02em; font-family:var(--display); font-weight:800; color:var(--navy); margin-bottom:16px}
 .article-meta{font-size:14px; color:var(--mut); padding-bottom:26px; border-bottom:1px solid var(--line); margin-bottom:34px}
 .article{font-size:18.5px; line-height:1.78; color:var(--ink)}
-.article h2{font-size:27px; line-height:1.25; letter-spacing:-.01em; font-weight:800; color:var(--navy); margin:1.7em 0 .55em}
+.article h2{font-size:27px; line-height:1.25; letter-spacing:-.01em; font-family:var(--display); font-weight:800; color:var(--navy); margin:1.7em 0 .55em}
 .article p{margin:0 0 1.3em}
 .article ul{margin:0 0 1.3em; padding-left:1.35em}
 .article li{margin:.5em 0}
@@ -150,7 +154,7 @@ footer{margin-top:0}
 .article a{color:var(--cyan-d); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px; overflow-wrap:anywhere}
 .article a:hover{color:var(--navy)}
 .keep-studying{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:22px 26px; margin-top:44px; font-size:16px; line-height:1.65}
-.keep-studying .ks-label{display:block; font-size:12.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--navy); margin-bottom:8px}
+.keep-studying .ks-label{display:block; font-size:12.5px; font-family:var(--mono); font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--navy); margin-bottom:8px}
 .keep-studying p{margin:0}
 @media(max-width:720px){.article-main{padding:36px 0 56px} .article{font-size:17.5px}}
 </style>
