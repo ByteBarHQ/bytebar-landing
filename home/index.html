@@ -2034,5 +2034,22 @@ footer{background:var(--navy);color:var(--cream);border-top:none;margin-top:0}
 .cov-type{color:#cfe3f5;}
 .cov-rule{background:var(--acc);}
 </style>
+
+<style id="site-fit-fix">
+/* Site fit audit 2027-01-01 - picker module fans: the left mini cover's title
+   (AZ-104 "AZURE ADMINISTRATOR") ran under the center cover and lost its last
+   letters. Widen the fan, narrow the minis slightly, recenter the middle cover
+   and trim the fan title size so the full title clears the center cover at
+   both breakpoints. Picker only; no other page uses .fan. */
+.fan{width:328px}
+.fan .cover{width:114px}
+.fan .c2{margin-left:-57px}
+.fan .cov-title{font-size:2.9em}
+@media(max-width:760px){
+.fan{width:294px}
+.fan .cover{width:102px}
+.fan .c2{margin-left:-51px}
+}
+</style>
 </body>
 </html>
