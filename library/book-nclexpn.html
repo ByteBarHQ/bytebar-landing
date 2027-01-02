@@ -603,6 +603,31 @@ a.irow.free:hover{background:#EFE7D2}
   box-shadow:3px 3px 0 rgba(10,34,66,.25)}
 .irow .st.chst{font-family:var(--fm);font-weight:600;letter-spacing:.1em}
 </style>
+<style id="navy-cover-sweep">
+/* ============================================================
+   Navy cover sweep (2027-01-01) - cover artwork aligned to the
+   approved homepage treatment (Mock A navy, live on the homepage):
+   gradient #123064 / #0b1e42 / #071633, cyan radial glow, white
+   inner frame, faint cyan grid, per-exam accent (--acc) on the
+   masthead, code and rule, Anton white title, VIDEO BOOK line in
+   #cfe3f5. Appended last; no existing rules edited, no markup
+   changed. Supersedes the design-3c cover deepening.
+   ============================================================ */
+.cover{
+  background:
+    radial-gradient(340px 170px at 50% -8%, rgba(126,231,247,.14), transparent 70%),
+    linear-gradient(158deg,#123064 0%, #0b1e42 52%, #071633 100%);
+}
+.cover::before{border-color:rgba(255,255,255,.82);border-radius:5px;}
+.cover::after{opacity:.55;background:
+  repeating-linear-gradient(90deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px),
+  repeating-linear-gradient(0deg, transparent 0 46px, rgba(126,231,247,.05) 46px 47px);}
+.cov-mast{color:var(--acc);}
+.cov-code{color:var(--acc);}
+.cov-title{font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;color:#fff;}
+.cov-type{color:#cfe3f5;}
+.cov-rule{background:var(--acc);}
+</style>
 </head>
 
 <body>
