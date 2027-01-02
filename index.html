@@ -1621,5 +1621,48 @@ function bbAuthStorage() {
 })();
 
 </script>
+
+<style id="fan-top-spacing-fix">
+/* Fan top-stack spacing (2027-01-01) - Cori: the fan covers' top text
+   (BYTEBAR / code / title) read "a little smushed at the top". Air added
+   to the top stack only: more top padding, wider gaps between the three
+   lines and under the title. The covers grow ~12% taller into the fan
+   box's existing headroom (they are bottom-anchored, so the shared
+   baseline does not move) so the added air does not come out of the
+   rule-to-VIDEO BOOK gap. Layout, colors, fonts, copy and the VIDEO
+   BOOK line are unchanged. */
+.hero .fan3 .cover{aspect-ratio:4/3.34;padding-top:26px;}
+.hero .fan3 .cover .code{margin-top:11.5%;}
+.hero .fan3 .cover .title{margin-top:9%;}
+.hero .fan3 .cover .rule{margin-top:8.5%;}
+@media (max-width:820px){
+  .hero .fan3 .cover{padding-top:14px;}
+}
+</style>
+
+<style id="fan-midwidth-fix">
+/* Fan mid-width containment (2027-01-01) - in the 821-1200px band the
+   hero fan's covers shrink with the right-hand grid column while their
+   text stack does not. The right cover's title ("SOLUTIONS ARCHITECT",
+   232.8px natural width at the cover's 19.88px title size) wraps to
+   two lines at every desktop width; in this band the taller stack
+   pushes the accent rule and the VIDEO BOOK line past the cover's
+   bottom edge, where the cover's overflow:hidden clips them - worst
+   at 821px (VIDEO BOOK 32px past the edge on the right cover, ~10px
+   past it on the other two), easing to ~1197px. A one-line title is
+   not achievable in this band (at 821px it would need a ~0.42x font
+   scale), so the clean wrap stays and the covers get the height the
+   stack measurably needs: the stack's bottom edge grows linearly
+   with viewport width (101.3px + 4.69vw, measured across 821-1200px),
+   and in this band only the covers are set 12px taller than that, so
+   the rule and VIDEO BOOK end fully inside the cover, clear of its
+   hairline frame, at every width in the band. Phone (<=820px) and
+   desktop (>1200px) render exactly as before. Independent of the
+   fan-top-spacing-fix block above: removing both appended blocks
+   restores the live file byte-for-byte. */
+@media (min-width:821px) and (max-width:1200px){
+  .hero .fan3 .cover{aspect-ratio:auto;height:calc(113.3px + 4.69vw);}
+}
+</style>
 </body>
 </html>
